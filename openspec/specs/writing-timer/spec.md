@@ -8,7 +8,7 @@ Decisions behind this spec: [ADR 0003](../../decisions/0003-timer-state-in-devic
 ## Requirements
 
 ### Requirement: One timer at a time
-Inkwell SHALL keep at most one writing timer, tied to exactly one note.
+Pilcrow SHALL keep at most one writing timer, tied to exactly one note.
 
 #### Scenario: A new exercise replaces a timer in use
 - **GIVEN** a timer with time on it for exercise A
@@ -33,7 +33,7 @@ Test: none yet
 Test: none yet
 
 ### Requirement: Manual start
-WHEN the writer runs "Start or pause writing timer" in an exercise, a journal, or a note with a timed block, and no timer exists, Inkwell SHALL start a timer for that note right away, whether or not "Time practice writing" is on, with the goal "The goal is for revising" gives it.
+WHEN the writer runs "Start or pause writing timer" in an exercise, a journal, or a note with a timed block, and no timer exists, Pilcrow SHALL start a timer for that note right away, whether or not "Time practice writing" is on, with the goal "The goal is for revising" gives it.
 
 #### Scenario: Starting by command
 - **GIVEN** no timer, with an exercise open
@@ -43,7 +43,7 @@ WHEN the writer runs "Start or pause writing timer" in an exercise, a journal, o
 Test: none yet
 
 ### Requirement: Start on first keystroke
-WHEN the writer types in the note an armed timer belongs to, Inkwell SHALL start the timer at that keystroke. Typing in any other note SHALL NOT affect the timer. WHILE the note is timed by block, only typing in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) SHALL start it.
+WHEN the writer types in the note an armed timer belongs to, Pilcrow SHALL start the timer at that keystroke. Typing in any other note SHALL NOT affect the timer. WHILE the note is timed by block, only typing in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) SHALL start it.
 
 #### Scenario: First keystroke starts the clock
 - **GIVEN** a timer armed for an exercise
@@ -60,7 +60,7 @@ Test: tests/timerstate.test.ts › "starts armed with no time, and the first key
 Test: tests/timerstate.test.ts › "drafting in a block starts the timer"
 
 ### Requirement: Idle pause
-WHILE the timer is running, IF no keystroke has landed for the idle setting's number of minutes, THEN Inkwell SHALL pause the timer and count time only up to the last keystroke. An idle setting of 0 SHALL turn idle pausing off.
+WHILE the timer is running, IF no keystroke has landed for the idle setting's number of minutes, THEN Pilcrow SHALL pause the timer and count time only up to the last keystroke. An idle setting of 0 SHALL turn idle pausing off.
 
 #### Scenario: Silence pauses and the silence is not counted
 - **GIVEN** a running timer with idle set to 5 minutes, and the last keystroke at 3 minutes
@@ -77,7 +77,7 @@ Test: tests/timerstate.test.ts › "idle pause counts only up to the last keystr
 Test: tests/timerstate.test.ts › "does not pause by itself when idle pausing is off"
 
 ### Requirement: Resume on typing
-WHEN the writer types in the timed note while the timer is paused by idleness, Inkwell SHALL resume it. IF the writer paused the timer themselves, THEN typing SHALL NOT resume it. WHILE the note is timed by block, only typing in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) SHALL resume it.
+WHEN the writer types in the timed note while the timer is paused by idleness, Pilcrow SHALL resume it. IF the writer paused the timer themselves, THEN typing SHALL NOT resume it. WHILE the note is timed by block, only typing in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) SHALL resume it.
 
 #### Scenario: Idle pause resumes, a chosen pause does not
 - **WHEN** the writer types after an idle pause
@@ -102,7 +102,7 @@ Test: tests/timerstate.test.ts › "adds up separate running stretches"
 Test: tests/timerstate.test.ts › "typing outside a Draft block is not drafting" [the pure check; resuming itself is covered by "typing resumes an idle pause but not a pause you chose"]
 
 ### Requirement: Goal reached
-WHEN the timer reaches its goal, Inkwell SHALL show a notice once for that timer and keep the timer running.
+WHEN the timer reaches its goal, Pilcrow SHALL show a notice once for that timer and keep the timer running.
 
 #### Scenario: Goal notice appears once
 - **GIVEN** a running timer with a 10-minute goal
@@ -112,7 +112,7 @@ WHEN the timer reaches its goal, Inkwell SHALL show a notice once for that timer
 Test: tests/timerstate.test.ts › "reports the goal once"
 
 ### Requirement: Reset and discard
-WHEN the writer resets the timer, Inkwell SHALL set it back to zero, armed for the same note, with the goal unreported. WHEN the writer discards the timer, Inkwell SHALL remove it without logging.
+WHEN the writer resets the timer, Pilcrow SHALL set it back to zero, armed for the same note, with the goal unreported. WHEN the writer discards the timer, Pilcrow SHALL remove it without logging.
 
 #### Scenario: Reset
 - **WHEN** the writer resets a running timer
@@ -121,7 +121,7 @@ WHEN the writer resets the timer, Inkwell SHALL set it back to zero, armed for t
 Test: tests/timerstate.test.ts › "reset goes back to armed with no time and the goal unreported"
 
 ### Requirement: Logging minutes
-WHEN the writer stops the timer, Inkwell SHALL add the time, rounded to whole minutes, to the timed note's `writing_min` frontmatter field, adding to any value already there. For a note that isn't a journal or an exercise, Inkwell SHALL write `writing_min` only IF the note already has that field, and otherwise SHALL only say how long the writer wrote. IF the rounded time is under one minute, THEN Inkwell SHALL log nothing and say so.
+WHEN the writer stops the timer, Pilcrow SHALL add the time, rounded to whole minutes, to the timed note's `writing_min` frontmatter field, adding to any value already there. For a note that isn't a journal or an exercise, Pilcrow SHALL write `writing_min` only IF the note already has that field, and otherwise SHALL only say how long the writer wrote. IF the rounded time is under one minute, THEN Pilcrow SHALL log nothing and say so.
 
 #### Scenario: Rounded minutes are added
 - **GIVEN** a note with `writing_min: 10` and a timer showing 2 minutes 36 seconds
@@ -152,7 +152,7 @@ Test: tests/timer.test.ts › "stopping in a note without writing_min leaves its
 Test: tests/timer.test.ts › "stopping in a note with an empty writing_min fills it in"
 
 ### Requirement: Survives backgrounding and reloads
-Inkwell SHALL keep time as timestamps, so that a phone putting Obsidian in the background does not lose or add time. IF Obsidian closes while the timer is running, THEN on the next load Inkwell SHALL restore it paused by idleness, counting only up to the last keystroke.
+Pilcrow SHALL keep time as timestamps, so that a phone putting Obsidian in the background does not lose or add time. IF Obsidian closes while the timer is running, THEN on the next load Pilcrow SHALL restore it paused by idleness, counting only up to the last keystroke.
 
 #### Scenario: Reload with a running timer
 - **GIVEN** a running timer whose last keystroke was at 4 minutes
@@ -162,16 +162,16 @@ Inkwell SHALL keep time as timestamps, so that a phone putting Obsidian in the b
 Test: tests/timerstate.test.ts › "restore after a reload counts a running timer only up to the last keystroke"
 
 ### Requirement: Each device times its own writing
-Inkwell SHALL store the timer on the device only, never in synced settings or notes, so that each device has its own timer. IF the stored value is not a valid timer, THEN Inkwell SHALL ignore it. WHEN a timer from an older version is found in the synced settings file, Inkwell SHALL adopt it only if this device has no timer.
+Pilcrow SHALL store the timer on the device only, never in synced settings or notes, so that each device has its own timer. IF the stored value is not a valid timer, THEN Pilcrow SHALL ignore it. WHEN a timer from an older version is found in the synced settings file, Pilcrow SHALL adopt it only if this device has no timer.
 
 #### Scenario: Invalid stored value
 - **WHEN** device storage holds a value that is not shaped like a timer
-- **THEN** Inkwell starts with no timer
+- **THEN** Pilcrow starts with no timer
 
 Test: tests/timerstate.test.ts › "only accepts stored values shaped like a timer"
 
 ### Requirement: Follows its note
-WHEN the timed note is renamed or moved, Inkwell SHALL keep the timer on it. WHEN the timed note is deleted, Inkwell SHALL discard the timer and say so.
+WHEN the timed note is renamed or moved, Pilcrow SHALL keep the timer on it. WHEN the timed note is deleted, Pilcrow SHALL discard the timer and say so.
 
 #### Scenario: Timed note deleted
 - **WHEN** the writer deletes the timed note
@@ -180,7 +180,7 @@ WHEN the timed note is renamed or moved, Inkwell SHALL keep the timer on it. WHE
 Test: none yet
 
 ### Requirement: Where the timer shows
-Inkwell SHALL show the timer as a header button on the timed note, with the time and a menu (start, pause or resume, reset, stop and log minutes, open timed note, discard), unless the note is timed by block. WHERE a status bar exists (desktop), Inkwell SHALL also show it there. The time SHALL read `m:ss`, or `h:mm:ss` past an hour.
+Pilcrow SHALL show the timer as a header button on the timed note, with the time and a menu (start, pause or resume, reset, stop and log minutes, open timed note, discard), unless the note is timed by block. WHERE a status bar exists (desktop), Pilcrow SHALL also show it there. The time SHALL read `m:ss`, or `h:mm:ss` past an hour.
 
 #### Scenario: Mobile
 - **GIVEN** Obsidian on a phone, which has no status bar
@@ -196,7 +196,7 @@ Test: none yet
 Test: tests/timerstate.test.ts › "formats the clock"
 
 ### Requirement: Block timing
-WHILE a note has a timed block (`timer` in its header), Inkwell SHALL time it by block: only keystrokes in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision, whatever it has kept) SHALL count as typing for the timer. Journals and exercises with no timed block SHALL be timed as a whole note, and other notes SHALL NOT be timed.
+WHILE a note has a timed block (`timer` in its header), Pilcrow SHALL time it by block: only keystrokes in the writing of a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision, whatever it has kept) SHALL count as typing for the timer. Journals and exercises with no timed block SHALL be timed as a whole note, and other notes SHALL NOT be timed.
 
 #### Scenario: Typing outside the block doesn't start the timer
 - **GIVEN** a timer armed for an exercise with a timed revision block with nothing kept
@@ -242,13 +242,13 @@ Test: tests/timerstate.test.ts › "drafting and free-writing in one note share 
 
 #### Scenario: Any note with a timed block
 - **GIVEN** a character note with a `> [!writing|timer]` block
-- **WHEN** Inkwell works out how to time it
+- **WHEN** Pilcrow works out how to time it
 - **THEN** it's timed by block
 
 Test: tests/timerstate.test.ts › "a note with a timed block is timed by block"
 
 ### Requirement: Arming a timer
-WHERE "Time practice writing" is on, WHEN the writer creates an exercise, opens an exercise, or opens today's journal, Inkwell SHALL arm the timer for that note: with the exercise's `minutes` as its goal, or no goal for a journal. A goal of 0 means no goal, and a negative goal SHALL be treated as 0. IF the exercise has timed blocks and none of them is open for writing (each shows a kept revision), THEN Inkwell SHALL NOT arm a timer for it on opening.
+WHERE "Time practice writing" is on, WHEN the writer creates an exercise, opens an exercise, or opens today's journal, Pilcrow SHALL arm the timer for that note: with the exercise's `minutes` as its goal, or no goal for a journal. A goal of 0 means no goal, and a negative goal SHALL be treated as 0. IF the exercise has timed blocks and none of them is open for writing (each shows a kept revision), THEN Pilcrow SHALL NOT arm a timer for it on opening.
 
 #### Scenario: Opening today's journal arms it with no goal
 - **GIVEN** no timer
@@ -278,7 +278,7 @@ Test: none yet
 Test: tests/timerstate.test.ts › "an exercise whose timed blocks all show kept revisions has nothing to write"
 
 ### Requirement: The goal is for revising
-Inkwell SHALL give an exercise's timer its `minutes` goal only while a timed revision block in it has nothing kept. Otherwise the timer SHALL have no goal.
+Pilcrow SHALL give an exercise's timer its `minutes` goal only while a timed revision block in it has nothing kept. Otherwise the timer SHALL have no goal.
 
 #### Scenario: An exercise with only its reflection left
 - **GIVEN** no timer, and an exercise with a 10-minute goal whose Work block has a kept revision and whose Reflection is a timed free-write block
@@ -288,7 +288,7 @@ Inkwell SHALL give an exercise's timer its `minutes` goal only while a timed rev
 Test: tests/timerstate.test.ts › "the goal applies only while a timed revision block is being drafted"
 
 ### Requirement: Starting in a timed block
-WHERE "Time practice writing" is on, WHEN the writer types in a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) and no timer has time on it, Inkwell SHALL start a timer for that note at that keystroke, with the goal "The goal is for revising" gives it. A timer for another note that has time on it SHALL be left alone, and the keystroke SHALL NOT start one.
+WHERE "Time practice writing" is on, WHEN the writer types in a timed block open for writing (a timed free-write block, or a timed revision block showing its current revision) and no timer has time on it, Pilcrow SHALL start a timer for that note at that keystroke, with the goal "The goal is for revising" gives it. A timer for another note that has time on it SHALL be left alone, and the keystroke SHALL NOT start one.
 
 #### Scenario: Free-writing in any note
 - **GIVEN** no timer, and a character note with a `> [!writing|timer]` block
@@ -305,7 +305,7 @@ Test: tests/timerstate.test.ts › "a keystroke in a timed block starts a timer 
 Test: tests/timerstate.test.ts › "a keystroke in a timed block leaves another note's timer alone"
 
 ### Requirement: Keeping a revision ends a pass's timing
-WHEN a block in the timed note keeps a revision ("New revision"), Inkwell SHALL stop the timer and log its minutes to `writing_min`, as stopping does. IF a timed block in the note is then open for writing, THEN Inkwell SHALL arm a new timer for the next pass, with the goal "The goal is for revising" gives it. Showing a revision, showing or hiding edits, Restore, Rename and Delete SHALL NOT touch the timer.
+WHEN a block in the timed note keeps a revision ("New revision"), Pilcrow SHALL stop the timer and log its minutes to `writing_min`, as stopping does. IF a timed block in the note is then open for writing, THEN Pilcrow SHALL arm a new timer for the next pass, with the goal "The goal is for revising" gives it. Showing a revision, showing or hiding edits, Restore, Rename and Delete SHALL NOT touch the timer.
 
 #### Scenario: The first revision logs the minutes
 - **GIVEN** an exercise with `writing_min: 5`, one timed revision block with nothing kept, and its timer showing 12 minutes 10 seconds
@@ -350,7 +350,7 @@ Test: tests/timer.test.ts › "a revision in another note leaves the timer alone
 Test: tests/timer.test.ts › "after the first revision, the next pass has no goal"
 
 ### Requirement: The timer on the block's toolbar
-WHILE the timed note is timed by block, Inkwell SHALL show the timer in the toolbar of each of its timed blocks open for writing, as the elapsed time and, with a goal, a ring that fills toward it, full at the goal and after. A tap on it SHALL open the timer's menu. WHILE a note with a timed block open for writing has no timer, those blocks' toolbars SHALL offer to start one.
+WHILE the timed note is timed by block, Pilcrow SHALL show the timer in the toolbar of each of its timed blocks open for writing, as the elapsed time and, with a goal, a ring that fills toward it, full at the goal and after. A tap on it SHALL open the timer's menu. WHILE a note with a timed block open for writing has no timer, those blocks' toolbars SHALL offer to start one.
 
 #### Scenario: The timer in the block's toolbar
 - **GIVEN** a running timer with a 10-minute goal for an exercise with a block with nothing kept

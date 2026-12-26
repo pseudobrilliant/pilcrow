@@ -764,7 +764,7 @@ export function toolbarControls(block: WritingBlock): ToolbarControls {
 // ---------- Guards while editing ----------
 
 /**
- * Keep every line of writing quoted, however an edit removes text (a selection, a key Inkwell doesn't handle):
+ * Keep every line of writing quoted, however an edit removes text (a selection, a key Pilcrow doesn't handle):
  * - an edit that removes the line break before a line of writing takes that line's `> ` too (and the previous
  *   line's `\\` break mark), so the `> ` never ends up mid-line;
  * - an edit that starts at a line's very start, taking its `> ` (a triple-clicked paragraph, Cmd+Backspace to the

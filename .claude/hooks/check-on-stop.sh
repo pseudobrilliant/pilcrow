@@ -7,7 +7,7 @@ set -uo pipefail
 cd "$CLAUDE_PROJECT_DIR" || exit 0
 active=$(jq -r '.stop_hook_active // false' 2>/dev/null)
 state=$({ git diff HEAD --binary; git ls-files --others --exclude-standard -z | xargs -0 cat 2>/dev/null; } | shasum | cut -d' ' -f1)
-stamp="$(git rev-parse --git-dir)/inkwell-check-ok"
+stamp="$(git rev-parse --git-dir)/pilcrow-check-ok"
 [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$state" ] && exit 0
 if out=$(npm run check 2>&1); then echo "$state" > "$stamp"; exit 0; fi
 [ "$active" = "true" ] && { echo "npm run check still fails; tell the user." >&2; exit 0; }

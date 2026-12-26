@@ -4,7 +4,7 @@
  * editing, so it looks the same in each. What it shows comes from the block type: a revision block's selector,
  * Show edits and revision icons, or the free-write block's label (spec writing-blocks, "The block's toolbar").
  *
- * Writing blocks don't depend on the rest of Inkwell (design decision 10). The host (Inkwell) passes in what it
+ * Writing blocks don't depend on the rest of Pilcrow (design decision 10). The host (Pilcrow) passes in what it
  * wants done around an action, such as stopping the writing timer, through `WritingBlockHost`.
  */
 import { Menu, Modal, Notice, setIcon, type App, type Editor, type TFile } from "obsidian";
@@ -43,11 +43,11 @@ export interface BlockTool {
 export const wordCountTool: BlockTool = {
   id: "words",
   render(el, ctx) {
-    el.createSpan({ cls: "inkwell-wordcount-tool" });
+    el.createSpan({ cls: "pilcrow-wordcount-tool" });
     this.update?.(el, ctx);
   },
   update(el, { block }) {
-    const span = el.find(".inkwell-wordcount-tool");
+    const span = el.find(".pilcrow-wordcount-tool");
     if (!span) return;
     const { text, label } = wordCountLabel(block);
     span.setText(text);
@@ -61,7 +61,7 @@ export function updateTools(bar: HTMLElement, block: WritingBlock, ctx: ToolbarC
   if (sourcePath === null) return;
   for (const tool of ctx.tools) {
     if (!tool.update) continue;
-    const el = bar.querySelector<HTMLElement>(`.inkwell-wb-tool[data-tool="${tool.id}"]`);
+    const el = bar.querySelector<HTMLElement>(`.pilcrow-wb-tool[data-tool="${tool.id}"]`);
     if (el) tool.update(el, { sourcePath, block });
   }
 }
@@ -86,7 +86,7 @@ export interface WritingBlockHost {
   onWritingInBlock(writing: boolean): void;
   /**
    * Called with the net words the writer added to a note's blocks (negative when they cut), after they pause, leave
-   * the editor or close it. Only the writer's own edits count: never a revision action, Inkwell's rewrites or sync.
+   * the editor or close it. Only the writer's own edits count: never a revision action, Pilcrow's rewrites or sync.
    */
   onBlockWords(sourcePath: string, words: number): void;
 }
@@ -136,7 +136,7 @@ class RenameModal extends Modal {
 
   onOpen(): void {
     this.titleEl.setText(`Rename ${this.label.split(" · ")[0]?.toLowerCase() ?? "revision"}`);
-    const input = this.contentEl.createEl("input", { type: "text", cls: "inkwell-wb-rename", value: this.name });
+    const input = this.contentEl.createEl("input", { type: "text", cls: "pilcrow-wb-rename", value: this.name });
     input.setAttr("placeholder", "No name");
     const save = () => {
       this.onSave(input.value);
@@ -195,15 +195,15 @@ export function renderToolbar(
   onAct: (action: RevisionAction) => void,
   ctx: ToolbarContext & { app: App }
 ): HTMLElement {
-  const bar = container.createDiv({ cls: "inkwell-wb-toolbar" });
+  const bar = container.createDiv({ cls: "pilcrow-wb-toolbar" });
   bar.setAttr("role", "toolbar");
   const controls = toolbarControls(block);
-  if (controls.selector === null) bar.createSpan({ cls: "inkwell-wb-type", text: blockTypeOf(block).label });
+  if (controls.selector === null) bar.createSpan({ cls: "pilcrow-wb-type", text: blockTypeOf(block).label });
   else {
-    const group = bar.createDiv({ cls: "inkwell-wb-revisions" });
-    const selector = group.createEl("button", { cls: "inkwell-wb-selector", attr: { "aria-label": "Revisions", "aria-haspopup": "menu" } });
+    const group = bar.createDiv({ cls: "pilcrow-wb-revisions" });
+    const selector = group.createEl("button", { cls: "pilcrow-wb-selector", attr: { "aria-label": "Revisions", "aria-haspopup": "menu" } });
     selector.createSpan({ text: controls.selector });
-    setIcon(selector.createSpan({ cls: "inkwell-wb-chevron" }), "chevron-down");
+    setIcon(selector.createSpan({ cls: "pilcrow-wb-chevron" }), "chevron-down");
     control(selector, (e) => {
       const menu = new Menu();
       for (const item of revisionMenu(block)) {
@@ -222,8 +222,8 @@ export function renderToolbar(
     });
     if (controls.changes) {
       // Named for what a tap does next: show the edits on clean text, or hide them again.
-      const changes = group.createEl("button", { cls: "inkwell-wb-changes" });
-      setIcon(changes.createSpan({ cls: "inkwell-wb-changes-icon" }), block.changes ? "eye-off" : "eye");
+      const changes = group.createEl("button", { cls: "pilcrow-wb-changes" });
+      setIcon(changes.createSpan({ cls: "pilcrow-wb-changes-icon" }), block.changes ? "eye-off" : "eye");
       changes.createSpan({ text: block.changes ? "Hide edits" : "Show edits" });
       changes.setAttr("aria-pressed", String(block.changes));
       changes.setAttr("aria-label", block.changes ? "Hide what changed since the revision before" : "Show what changed since the revision before");
@@ -235,7 +235,7 @@ export function renderToolbar(
       const index = block.shows;
       const label = revisionLabel(shown);
       const icon = (name: string, aria: string, onTap: () => void) => {
-        const b = group.createEl("button", { cls: "clickable-icon inkwell-wb-icon", attr: { "aria-label": aria } });
+        const b = group.createEl("button", { cls: "clickable-icon pilcrow-wb-icon", attr: { "aria-label": aria } });
         setIcon(b, name);
         control(b, onTap);
       };
@@ -246,9 +246,9 @@ export function renderToolbar(
   }
   const { sourcePath } = ctx;
   if (sourcePath !== null && ctx.tools.length) {
-    const tools = bar.createDiv({ cls: "inkwell-wb-tools" });
+    const tools = bar.createDiv({ cls: "pilcrow-wb-tools" });
     for (const tool of ctx.tools) {
-      const el = tools.createSpan({ cls: "inkwell-wb-tool" });
+      const el = tools.createSpan({ cls: "pilcrow-wb-tool" });
       el.dataset.tool = tool.id;
       tool.render(el, { sourcePath, block });
     }
@@ -291,7 +291,7 @@ export function reviseInView(view: EditorView, sourcePath: string | null, line: 
 
 /**
  * Act on a block through Obsidian's editor (commands). Restore isn't offered here: it changes the writing, and only a
- * transaction Inkwell marks itself is sure to stay out of the word log.
+ * transaction Pilcrow marks itself is sure to stay out of the word log.
  */
 export function reviseInEditor(editor: Editor, sourcePath: string | null, line: number, action: RevisionAction, host: WritingBlockHost): void {
   if (action.kind === "restore") return;

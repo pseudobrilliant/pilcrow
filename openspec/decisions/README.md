@@ -1,6 +1,6 @@
 # Decisions
 
-Architecture Decision Records (ADRs) for Inkwell, in the [MADR](https://adr.github.io/madr/) style. Specs in `openspec/specs/` say **what** Inkwell does. These records say **why**, and which options were turned down.
+Architecture Decision Records (ADRs) for Pilcrow (called Inkwell before [ADR 0010](0010-rename-inkwell-to-pilcrow.md)), in the [MADR](https://adr.github.io/madr/) style. Specs in `openspec/specs/` say **what** Pilcrow does. These records say **why**, and which options were turned down.
 
 ## Rules
 
@@ -24,3 +24,4 @@ Architecture Decision Records (ADRs) for Inkwell, in the [MADR](https://adr.gith
 | [0007](0007-inkwell-keeps-its-own-word-log.md) | Inkwell keeps its own word log | accepted | 2026-11-26 |
 | [0008](0008-word-log-is-per-device-monthly-notes.md) | The word log is per-device monthly notes | accepted | 2026-11-26 |
 | [0009](0009-block-revisions-are-numbered-comments.md) | Block revisions are numbered comments below the block | accepted | 2026-11-28 |
+| [0010](0010-rename-inkwell-to-pilcrow.md) | Rename Inkwell to Pilcrow | accepted | 2026-12-25 |

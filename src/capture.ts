@@ -1,5 +1,5 @@
 import { App, Modal, moment, Notice, Platform, Setting } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { logCaptureInJournal } from "./journal";
 import {
   createResource,
@@ -13,7 +13,7 @@ import {
 import { createNote, slugWords, uniquePath } from "./util";
 
 /** Device-local storage key for the last kind picked in the popup (an idea kind or a resource kind). */
-export const LAST_KIND_KEY = "inkwell-last-capture-kind";
+export const LAST_KIND_KEY = "pilcrow-last-capture-kind";
 
 export const CAPTURE_KINDS = ["idea", "line", "link", "prompt", "research"] as const;
 export type CaptureKind = (typeof CAPTURE_KINDS)[number];
@@ -32,7 +32,7 @@ const KIND_LABELS: Record<CaptureKind, string> = {
   research: "Research",
 };
 
-export async function saveCapture(plugin: InkwellPlugin, kind: CaptureKind, text: string): Promise<void> {
+export async function saveCapture(plugin: PilcrowPlugin, kind: CaptureKind, text: string): Promise<void> {
   const now = moment();
   const words = slugWords(text) || kind;
   const name = `${now.format("YYYY-MM-DD HHmm")} ${words}`;
@@ -55,7 +55,7 @@ export class CaptureModal extends Modal {
   private values: ResourceValues = {};
 
   /** `resource: true` opens on the last resource kind (the "Capture a resource" command). */
-  constructor(app: App, private plugin: InkwellPlugin, opts: { resource?: boolean } = {}) {
+  constructor(app: App, private plugin: PilcrowPlugin, opts: { resource?: boolean } = {}) {
     super(app);
     const last: unknown = app.loadLocalStorage(LAST_KIND_KEY);
     if (opts.resource) this.kind = isResourceKind(last) ? last : "article";
@@ -64,7 +64,7 @@ export class CaptureModal extends Modal {
 
   onOpen() {
     const { contentEl } = this;
-    this.modalEl.addClass("inkwell-capture");
+    this.modalEl.addClass("pilcrow-capture");
     this.setTitle("Capture");
 
     const buttons: HTMLButtonElement[] = [];
@@ -80,11 +80,11 @@ export class CaptureModal extends Modal {
       buttons.push(b);
     };
 
-    const ideas = contentEl.createDiv({ cls: "inkwell-capture-kinds" });
+    const ideas = contentEl.createDiv({ cls: "pilcrow-capture-kinds" });
     for (const k of CAPTURE_KINDS) chip(ideas, k, KIND_LABELS[k]);
 
-    contentEl.createDiv({ cls: "inkwell-capture-group", text: "Feed the well" });
-    const well = contentEl.createDiv({ cls: "inkwell-capture-kinds" });
+    contentEl.createDiv({ cls: "pilcrow-capture-group", text: "Feed the well" });
+    const well = contentEl.createDiv({ cls: "pilcrow-capture-kinds" });
     for (const k of RESOURCE_KINDS) chip(well, k, RESOURCE_LABELS[k]);
 
     const body = contentEl.createDiv();
@@ -111,7 +111,7 @@ export class CaptureModal extends Modal {
     let first: HTMLElement | null = null;
     if (!isResourceKind(this.kind)) {
       const input = body.createEl("textarea", {
-        cls: "inkwell-capture-input",
+        cls: "pilcrow-capture-input",
         attr: { rows: "5", placeholder: "Type a thought…" },
       });
       input.value = this.text;
@@ -119,14 +119,14 @@ export class CaptureModal extends Modal {
       this.saveOnModEnter(input);
       first = input;
     } else {
-      const form = body.createDiv({ cls: "inkwell-capture-fields" });
+      const form = body.createDiv({ cls: "pilcrow-capture-fields" });
       for (const f of RESOURCE_FIELDS[this.kind]) {
-        const id = `inkwell-capture-${f.key}`;
+        const id = `pilcrow-capture-${f.key}`;
         form.createEl("label", { text: f.label, attr: { for: id } });
         const attr = { id, placeholder: f.placeholder ?? "" };
         const input =
           f.multiline
-            ? form.createEl("textarea", { cls: "inkwell-capture-text", attr: { ...attr, rows: "6" } })
+            ? form.createEl("textarea", { cls: "pilcrow-capture-text", attr: { ...attr, rows: "6" } })
             : form.createEl("input", { type: f.date ? "date" : f.key === "url" ? "url" : "text", attr });
         input.value = this.values[f.key] ?? "";
         input.addEventListener("input", () => (this.values[f.key] = input.value));
@@ -162,7 +162,7 @@ export class CaptureModal extends Modal {
       new Notice(isResourceKind(this.kind) ? "Added to resources" : "Captured to inbox");
       this.close();
     } catch (e) {
-      console.error("Inkwell capture failed", e);
+      console.error("Pilcrow capture failed", e);
       new Notice(`Capture failed: ${(e as Error).message}`);
     }
   }

@@ -1,19 +1,19 @@
 /**
  * Progress & motivation blocks (see CLAUDE.md → Progress & motivation model).
  *
- * ```inkwell-practice```      Session/day level: did I show up this week?
- * ```inkwell-contribution```  Mode level: what did I add to each part of my writing?
- * ```inkwell-recent```        The practice you worked on last: exercises and journal entries, newest first.
+ * ```pilcrow-practice```      Session/day level: did I show up this week?
+ * ```pilcrow-contribution```  Mode level: what did I add to each part of my writing?
+ * ```pilcrow-recent```        The practice you worked on last: exercises and journal entries, newest first.
  *
- * Counts come from frontmatter Inkwell already writes (type, created, prompt…).
- * Word numbers come from Inkwell's word log (`plugin.words`, spec word-log): words typed in writing blocks.
+ * Counts come from frontmatter Pilcrow already writes (type, created, prompt…).
+ * Word numbers come from Pilcrow's word log (`plugin.words`, spec word-log): words typed in writing blocks.
  */
 import { Keymap, moment, normalizePath, setIcon, TFile } from "obsidian";
 import { fmDay, fmOf, fmStr } from "./util";
 import { findBlocks } from "./writingblocks";
 
 export { fmDay } from "./util";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { LiveBlock, opts } from "./homeblocks";
 import { isGoalDay, type Streak } from "./wordlog";
 
@@ -29,7 +29,7 @@ export interface Note {
 }
 
 /** Every Markdown note with frontmatter, read once from the metadata cache. */
-export function allNotes(plugin: InkwellPlugin): Note[] {
+export function allNotes(plugin: PilcrowPlugin): Note[] {
   const out: Note[] = [];
   for (const file of plugin.app.vault.getMarkdownFiles()) {
     const fm = fmOf(plugin.app, file);
@@ -40,7 +40,7 @@ export function allNotes(plugin: InkwellPlugin): Note[] {
 }
 
 /** Path matchers for word counts by mode (same rules as the heatmap: drafts and scenes only for pieces). */
-export function modeMatchers(plugin: InkwellPlugin) {
+export function modeMatchers(plugin: PilcrowPlugin) {
   const f = plugin.settings.folders;
   return {
     practice: (p: string) => under(p, f.journal) || under(p, f.writings),
@@ -54,7 +54,7 @@ export function modeMatchers(plugin: InkwellPlugin) {
 const n = (x: number) => x.toLocaleString();
 const plural = (x: number, one: string, many = one + "s") => `${n(x)} ${x === 1 ? one : many}`;
 
-// ---------- Session / day: inkwell-practice ----------
+// ---------- Session / day: pilcrow-practice ----------
 
 export interface PracticeWeek {
   /** `goal`: the day's words reached the daily goal (spec word-goals). Never set when the goal is off. */
@@ -72,7 +72,7 @@ export interface PracticeWeek {
  * A day counts as "showed up" when the words you typed in writing blocks that day, across all your writing, add up to
  * more than zero. Making an exercise or a journal entry alone doesn't count (spec word-log).
  */
-export async function practiceWeek(plugin: InkwellPlugin): Promise<PracticeWeek> {
+export async function practiceWeek(plugin: PilcrowPlugin): Promise<PracticeWeek> {
   const { words, settings } = plugin;
   const start = words.weekStart();
   const today = moment().format(DAY);
@@ -115,16 +115,16 @@ export function practiceStats(w: PracticeWeek): { label: string; value: string }
 }
 
 function renderPractice(box: HTMLElement, w: PracticeWeek, title: string | undefined) {
-  box.addClass("inkwell-block", "inkwell-practice");
-  if (title !== "none") box.createDiv({ cls: "inkwell-block-head", text: title || "Practice this week" });
+  box.addClass("pilcrow-block", "pilcrow-practice");
+  if (title !== "none") box.createDiv({ cls: "pilcrow-block-head", text: title || "Practice this week" });
 
   // The week: the days you showed up, how many so far, and the streak, on one row.
-  const top = box.createDiv({ cls: "inkwell-practice-top" });
-  const row = top.createDiv({ cls: "inkwell-week" });
-  const strip = row.createDiv({ cls: "inkwell-week-days" });
+  const top = box.createDiv({ cls: "pilcrow-practice-top" });
+  const row = top.createDiv({ cls: "pilcrow-week" });
+  const strip = row.createDiv({ cls: "pilcrow-week-days" });
   const today = moment().format(DAY);
   for (const d of w.days) {
-    const cell = strip.createDiv({ cls: "inkwell-day" });
+    const cell = strip.createDiv({ cls: "pilcrow-day" });
     if (d.showed) cell.addClass("is-done");
     if (d.goal) cell.addClass("is-goal");
     if (d.future) cell.addClass("is-future");
@@ -135,25 +135,25 @@ function renderPractice(box: HTMLElement, w: PracticeWeek, title: string | undef
   }
   const shown = w.days.filter((d) => d.showed).length;
   const elapsed = w.days.filter((d) => !d.future).length;
-  const count = row.createDiv({ cls: "inkwell-week-count" });
-  count.createDiv({ cls: "inkwell-practice-big", text: `${shown} of ${elapsed}` });
-  count.createDiv({ cls: "inkwell-muted", text: `${elapsed === 1 ? "day" : "days"} this week` });
+  const count = row.createDiv({ cls: "pilcrow-week-count" });
+  count.createDiv({ cls: "pilcrow-practice-big", text: `${shown} of ${elapsed}` });
+  count.createDiv({ cls: "pilcrow-muted", text: `${elapsed === 1 ? "day" : "days"} this week` });
 
-  const streak = top.createDiv({ cls: "inkwell-streak" });
+  const streak = top.createDiv({ cls: "pilcrow-streak" });
   streak.setAttr("aria-label", `Current streak · best ${plural(w.streak.longest, "day")}`);
-  streak.createDiv({ cls: "inkwell-practice-big", text: `🔥 ${n(w.streak.current)}` });
-  streak.createDiv({ cls: "inkwell-muted", text: `${w.streak.current === 1 ? "day" : "days"} in a row · best ${n(w.streak.longest)}` });
+  streak.createDiv({ cls: "pilcrow-practice-big", text: `🔥 ${n(w.streak.current)}` });
+  streak.createDiv({ cls: "pilcrow-muted", text: `${w.streak.current === 1 ? "day" : "days"} in a row · best ${n(w.streak.longest)}` });
 
   // What the week added up to: one tile per number.
-  const stats = box.createDiv({ cls: "inkwell-practice-stats" });
+  const stats = box.createDiv({ cls: "pilcrow-practice-stats" });
   for (const st of practiceStats(w)) {
-    const tile = stats.createDiv({ cls: "inkwell-practice-stat" });
-    tile.createDiv({ cls: "inkwell-practice-num", text: st.value });
-    tile.createDiv({ cls: "inkwell-label", text: st.label });
+    const tile = stats.createDiv({ cls: "pilcrow-practice-stat" });
+    tile.createDiv({ cls: "pilcrow-practice-num", text: st.value });
+    tile.createDiv({ cls: "pilcrow-label", text: st.label });
   }
 }
 
-// ---------- Mode level: inkwell-contribution ----------
+// ---------- Mode level: pilcrow-contribution ----------
 
 export type Period = "week" | "month" | "year" | "all";
 const PERIODS: Period[] = ["week", "month", "year", "all"];
@@ -175,7 +175,7 @@ export interface Contribution {
  * Revisions kept in story drafts on days `inRange` accepts: the dated kept revisions of each draft's revision blocks.
  * Drafts in an `Archive` folder (promoted stories, older snapshots) aren't counted, so nothing counts twice.
  */
-async function revisionsKept(plugin: InkwellPlugin, notes: Note[], inRange: (day: string) => boolean): Promise<number> {
+async function revisionsKept(plugin: PilcrowPlugin, notes: Note[], inRange: (day: string) => boolean): Promise<number> {
   let count = 0;
   for (const x of notes) {
     if (x.type !== "draft" || x.file.path.split("/").includes("Archive")) continue;
@@ -184,14 +184,14 @@ async function revisionsKept(plugin: InkwellPlugin, notes: Note[], inRange: (day
   return count;
 }
 
-function periodStart(plugin: InkwellPlugin, p: Period): string {
+function periodStart(plugin: PilcrowPlugin, p: Period): string {
   if (p === "week") return plugin.words.weekStart();
   if (p === "month") return moment().startOf("month").format(DAY);
   if (p === "year") return moment().startOf("year").format(DAY);
   return "0000-00-00";
 }
 
-export async function contribution(plugin: InkwellPlugin, period: Period): Promise<Contribution> {
+export async function contribution(plugin: PilcrowPlugin, period: Period): Promise<Contribution> {
   const { words, settings } = plugin;
   const from = periodStart(plugin, period);
   const to = moment().format(DAY);
@@ -240,25 +240,25 @@ export async function contribution(plugin: InkwellPlugin, period: Period): Promi
 }
 
 function renderContribution(box: HTMLElement, c: Contribution, title: string | undefined, onPeriod: (p: Period) => void) {
-  box.addClass("inkwell-block", "inkwell-contribution");
-  const head = box.createDiv({ cls: "inkwell-block-head" });
+  box.addClass("pilcrow-block", "pilcrow-contribution");
+  const head = box.createDiv({ cls: "pilcrow-block-head" });
   if (title !== "none") head.createSpan({ text: title || "Your contribution" });
-  head.createSpan({ cls: "inkwell-contribution-total", text: `${n(c.words)} words` });
-  const tabs = head.createDiv({ cls: "inkwell-period" });
+  head.createSpan({ cls: "pilcrow-contribution-total", text: `${n(c.words)} words` });
+  const tabs = head.createDiv({ cls: "pilcrow-period" });
   for (const p of PERIODS) {
     const b = tabs.createEl("button", { text: PERIOD_LABEL[p] });
     if (p === c.period) b.addClass("is-active");
     b.onclick = () => onPeriod(p);
   }
 
-  const grid = box.createDiv({ cls: "inkwell-contribution-grid" });
+  const grid = box.createDiv({ cls: "pilcrow-contribution-grid" });
   const card = (name: string, lines: [number | null, string][]) => {
-    const el = grid.createDiv({ cls: "inkwell-contribution-card" });
-    el.createDiv({ cls: "inkwell-label", text: name });
+    const el = grid.createDiv({ cls: "pilcrow-contribution-card" });
+    el.createDiv({ cls: "pilcrow-label", text: name });
     for (const [v, label] of lines) {
       if (v === null) continue;
-      const line = el.createDiv({ cls: "inkwell-contribution-line" });
-      line.createSpan({ cls: "inkwell-contribution-num", text: n(v) });
+      const line = el.createDiv({ cls: "pilcrow-contribution-line" });
+      line.createSpan({ cls: "pilcrow-contribution-num", text: n(v) });
       line.createSpan({ text: " " + label });
     }
   };
@@ -291,9 +291,9 @@ function renderContribution(box: HTMLElement, c: Contribution, title: string | u
   ]);
 }
 
-// ---------- Recent practice: inkwell-recent ----------
+// ---------- Recent practice: pilcrow-recent ----------
 
-/** A practice note as `inkwell-recent` reads it. */
+/** A practice note as `pilcrow-recent` reads it. */
 export interface PracticeNote {
   path: string;
   basename: string;
@@ -304,7 +304,7 @@ export interface PracticeNote {
   minutes: number;
 }
 
-/** One row of `inkwell-recent`. */
+/** One row of `pilcrow-recent`. */
 export interface RecentRow {
   path: string;
   kind: "exercise" | "journal";
@@ -326,7 +326,7 @@ export function whenWorked(mtime: number, today: moment.Moment): string {
 }
 
 /**
- * The rows of `inkwell-recent`: exercises and journal entries, last worked on first. A journal is titled by its
+ * The rows of `pilcrow-recent`: exercises and journal entries, last worked on first. A journal is titled by its
  * day ("Friday 27 Nov"), from `created` or else its file name in the journal date format.
  */
 export function recentPractice(notes: readonly PracticeNote[], today: moment.Moment, limit: number, journalFormat: string): RecentRow[] {
@@ -345,10 +345,10 @@ export function recentPractice(notes: readonly PracticeNote[], today: moment.Mom
     });
 }
 
-async function renderRecent(box: HTMLElement, plugin: InkwellPlugin, hoverParent: LiveBlock, sourcePath: string, o: Record<string, string>) {
+async function renderRecent(box: HTMLElement, plugin: PilcrowPlugin, hoverParent: LiveBlock, sourcePath: string, o: Record<string, string>) {
   const { app, settings } = plugin;
-  box.addClass("inkwell-block", "inkwell-recent");
-  if (o.title !== "none") box.createDiv({ cls: "inkwell-prompt-label", text: o.title || "Recent practice" });
+  box.addClass("pilcrow-block", "pilcrow-recent");
+  if (o.title !== "none") box.createDiv({ cls: "pilcrow-prompt-label", text: o.title || "Recent practice" });
   const practice = (p: string) => under(p, settings.folders.journal) || under(p, settings.folders.writings);
   const notes: PracticeNote[] = allNotes(plugin)
     .filter((x) => practice(x.file.path))
@@ -362,14 +362,14 @@ async function renderRecent(box: HTMLElement, plugin: InkwellPlugin, hoverParent
     }));
   const rows = recentPractice(notes, moment(), parseInt(o.limit ?? "", 10) || 7, settings.journalDateFormat);
   if (!rows.length) {
-    box.createDiv({ cls: "inkwell-muted", text: "No exercises or journal entries yet." });
+    box.createDiv({ cls: "pilcrow-muted", text: "No exercises or journal entries yet." });
     return;
   }
-  const list = box.createDiv({ cls: "inkwell-recent-list" });
+  const list = box.createDiv({ cls: "pilcrow-recent-list" });
   for (const r of rows) {
-    const row = list.createDiv({ cls: `inkwell-recent-row is-${r.kind}` });
-    setIcon(row.createSpan({ cls: "inkwell-recent-icon", attr: { "aria-label": r.kind === "journal" ? "Journal" : "Exercise" } }), r.kind === "journal" ? "notebook-pen" : "pen-line");
-    const a = row.createEl("a", { cls: "inkwell-recent-title internal-link", text: r.title, attr: { "data-href": r.path, href: r.path } });
+    const row = list.createDiv({ cls: `pilcrow-recent-row is-${r.kind}` });
+    setIcon(row.createSpan({ cls: "pilcrow-recent-icon", attr: { "aria-label": r.kind === "journal" ? "Journal" : "Exercise" } }), r.kind === "journal" ? "notebook-pen" : "pen-line");
+    const a = row.createEl("a", { cls: "pilcrow-recent-title internal-link", text: r.title, attr: { "data-href": r.path, href: r.path } });
     a.onclick = (ev) => {
       ev.preventDefault();
       void app.workspace.openLinkText(r.path, sourcePath, Keymap.isModEvent(ev));
@@ -377,27 +377,27 @@ async function renderRecent(box: HTMLElement, plugin: InkwellPlugin, hoverParent
     // Hovering previews the note, like any internal link in reading view.
     a.onmouseover = (event) => app.workspace.trigger("hover-link", { event, source: "preview", hoverParent, targetEl: a, linktext: r.path, sourcePath });
     const words = await plugin.words.words((p) => p === r.path, "1970-01-01");
-    const meta = row.createSpan({ cls: "inkwell-recent-meta" });
+    const meta = row.createSpan({ cls: "pilcrow-recent-meta" });
     for (const part of [words > 0 ? plural(words, "word") : "", r.minutes]) if (part) meta.createSpan({ text: part });
-    row.createSpan({ cls: "inkwell-recent-when", text: r.when });
+    row.createSpan({ cls: "pilcrow-recent-when", text: r.when });
   }
 }
 
-export function registerContributionBlocks(plugin: InkwellPlugin): void {
-  // ```inkwell-practice```  (option: title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-practice", (src, el, ctx) => {
+export function registerContributionBlocks(plugin: PilcrowPlugin): void {
+  // ```pilcrow-practice```  (option: title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-practice", (src, el, ctx) => {
     const o = opts(src);
     ctx.addChild(new LiveBlock(el, plugin, async (box) => renderPractice(box, await practiceWeek(plugin), o.title)));
   });
 
-  // ```inkwell-recent```  (options: limit: 7, title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-recent", (src, el, ctx) => {
+  // ```pilcrow-recent```  (options: limit: 7, title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-recent", (src, el, ctx) => {
     const o = opts(src);
     ctx.addChild(new LiveBlock(el, plugin, (box, child) => renderRecent(box, plugin, child, ctx.sourcePath, o)));
   });
 
-  // ```inkwell-contribution```  (options: period: week|month|year|all, title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-contribution", (src, el, ctx) => {
+  // ```pilcrow-contribution```  (options: period: week|month|year|all, title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-contribution", (src, el, ctx) => {
     const o = opts(src);
     let period: Period = PERIODS.includes(o.period as Period) ? (o.period as Period) : "month";
     const block = new LiveBlock(el, plugin, async (box) =>

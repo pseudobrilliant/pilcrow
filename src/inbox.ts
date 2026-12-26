@@ -1,5 +1,5 @@
 import { debounce, ItemView, Menu, moment, normalizePath, Notice, setIcon, TFile, TFolder, WorkspaceLeaf } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { CaptureModal } from "./capture";
 import { createExercise } from "./exercise";
 import { askForm, pick } from "./modals";
@@ -8,11 +8,11 @@ import { RESOURCE_KINDS, RESOURCE_LABELS } from "./resources";
 import { askStoryDetails, createShortStory } from "./stories";
 import { moveFile, slugWords, stripFrontmatter, fmOf, type Frontmatter, fmStr } from "./util";
 
-export const INBOX_VIEW = "inkwell-inbox";
+export const INBOX_VIEW = "pilcrow-inbox";
 
 
 /** Captures still in the Inbox (top level only — Archive/ doesn't count), newest first. */
-export function listInbox(plugin: InkwellPlugin): TFile[] {
+export function listInbox(plugin: PilcrowPlugin): TFile[] {
   const folder = plugin.app.vault.getAbstractFileByPath(normalizePath(plugin.settings.folders.inbox));
   if (!(folder instanceof TFolder)) return [];
   const created = (f: TFile) => {
@@ -25,7 +25,7 @@ export function listInbox(plugin: InkwellPlugin): TFile[] {
     .sort((a, b) => created(b) - created(a));
 }
 
-export function isInboxFile(plugin: InkwellPlugin, file: TFile | null): file is TFile {
+export function isInboxFile(plugin: PilcrowPlugin, file: TFile | null): file is TFile {
   return !!file && file.parent?.path === normalizePath(plugin.settings.folders.inbox);
 }
 
@@ -38,7 +38,7 @@ interface Destination {
   isProject: boolean;
 }
 
-function destinations(plugin: InkwellPlugin): Destination[] {
+function destinations(plugin: PilcrowPlugin): Destination[] {
   const out: Destination[] = [];
   for (const [root, label] of [
     [plugin.settings.folders.writing, "story"],
@@ -53,15 +53,15 @@ function destinations(plugin: InkwellPlugin): Destination[] {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-async function bodyOf(plugin: InkwellPlugin, file: TFile): Promise<string> {
+async function bodyOf(plugin: PilcrowPlugin, file: TFile): Promise<string> {
   return stripFrontmatter(await plugin.app.vault.read(file)).trim();
 }
 
-export async function archiveCapture(plugin: InkwellPlugin, file: TFile): Promise<void> {
+export async function archiveCapture(plugin: PilcrowPlugin, file: TFile): Promise<void> {
   await moveFile(plugin.app, file, `${plugin.settings.folders.inbox}/Archive`);
 }
 
-async function sendToStory(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function sendToStory(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const d = await pick(plugin.app, destinations(plugin), (x) => x.name, "Send to which story or project?");
   if (!d) return false;
   // Research captures go to a project's Research/ folder; everything else to Notes/.
@@ -73,14 +73,14 @@ async function sendToStory(plugin: InkwellPlugin, file: TFile): Promise<boolean>
   return true;
 }
 
-async function toExercise(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function toExercise(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const ex = await createExercise(plugin, null, { text: await bodyOf(plugin, file) });
   if (!ex) return false;
   await archiveCapture(plugin, file);
   return true;
 }
 
-async function toPrompt(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function toPrompt(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const text = await bodyOf(plugin, file);
   await plugin.app.fileManager.processFrontMatter(file, (fm: Frontmatter) => {
     fm.type = "prompt";
@@ -95,7 +95,7 @@ async function toPrompt(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
   return true;
 }
 
-async function toStory(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function toStory(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const text = await bodyOf(plugin, file);
   const firstLine = text.split("\n")[0] ?? "";
   const input = await askStoryDetails(plugin, {
@@ -111,7 +111,7 @@ async function toStory(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
   return true;
 }
 
-async function toProject(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function toProject(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const text = await bodyOf(plugin, file);
   const firstLine = text.split("\n")[0] ?? "";
   const input = await askProjectDetails(plugin, {
@@ -128,7 +128,7 @@ async function toProject(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
   return true;
 }
 
-async function toResource(plugin: InkwellPlugin, file: TFile): Promise<boolean> {
+async function toResource(plugin: PilcrowPlugin, file: TFile): Promise<boolean> {
   const kind = await pick(plugin.app, [...RESOURCE_KINDS], (k) => RESOURCE_LABELS[k], "What kind of resource?");
   if (!kind) return false;
   const text = await bodyOf(plugin, file);
@@ -152,13 +152,13 @@ async function toResource(plugin: InkwellPlugin, file: TFile): Promise<boolean> 
   return true;
 }
 
-export function triageMenu(plugin: InkwellPlugin, file: TFile, menu: Menu): void {
+export function triageMenu(plugin: PilcrowPlugin, file: TFile, menu: Menu): void {
   const kind = fmOf(plugin.app, file)?.kind;
   const item = (title: string, icon: string, fn: () => Promise<unknown>) =>
     menu.addItem((i) =>
       i.setTitle(title).setIcon(icon).onClick(() => {
         fn().catch((e) => {
-          console.error("Inkwell triage failed", e);
+          console.error("Pilcrow triage failed", e);
           new Notice(`Failed: ${(e as Error).message}`);
         });
       })
@@ -177,7 +177,7 @@ export function triageMenu(plugin: InkwellPlugin, file: TFile, menu: Menu): void
 // ---------- Panel ----------
 
 export class InboxView extends ItemView {
-  constructor(leaf: WorkspaceLeaf, private plugin: InkwellPlugin) {
+  constructor(leaf: WorkspaceLeaf, private plugin: PilcrowPlugin) {
     super(leaf);
   }
   getViewType() {
@@ -204,31 +204,31 @@ export class InboxView extends ItemView {
   async render() {
     const el = this.contentEl;
     el.empty();
-    el.addClass("inkwell-inbox");
+    el.addClass("pilcrow-inbox");
     const files = listInbox(this.plugin);
 
-    const header = el.createDiv({ cls: "inkwell-inbox-header" });
-    header.createSpan({ cls: "inkwell-inbox-title", text: "Inbox" });
-    header.createSpan({ cls: "inkwell-inbox-count", text: String(files.length) });
+    const header = el.createDiv({ cls: "pilcrow-inbox-header" });
+    header.createSpan({ cls: "pilcrow-inbox-title", text: "Inbox" });
+    header.createSpan({ cls: "pilcrow-inbox-count", text: String(files.length) });
     const add = header.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Quick capture" } });
     setIcon(add, "plus");
     add.onclick = () => new CaptureModal(this.app, this.plugin).open();
 
     if (!files.length) {
-      el.createDiv({ cls: "inkwell-inbox-empty", text: "Inbox zero ✨" });
+      el.createDiv({ cls: "pilcrow-inbox-empty", text: "Inbox zero ✨" });
       return;
     }
 
-    const list = el.createDiv({ cls: "inkwell-inbox-list" });
+    const list = el.createDiv({ cls: "pilcrow-inbox-list" });
     for (const file of files) {
       const fm = fmOf(this.app, file);
-      const row = list.createDiv({ cls: "inkwell-inbox-item" });
-      const meta = row.createDiv({ cls: "inkwell-inbox-meta" });
-      meta.createSpan({ cls: "inkwell-kind", text: fmStr(fm?.kind) || fmStr(fm?.type) || "note" });
+      const row = list.createDiv({ cls: "pilcrow-inbox-item" });
+      const meta = row.createDiv({ cls: "pilcrow-inbox-meta" });
+      meta.createSpan({ cls: "pilcrow-kind", text: fmStr(fm?.kind) || fmStr(fm?.type) || "note" });
       const created = fmStr(fm?.created) ? moment(fmStr(fm?.created)) : moment(file.stat.ctime);
-      meta.createSpan({ cls: "inkwell-inbox-age", text: created.isValid() ? created.fromNow() : "" });
+      meta.createSpan({ cls: "pilcrow-inbox-age", text: created.isValid() ? created.fromNow() : "" });
 
-      const actions = meta.createDiv({ cls: "inkwell-inbox-actions" });
+      const actions = meta.createDiv({ cls: "pilcrow-inbox-actions" });
       const archive = actions.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "Archive" } });
       setIcon(archive, "archive");
       archive.onclick = (e) => {
@@ -244,7 +244,7 @@ export class InboxView extends ItemView {
         menu.showAtMouseEvent(e);
       };
 
-      const preview = row.createDiv({ cls: "inkwell-inbox-preview" });
+      const preview = row.createDiv({ cls: "pilcrow-inbox-preview" });
       const body = stripFrontmatter(await this.app.vault.cachedRead(file)).trim();
       preview.setText(body.length > 160 ? body.slice(0, 160) + "…" : body || file.basename);
       row.onclick = () => this.app.workspace.getLeaf(false).openFile(file);

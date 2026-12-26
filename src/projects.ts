@@ -1,5 +1,5 @@
 import { moment, normalizePath, Notice, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm, pick } from "./modals";
 import { loadTemplate, render } from "./templates";
 import { cleanName, createNote, ensureFolder, uniquePath, fmOf, fmStr } from "./util";
@@ -18,7 +18,7 @@ export interface LongProject {
 
 
 /** Read a project folder. Returns null if it has no project note (type: storyline). */
-export function projectFromFolder(plugin: InkwellPlugin, f: TFolder): LongProject | null {
+export function projectFromFolder(plugin: PilcrowPlugin, f: TFolder): LongProject | null {
   const files = f.children.filter((c): c is TFile => c instanceof TFile && c.extension === "md");
   const hub = files.find((c) => fmOf(plugin.app, c)?.type === "storyline") ?? null;
   if (!hub) return null;
@@ -34,7 +34,7 @@ export function projectFromFolder(plugin: InkwellPlugin, f: TFolder): LongProjec
   return { name: f.name, folder: f, hub, scenes };
 }
 
-export function listLongProjects(plugin: InkwellPlugin): LongProject[] {
+export function listLongProjects(plugin: PilcrowPlugin): LongProject[] {
   const root = plugin.app.vault.getAbstractFileByPath(normalizePath(plugin.settings.folders.longProjects));
   if (!(root instanceof TFolder)) return [];
   const out: LongProject[] = [];
@@ -47,7 +47,7 @@ export function listLongProjects(plugin: InkwellPlugin): LongProject[] {
 }
 
 /** The project a file belongs to, if it sits inside a project folder. */
-export function projectForFile(plugin: InkwellPlugin, file: TFile | null): LongProject | null {
+export function projectForFile(plugin: PilcrowPlugin, file: TFile | null): LongProject | null {
   if (!file) return null;
   const root = normalizePath(plugin.settings.folders.longProjects);
   if (!file.path.startsWith(root + "/")) return null;
@@ -56,7 +56,7 @@ export function projectForFile(plugin: InkwellPlugin, file: TFile | null): LongP
   return folder instanceof TFolder ? projectFromFolder(plugin, folder) : null;
 }
 
-export async function projectWords(plugin: InkwellPlugin, p: LongProject): Promise<number> {
+export async function projectWords(plugin: PilcrowPlugin, p: LongProject): Promise<number> {
   let n = 0;
   for (const s of p.scenes) n += countWords(await plugin.app.vault.cachedRead(s));
   return n;
@@ -69,7 +69,7 @@ export interface ProjectProgress {
   lastWorked: number | null;
 }
 
-export async function projectProgress(plugin: InkwellPlugin, p: LongProject): Promise<ProjectProgress> {
+export async function projectProgress(plugin: PilcrowPlugin, p: LongProject): Promise<ProjectProgress> {
   const fm = p.hub ? fmOf(plugin.app, p.hub) : undefined;
   return {
     status: fmStr(fm?.status),
@@ -87,7 +87,7 @@ export interface ProjectInput {
 }
 
 export async function askProjectDetails(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   prefill: Partial<ProjectInput> = {},
   heading = "New project"
 ): Promise<ProjectInput | null> {
@@ -106,7 +106,7 @@ export async function askProjectDetails(
 
 /** Build the project layout. Returns null if the folder already exists. */
 export async function createProject(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   input: ProjectInput,
   opts: { hubFields?: Record<string, unknown>; open?: boolean } = {}
 ): Promise<LongProject | null> {
@@ -142,7 +142,7 @@ export async function createProject(
 }
 
 /** New project from scratch: project note plus the full folder layout. */
-export async function newProject(plugin: InkwellPlugin): Promise<void> {
+export async function newProject(plugin: PilcrowPlugin): Promise<void> {
   const input = await askProjectDetails(plugin);
   if (input && (await createProject(plugin, input))) new Notice(`Project "${input.title}" created.`);
 }
@@ -155,7 +155,7 @@ export function sceneFileName(seq: number, title: string): string {
 
 /** Create a scene at the end of a project. Sequence numbers use gaps of 10. */
 export async function createScene(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   project: LongProject,
   title: string,
   opts: { body?: string; status?: string; fields?: Record<string, unknown>; open?: boolean } = {}
@@ -188,7 +188,7 @@ export async function createScene(
 }
 
 /** "New scene": in the current project, or a chosen one. */
-export async function newScene(plugin: InkwellPlugin, project?: LongProject | null): Promise<void> {
+export async function newScene(plugin: PilcrowPlugin, project?: LongProject | null): Promise<void> {
   project = project ?? projectForFile(plugin, plugin.app.workspace.getActiveFile());
   if (!project) {
     const all = listLongProjects(plugin);

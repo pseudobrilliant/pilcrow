@@ -3,7 +3,7 @@
  * snapshots in `Archive/`; snapshot notes already there are left as they are.
  */
 import { Notice, type App, type TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import type { Story } from "./stories";
 import { blockHost } from "./blockhost";
 import { findBlocks, revisionLabel, type RevisionAction, type WritingBlock } from "./writingblocks";
@@ -52,7 +52,7 @@ export async function draftRevisions(app: App, draft: TFile): Promise<DraftRevis
 }
 
 /** Act on the draft's revision block, as its toolbar would. Returns whether the draft changed. */
-async function reviseDraft(plugin: InkwellPlugin, story: Story, action: RevisionAction): Promise<boolean> {
+async function reviseDraft(plugin: PilcrowPlugin, story: Story, action: RevisionAction): Promise<boolean> {
   const { app } = plugin;
   const draft = story.draft;
   if (!draft) {
@@ -69,13 +69,13 @@ async function reviseDraft(plugin: InkwellPlugin, story: Story, action: Revision
 }
 
 /** "New revision" from the story panel: keep the draft's current text as a revision. */
-export async function keepDraftRevision(plugin: InkwellPlugin, story: Story): Promise<boolean> {
+export async function keepDraftRevision(plugin: PilcrowPlugin, story: Story): Promise<boolean> {
   const kept = await reviseDraft(plugin, story, { kind: "new" });
   if (kept) new Notice("Kept a new revision of the draft.");
   return kept;
 }
 
 /** Show one of the draft's revisions in its block (a row in the story panel). */
-export async function showDraftRevision(plugin: InkwellPlugin, story: Story, index: number | "current"): Promise<boolean> {
+export async function showDraftRevision(plugin: PilcrowPlugin, story: Story, index: number | "current"): Promise<boolean> {
   return reviseDraft(plugin, story, { kind: "show", index });
 }

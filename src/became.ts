@@ -1,10 +1,10 @@
 import { Notice, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askStoryDetails, createShortStory } from "./stories";
 import { sectionText, stripFrontmatter, fmOf, type Frontmatter, fmStr } from "./util";
 import { unwrapBlocks } from "./writingblocks";
 
-export function isExercise(plugin: InkwellPlugin, file: TFile | null): file is TFile {
+export function isExercise(plugin: PilcrowPlugin, file: TFile | null): file is TFile {
   return !!file && fmOf(plugin.app, file)?.type === "exercise";
 }
 
@@ -18,7 +18,7 @@ export function workSection(text: string): string {
 }
 
 /** Promote an exercise into a short story. The exercise is copied, never changed except for `became`. */
-export async function exerciseBecameStory(plugin: InkwellPlugin, exercise: TFile): Promise<void> {
+export async function exerciseBecameStory(plugin: PilcrowPlugin, exercise: TFile): Promise<void> {
   const { app } = plugin;
   const fm = fmOf(app, exercise);
   if (fm?.became) {

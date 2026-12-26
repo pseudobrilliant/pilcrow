@@ -1,5 +1,5 @@
 import { moment, normalizePath, Notice, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm, pick } from "./modals";
 import { loadTemplate, render } from "./templates";
 import { cleanName, createNote, ensureFolder, fmOf, fmStr, uniquePath } from "./util";
@@ -11,7 +11,7 @@ export interface Drill {
 }
 
 /** Drill notes in the drills folder (subfolders included). Notes without a type count too. */
-export function listDrills(plugin: InkwellPlugin): Drill[] {
+export function listDrills(plugin: PilcrowPlugin): Drill[] {
   const { app } = plugin;
   const folder = app.vault.getAbstractFileByPath(normalizePath(plugin.settings.folders.drills));
   if (!(folder instanceof TFolder)) return [];
@@ -30,24 +30,24 @@ export function listDrills(plugin: InkwellPlugin): Drill[] {
   return out.sort((a, b) => a.file.basename.localeCompare(b.file.basename));
 }
 
-export function drillFor(plugin: InkwellPlugin, file: TFile | null): Drill | null {
+export function drillFor(plugin: PilcrowPlugin, file: TFile | null): Drill | null {
   if (!file || fmOf(plugin.app, file)?.type !== "drill") return null;
   return listDrills(plugin).find((d) => d.file.path === file.path) ?? null;
 }
 
 /** Ask for a drill (the active note if it is one), for starting an exercise. */
-export async function pickDrill(plugin: InkwellPlugin): Promise<Drill | null> {
+export async function pickDrill(plugin: PilcrowPlugin): Promise<Drill | null> {
   const active = drillFor(plugin, plugin.app.workspace.getActiveFile());
   if (active) return active;
   const drills = listDrills(plugin);
   if (!drills.length) {
-    new Notice(`No drills yet in "${plugin.settings.folders.drills}". Use "Inkwell: New drill" or "Inkwell: Add starter drills".`);
+    new Notice(`No drills yet in "${plugin.settings.folders.drills}". Use "Pilcrow: New drill" or "Pilcrow: Add starter drills".`);
     return null;
   }
   return pick(plugin.app, drills, (d) => (d.skill ? `${d.file.basename} · ${d.skill}` : d.file.basename), "Pick a drill");
 }
 
-export async function newDrill(plugin: InkwellPlugin): Promise<void> {
+export async function newDrill(plugin: PilcrowPlugin): Promise<void> {
   const { app, settings } = plugin;
   const v = await askForm(app, "New drill", [
     { key: "name", label: "Name", required: true },
@@ -70,7 +70,7 @@ export async function newDrill(plugin: InkwellPlugin): Promise<void> {
 }
 
 /** Add the starter drills to the drills folder. Skips any whose note already exists. */
-export async function addStarterDrills(plugin: InkwellPlugin): Promise<void> {
+export async function addStarterDrills(plugin: PilcrowPlugin): Promise<void> {
   const { app, settings } = plugin;
   const folder = normalizePath(settings.folders.drills);
   await ensureFolder(app, folder);

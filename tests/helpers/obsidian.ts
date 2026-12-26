@@ -1,5 +1,5 @@
 /**
- * A minimal stand-in for the `obsidian` module, enough to load Inkwell's modules in Node.
+ * A minimal stand-in for the `obsidian` module, enough to load Pilcrow's modules in Node.
  * Classes used with `instanceof` (TFile, TFolder) are real here; UI classes are empty shells.
  * The in-memory vault in fake-app.ts builds its files from these same classes.
  */
@@ -89,4 +89,9 @@ export class App extends Shell {}
 export const MarkdownRenderer = { render: async () => undefined };
 export const Platform = { isMobile: false, isDesktop: true };
 export function setIcon() {}
+/** Icons registered with `addIcon`, by id. */
+export const icons = new Map<string, string>();
+export function addIcon(id: string, svg: string): void {
+  icons.set(id, svg);
+}
 export const Keymap = { isModEvent: () => false };

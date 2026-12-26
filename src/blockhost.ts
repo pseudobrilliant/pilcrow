@@ -1,9 +1,9 @@
 /**
- * Inkwell's side of writing blocks: what it does around them, kept out of the block code itself
+ * Pilcrow's side of writing blocks: what it does around them, kept out of the block code itself
  * (openspec/changes/archive/2026-11-26-writing-blocks/design.md, decision 10). The blocks call this through `WritingBlockHost`.
  */
 import type { App, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { blockAtLine, findBlocks, previousRevision, REVISION, wrapBody, type RevisionAction, type WritingBlock } from "./writingblocks";
 import { reviseInEditor, wordCountTool, type WritingBlockHost } from "./writingblocktoolbar";
 import { newWritingBlock, writingBlockEditor } from "./writingblockeditor";
@@ -13,9 +13,9 @@ import { TypewriterMode } from "./integrations/typewriter-mode";
 /**
  * Typewriter Mode, if installed, is on only while the writer is writing in a block.
  * The toolbar's tools are the word count, then the writing timer; each revision a block keeps stops and logs the timer (spec writing-timer).
- * Words the writer types in blocks go to Inkwell's word log (spec word-log).
+ * Words the writer types in blocks go to Pilcrow's word log (spec word-log).
  */
-export function blockHost(plugin: InkwellPlugin): WritingBlockHost {
+export function blockHost(plugin: PilcrowPlugin): WritingBlockHost {
   const typewriter = new TypewriterMode(plugin.app);
   return {
     app: plugin.app,
@@ -55,7 +55,7 @@ const REVISION_COMMANDS: { id: string; name: string; action: (b: WritingBlock) =
   { id: "block-next-revision", name: "Show next revision", action: (b) => (b.shows === "current" ? null : { kind: "step", by: 1 }) },
 ];
 
-export function registerWritingBlocks(plugin: InkwellPlugin): void {
+export function registerWritingBlocks(plugin: PilcrowPlugin): void {
   const host = blockHost(plugin);
   plugin.registerEditorExtension(writingBlockEditor(host));
   registerWritingBlockView(plugin, host);

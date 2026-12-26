@@ -5,13 +5,13 @@ import { fakePlugin, FakeApp } from "./helpers/fake-app";
 const HOME = "00 - Home/00 - Home.md";
 
 describe("Home", () => {
-  it("a new Home uses Inkwell's word blocks and no Keep the Rhythm blocks", async () => {
+  it("a new Home uses Pilcrow's word blocks and no Keep the Rhythm blocks", async () => {
     const plugin = fakePlugin();
     await openHome(plugin);
     const text = plugin.app.textOf(HOME) ?? "";
-    expect(text).toContain("```inkwell-heatmap\nof: all\nweeks: 48\n```");
-    expect(text).toContain("```inkwell-words");
-    expect(text).toContain("```inkwell-recent");
+    expect(text).toContain("```pilcrow-heatmap\nof: all\nweeks: 48\n```");
+    expect(text).toContain("```pilcrow-words");
+    expect(text).toContain("```pilcrow-recent");
     expect(text).not.toContain('file.inFolder("01 - Practice")');
     expect(text).not.toContain("ktr-");
     expect(plugin.app.opened).toEqual([HOME]);

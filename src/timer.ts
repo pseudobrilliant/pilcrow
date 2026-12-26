@@ -14,7 +14,7 @@
  * puts Obsidian in the background and survives a reload.
  */
 import { MarkdownView, Menu, Notice, TFile, setIcon, type Editor } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { fmOf, fmStr, type Frontmatter } from "./util";
 import * as T from "./timerstate";
 import type { TimerState, Timing } from "./timerstate";
@@ -24,10 +24,10 @@ import { findBlocks, stillWriting, type WritingBlock } from "./writingblocks";
 export type { TimerState } from "./timerstate";
 
 /** Device-local storage key for the running timer: each device times its own writing, and it never syncs. */
-export const TIMER_STORAGE_KEY = "inkwell-timer";
+export const TIMER_STORAGE_KEY = "pilcrow-timer";
 
 /** Notes the timer can run on by command: exercises, journal entries, and notes with a timed block. */
-export function isTimedNote(plugin: InkwellPlugin, file: TFile | null, text = ""): file is TFile {
+export function isTimedNote(plugin: PilcrowPlugin, file: TFile | null, text = ""): file is TFile {
   if (!file) return false;
   const type = fmStr(fmOf(plugin.app, file)?.type);
   return type === "exercise" || type === "journal" || findBlocks(text).some((b) => b.timer);
@@ -50,10 +50,10 @@ export class WritingTimer {
   /** The timer as a block toolbar tool, for the host to register. */
   readonly tool: BlockTool = { id: "timer", render: (el, ctx) => this.renderTool(el, ctx.sourcePath, ctx.block) };
 
-  constructor(private plugin: InkwellPlugin) {
+  constructor(private plugin: PilcrowPlugin) {
     const { app } = plugin;
     this.statusEl = plugin.addStatusBarItem();
-    this.statusEl.addClass("mod-clickable", "inkwell-timer-status");
+    this.statusEl.addClass("mod-clickable", "pilcrow-timer-status");
     this.statusEl.onClickEvent((evt) => this.menu().showAtMouseEvent(evt));
 
     const stored: unknown = app.loadLocalStorage(TIMER_STORAGE_KEY);
@@ -288,11 +288,11 @@ export class WritingTimer {
       let el = this.actions.get(view);
       if (!el) {
         el = view.addAction("timer", "Writing timer", (evt) => this.menu().showAtMouseEvent(evt));
-        el.addClass("inkwell-timer-action");
-        el.createSpan({ cls: "inkwell-timer-time" });
+        el.addClass("pilcrow-timer-action");
+        el.createSpan({ cls: "pilcrow-timer-time" });
         this.actions.set(view, el);
       }
-      el.find(".inkwell-timer-time")?.setText(s.phase === "armed" ? "" : this.label());
+      el.find(".pilcrow-timer-time")?.setText(s.phase === "armed" ? "" : this.label());
       el.setAttr("aria-label", this.tooltip());
       el.toggleClass("is-paused", s.phase !== "running");
     }
@@ -312,15 +312,15 @@ export class WritingTimer {
     const file = this.plugin.app.vault.getFileByPath(path);
     if (!file || !stillWriting(block)) return;
     el.dataset.path = path;
-    const button = el.createEl("button", { cls: "inkwell-timer-tool" });
-    const ring = button.createSvg("svg", { cls: "inkwell-timer-ring", attr: { viewBox: "0 0 20 20", "aria-hidden": "true" } });
-    ring.createSvg("circle", { cls: "inkwell-timer-ring-track", attr: { cx: 10, cy: 10, r: 8, pathLength: 100 } });
+    const button = el.createEl("button", { cls: "pilcrow-timer-tool" });
+    const ring = button.createSvg("svg", { cls: "pilcrow-timer-ring", attr: { viewBox: "0 0 20 20", "aria-hidden": "true" } });
+    ring.createSvg("circle", { cls: "pilcrow-timer-ring-track", attr: { cx: 10, cy: 10, r: 8, pathLength: 100 } });
     ring.createSvg("circle", {
-      cls: "inkwell-timer-ring-arc",
+      cls: "pilcrow-timer-ring-arc",
       attr: { cx: 10, cy: 10, r: 8, pathLength: 100, "stroke-dasharray": 100, "stroke-dashoffset": 100, transform: "rotate(-90 10 10)" },
     });
-    setIcon(button.createSpan({ cls: "inkwell-timer-tool-icon" }), "timer");
-    button.createSpan({ cls: "inkwell-timer-time" });
+    setIcon(button.createSpan({ cls: "pilcrow-timer-tool-icon" }), "timer");
+    button.createSpan({ cls: "pilcrow-timer-time" });
     // Like the modes: a tap on the toolbar isn't a tap in the writing, so the cursor stays put.
     button.addEventListener("mousedown", (e) => {
       e.preventDefault();
@@ -346,13 +346,13 @@ export class WritingTimer {
     const s = this.state;
     const mine = !!s && s.path === el.dataset.path;
     el.toggleClass("is-hidden", !!s && !mine);
-    const button = el.find(".inkwell-timer-tool");
+    const button = el.find(".pilcrow-timer-tool");
     if (!button) return;
     const progress = mine ? T.goalProgress(s, Date.now()) : null;
-    button.find(".inkwell-timer-ring")?.toggleClass("is-hidden", progress === null);
-    button.find(".inkwell-timer-tool-icon")?.toggleClass("is-hidden", progress !== null);
-    button.find(".inkwell-timer-ring-arc")?.setAttr("stroke-dashoffset", String(100 - (progress ?? 0) * 100));
-    button.find(".inkwell-timer-time")?.setText(mine ? T.clock(T.elapsed(s, Date.now())) : "");
+    button.find(".pilcrow-timer-ring")?.toggleClass("is-hidden", progress === null);
+    button.find(".pilcrow-timer-tool-icon")?.toggleClass("is-hidden", progress !== null);
+    button.find(".pilcrow-timer-ring-arc")?.setAttr("stroke-dashoffset", String(100 - (progress ?? 0) * 100));
+    button.find(".pilcrow-timer-time")?.setText(mine ? T.clock(T.elapsed(s, Date.now())) : "");
     button.toggleClass("is-paused", mine && s.phase !== "running");
     button.setAttr("aria-label", mine ? this.tooltip() : "Start writing timer");
   }

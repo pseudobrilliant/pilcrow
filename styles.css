@@ -1,43 +1,43 @@
-/* Inkwell — quick capture */
-.inkwell-capture-kinds {
+/* Pilcrow — quick capture */
+.pilcrow-capture-kinds {
   display: flex;
   flex-wrap: wrap;
   gap: var(--size-4-2);
   margin-bottom: var(--size-4-3);
 }
-.inkwell-capture-kinds button.is-active {
+.pilcrow-capture-kinds button.is-active {
   background-color: var(--interactive-accent);
   color: var(--text-on-accent);
 }
-.inkwell-capture-group {
+.pilcrow-capture-group {
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: var(--size-4-1);
 }
-.inkwell-capture-fields {
+.pilcrow-capture-fields {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: var(--size-4-2) var(--size-4-3);
   align-items: center;
 }
-.inkwell-capture-fields label {
+.pilcrow-capture-fields label {
   color: var(--text-muted);
   font-size: var(--font-ui-small);
 }
-.inkwell-capture-fields input,
-.inkwell-capture-fields textarea {
+.pilcrow-capture-fields input,
+.pilcrow-capture-fields textarea {
   width: 100%;
 }
-.inkwell-capture-text {
+.pilcrow-capture-text {
   resize: vertical;
 }
-.is-mobile .inkwell-capture-fields {
+.is-mobile .pilcrow-capture-fields {
   grid-template-columns: 1fr;
   gap: var(--size-4-1);
 }
-.inkwell-capture-input {
+.pilcrow-capture-input {
   width: 100%;
   min-height: 6em;
   resize: vertical;
@@ -45,90 +45,90 @@
 }
 
 /* Story progress */
-.inkwell-progress {
+.pilcrow-progress {
   width: 100%;
   height: 8px;
   margin-bottom: var(--size-4-2);
 }
 
 /* Random prompt */
-.inkwell-prompt-text {
+.pilcrow-prompt-text {
   font-size: var(--font-ui-larger);
   font-family: var(--font-text);
   line-height: 1.5;
 }
 
 /* Inbox panel */
-.inkwell-inbox-header {
+.pilcrow-inbox-header {
   display: flex;
   align-items: center;
   gap: var(--size-4-2);
   margin-bottom: var(--size-4-3);
 }
-.inkwell-inbox-title { font-weight: var(--font-semibold); font-size: var(--font-ui-medium); }
-.inkwell-inbox-count {
+.pilcrow-inbox-title { font-weight: var(--font-semibold); font-size: var(--font-ui-medium); }
+.pilcrow-inbox-count {
   background: var(--background-modifier-hover);
   border-radius: var(--radius-l);
   padding: 0 var(--size-4-2);
   font-size: var(--font-ui-small);
   color: var(--text-muted);
 }
-.inkwell-inbox-header .clickable-icon { margin-left: auto; }
-.inkwell-inbox-empty { color: var(--text-muted); text-align: center; padding: var(--size-4-8) 0; }
-.inkwell-inbox-item {
+.pilcrow-inbox-header .clickable-icon { margin-left: auto; }
+.pilcrow-inbox-empty { color: var(--text-muted); text-align: center; padding: var(--size-4-8) 0; }
+.pilcrow-inbox-item {
   padding: var(--size-4-2);
   border-radius: var(--radius-m);
   border: 1px solid var(--background-modifier-border);
   margin-bottom: var(--size-4-2);
   cursor: pointer;
 }
-.inkwell-inbox-item:hover { background: var(--background-modifier-hover); }
-.inkwell-inbox-meta { display: flex; align-items: center; gap: var(--size-4-2); font-size: var(--font-ui-smaller); color: var(--text-muted); }
-.inkwell-kind {
+.pilcrow-inbox-item:hover { background: var(--background-modifier-hover); }
+.pilcrow-inbox-meta { display: flex; align-items: center; gap: var(--size-4-2); font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.pilcrow-kind {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--text-accent);
   font-weight: var(--font-semibold);
 }
-.inkwell-inbox-actions { margin-left: auto; display: flex; }
-.inkwell-inbox-preview { margin-top: var(--size-4-1); font-size: var(--font-ui-small); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pilcrow-inbox-actions { margin-left: auto; display: flex; }
+.pilcrow-inbox-preview { margin-top: var(--size-4-1); font-size: var(--font-ui-small); white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Prompt block */
-.inkwell-prompt-block {
+.pilcrow-prompt-block {
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-m);
   padding: var(--size-4-3);
 }
-.inkwell-prompt-label { font-size: var(--font-ui-smaller); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.inkwell-prompt-block .inkwell-prompt-text { cursor: pointer; margin: var(--size-4-2) 0; }
-.inkwell-prompt-actions { display: flex; gap: var(--size-4-2); }
+.pilcrow-prompt-label { font-size: var(--font-ui-smaller); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.pilcrow-prompt-block .pilcrow-prompt-text { cursor: pointer; margin: var(--size-4-2) 0; }
+.pilcrow-prompt-actions { display: flex; gap: var(--size-4-2); }
 
 /* Story panel */
-.inkwell-story-head { display: flex; align-items: center; gap: var(--size-4-2); }
-.inkwell-story-title { margin: 0; flex: 1; cursor: pointer; }
-.inkwell-story-logline { color: var(--text-muted); font-style: italic; margin: var(--size-4-2) 0; }
-.inkwell-story-section { margin: var(--size-4-3) 0; }
-.inkwell-story-section ul { margin: var(--size-4-1) 0; padding-left: var(--size-4-5); }
-.inkwell-story-section a, .inkwell-story-list a { cursor: pointer; }
-.inkwell-label {
+.pilcrow-story-head { display: flex; align-items: center; gap: var(--size-4-2); }
+.pilcrow-story-title { margin: 0; flex: 1; cursor: pointer; }
+.pilcrow-story-logline { color: var(--text-muted); font-style: italic; margin: var(--size-4-2) 0; }
+.pilcrow-story-section { margin: var(--size-4-3) 0; }
+.pilcrow-story-section ul { margin: var(--size-4-1) 0; padding-left: var(--size-4-5); }
+.pilcrow-story-section a, .pilcrow-story-list a { cursor: pointer; }
+.pilcrow-label {
   display: flex; align-items: center; justify-content: space-between;
   font-size: var(--font-ui-smaller); color: var(--text-muted);
   text-transform: uppercase; letter-spacing: 0.04em;
 }
-.inkwell-story-stats { font-size: var(--font-ui-small); }
-.inkwell-muted { color: var(--text-muted); font-size: var(--font-ui-small); }
-.inkwell-next { width: 100%; }
-.inkwell-story-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); }
-.inkwell-story-actions button { display: inline-flex; align-items: center; gap: var(--size-2-1); }
-.inkwell-story-actions svg { width: var(--icon-s); height: var(--icon-s); }
+.pilcrow-story-stats { font-size: var(--font-ui-small); }
+.pilcrow-muted { color: var(--text-muted); font-size: var(--font-ui-small); }
+.pilcrow-next { width: 100%; }
+.pilcrow-story-actions { display: flex; flex-wrap: wrap; gap: var(--size-4-2); }
+.pilcrow-story-actions button { display: inline-flex; align-items: center; gap: var(--size-2-1); }
+.pilcrow-story-actions svg { width: var(--icon-s); height: var(--icon-s); }
 
 /* Home blocks */
-.inkwell-block { border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); padding: var(--size-4-3); }
-.inkwell-block-head { display: flex; align-items: center; gap: var(--size-4-2); font-weight: var(--font-semibold); margin-bottom: var(--size-4-2); }
-.inkwell-block-head button { margin-left: auto; }
-.inkwell-block a { cursor: pointer; }
-.inkwell-progress-table { width: 100%; font-size: var(--font-ui-small); }
-.inkwell-progress-table .inkwell-progress { height: 4px; margin: 0; }
+.pilcrow-block { border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m); padding: var(--size-4-3); }
+.pilcrow-block-head { display: flex; align-items: center; gap: var(--size-4-2); font-weight: var(--font-semibold); margin-bottom: var(--size-4-2); }
+.pilcrow-block-head button { margin-left: auto; }
+.pilcrow-block a { cursor: pointer; }
+.pilcrow-progress-table { width: 100%; font-size: var(--font-ui-small); }
+.pilcrow-progress-table .pilcrow-progress { height: 4px; margin: 0; }
 
 /* ==========================================================
    Home dashboard — notes with cssclasses: [home-page]
@@ -163,8 +163,8 @@
 .home-page h1 { font-size: 1.6em; margin-bottom: 0.2em; }
 
 /* Words and the heatmap sit in soft panels */
-.home-page .inkwell-words,
-.home-page .block-language-inkwell-heatmap {
+.home-page .pilcrow-words,
+.home-page .block-language-pilcrow-heatmap {
   background: var(--background-secondary);
   border: none;
   border-radius: 10px;
@@ -172,7 +172,7 @@
   margin: 0 0 var(--size-4-3);
 }
 /* the heatmap sits a step below the shortcut pills, the same step as between the two panels */
-.home-page .block-language-inkwell-heatmap { margin-top: var(--size-4-3); padding: var(--size-4-3) var(--size-4-4); }
+.home-page .block-language-pilcrow-heatmap { margin-top: var(--size-4-3); padding: var(--size-4-3) var(--size-4-4); }
 
 /* ---------- Quick moves: one compact row of pills ---------- */
 .home-page .callout[data-callout="moves"] {
@@ -245,64 +245,64 @@
 }
 
 /* space above the shortcut pills, below the words */
-.home-page .inkwell-words { margin-bottom: var(--size-4-5); }
+.home-page .pilcrow-words { margin-bottom: var(--size-4-5); }
 
-/* ---------- Heatmap (inkwell-heatmap, story panel) ----------
+/* ---------- Heatmap (pilcrow-heatmap, story panel) ----------
    One grid filled column by column: a column of day names, then one column per week,
    each a month name over seven days. Squares shrink to fit a narrow screen. */
 /* One column as wide as the grid, centred, so the summary and legend line up with the squares. */
-.inkwell-heatmap {
+.pilcrow-heatmap {
   /* the heatmap's shade: the theme's accent */
-  --inkwell-heat-color: var(--interactive-accent);
+  --pilcrow-heat-color: var(--interactive-accent);
   display: grid;
   grid-template-columns: minmax(0, max-content);
   justify-content: center;
   overflow-x: auto;
   padding: var(--size-2-1) 0;
 }
-.inkwell-heatmap-grid {
+.pilcrow-heatmap-grid {
   display: grid;
   grid-template-rows: auto repeat(7, auto);
-  grid-template-columns: auto repeat(var(--inkwell-heatmap-weeks, 24), minmax(0, 15px));
+  grid-template-columns: auto repeat(var(--pilcrow-heatmap-weeks, 24), minmax(0, 15px));
   grid-auto-flow: column;
   gap: 3px;
   justify-content: center;
   /* room for a month name that starts in the last column */
   padding-right: var(--size-4-5);
 }
-.inkwell-heatmap-month,
-.inkwell-heatmap-day {
+.pilcrow-heatmap-month,
+.pilcrow-heatmap-day {
   font-size: var(--font-ui-smaller);
   color: var(--text-faint);
   line-height: 1;
   white-space: nowrap;
 }
 /* A month name starts over its week and runs on over the empty names after it. */
-.inkwell-heatmap-month { overflow: visible; padding-bottom: var(--size-2-1); min-height: 1em; }
-.inkwell-heatmap-day {
+.pilcrow-heatmap-month { overflow: visible; padding-bottom: var(--size-2-1); min-height: 1em; }
+.pilcrow-heatmap-day {
   /* takes no height, so a name never makes its row taller than the squares beside it */
   height: 0; align-self: center;
   display: flex; align-items: center;
   padding-right: var(--size-4-2);
   font-size: var(--font-ui-smallest, 11px);
 }
-.inkwell-heat {
+.pilcrow-heat {
   aspect-ratio: 1;
   border-radius: 3px;
   background: color-mix(in srgb, var(--background-modifier-border) 75%, transparent);
 }
-.inkwell-heat.is-future { visibility: hidden; }
-.inkwell-heat-1 { background: color-mix(in srgb, var(--inkwell-heat-color) 35%, transparent); }
-.inkwell-heat-2 { background: color-mix(in srgb, var(--inkwell-heat-color) 60%, transparent); }
-.inkwell-heat-3 { background: color-mix(in srgb, var(--inkwell-heat-color) 85%, transparent); }
-.inkwell-heat-4 {
-  background: var(--inkwell-heat-color);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--inkwell-heat-color) 55%, transparent);
+.pilcrow-heat.is-future { visibility: hidden; }
+.pilcrow-heat-1 { background: color-mix(in srgb, var(--pilcrow-heat-color) 35%, transparent); }
+.pilcrow-heat-2 { background: color-mix(in srgb, var(--pilcrow-heat-color) 60%, transparent); }
+.pilcrow-heat-3 { background: color-mix(in srgb, var(--pilcrow-heat-color) 85%, transparent); }
+.pilcrow-heat-4 {
+  background: var(--pilcrow-heat-color);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--pilcrow-heat-color) 55%, transparent);
 }
-.inkwell-heatmap-grid .inkwell-heat:hover { outline: 1px solid var(--text-muted); outline-offset: 1px; }
-.inkwell-heat.is-today { outline: 1.5px solid var(--inkwell-heat-color); outline-offset: 1px; }
+.pilcrow-heatmap-grid .pilcrow-heat:hover { outline: 1px solid var(--text-muted); outline-offset: 1px; }
+.pilcrow-heat.is-today { outline: 1.5px solid var(--pilcrow-heat-color); outline-offset: 1px; }
 
-.inkwell-heatmap-foot {
+.pilcrow-heatmap-foot {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--size-2-3) var(--size-4-4);
   margin-top: var(--size-4-2);
@@ -311,161 +311,161 @@
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);
 }
-.inkwell-heatmap-sum-num { color: var(--text-normal); font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
-.inkwell-heatmap-legend { display: flex; align-items: center; gap: 3px; color: var(--text-faint); }
-.inkwell-heatmap-legend .inkwell-heat { width: 11px; height: 11px; }
-.inkwell-heatmap-legend span:first-child { margin-right: var(--size-2-1); }
-.inkwell-heatmap-legend span:last-child { margin-left: var(--size-2-1); }
+.pilcrow-heatmap-sum-num { color: var(--text-normal); font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
+.pilcrow-heatmap-legend { display: flex; align-items: center; gap: 3px; color: var(--text-faint); }
+.pilcrow-heatmap-legend .pilcrow-heat { width: 11px; height: 11px; }
+.pilcrow-heatmap-legend span:first-child { margin-right: var(--size-2-1); }
+.pilcrow-heatmap-legend span:last-child { margin-left: var(--size-2-1); }
 
-/* ---------- Words (inkwell-words) ----------
+/* ---------- Words (pilcrow-words) ----------
    Four stats side by side, each a label, a number, one caption line and (with a goal) a bar,
    so every row lines up across the block. Two by two on a narrow screen. */
-.inkwell-words-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.inkwell-words-stat {
+.pilcrow-words-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pilcrow-words-stat {
   display: flex; flex-direction: column; gap: var(--size-2-1);
   padding: var(--size-2-2) var(--size-4-4);
   min-width: 0;
 }
-.inkwell-words-stat + .inkwell-words-stat { border-left: 1px solid var(--background-modifier-border); }
-.inkwell-words-stat .inkwell-label { justify-content: flex-start; height: 1.4em; line-height: 1.4em; overflow: visible; white-space: nowrap; }
-.inkwell-words-num {
+.pilcrow-words-stat + .pilcrow-words-stat { border-left: 1px solid var(--background-modifier-border); }
+.pilcrow-words-stat .pilcrow-label { justify-content: flex-start; height: 1.4em; line-height: 1.4em; overflow: visible; white-space: nowrap; }
+.pilcrow-words-num {
   font-size: 1.7em; font-weight: var(--font-bold); line-height: 1.15;
   font-variant-numeric: tabular-nums; color: var(--text-normal);
 }
-.inkwell-words-unit { font-size: var(--font-ui-small); font-weight: var(--font-normal); color: var(--text-muted); margin-left: var(--size-2-2); }
-.inkwell-words-caption {
+.pilcrow-words-unit { font-size: var(--font-ui-small); font-weight: var(--font-normal); color: var(--text-muted); margin-left: var(--size-2-2); }
+.pilcrow-words-caption {
   font-size: var(--font-ui-smaller); color: var(--text-muted);
   font-variant-numeric: tabular-nums; min-height: 1.4em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.inkwell-words-caption.is-met { color: var(--text-accent); }
-.inkwell-words-stat .inkwell-goal-bar { margin: var(--size-2-1) 0 0; }
+.pilcrow-words-caption.is-met { color: var(--text-accent); }
+.pilcrow-words-stat .pilcrow-goal-bar { margin: var(--size-2-1) 0 0; }
 @media (max-width: 600px) {
-  .inkwell-words-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--size-4-3); }
-  .inkwell-words-stat:nth-child(3) { border-left: none; }
+  .pilcrow-words-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--size-4-3); }
+  .pilcrow-words-stat:nth-child(3) { border-left: none; }
 }
-.inkwell-goal-bar { height: 6px; margin: var(--size-2-2) 0 0; }
-.inkwell-goal { font-size: var(--font-ui-smaller); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pilcrow-goal-bar { height: 6px; margin: var(--size-2-2) 0 0; }
+.pilcrow-goal { font-size: var(--font-ui-smaller); color: var(--text-muted); font-variant-numeric: tabular-nums; }
 /* A met goal is marked; a goal not yet met is never coloured as a warning (spec word-goals). */
-.inkwell-goal.is-met { color: var(--text-accent); }
+.pilcrow-goal.is-met { color: var(--text-accent); }
 
-/* ---------- A day's entries (inkwell-entries) ---------- */
-.inkwell-entries-list { list-style: none; padding: 0; margin: 0; }
-.inkwell-entries-list li,
-.inkwell-entries-total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--size-4-3); padding: var(--size-2-1) 0; }
-.inkwell-entries-list li > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inkwell-entries-words { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.inkwell-entries-total { border-top: 1px solid var(--background-modifier-border); margin-top: var(--size-2-2); padding-top: var(--size-2-3); }
-.inkwell-entries-total .inkwell-entries-words { color: var(--text-normal); font-weight: var(--font-semibold); }
-.inkwell-entries-goal .inkwell-goal-bar { width: 100%; }
+/* ---------- A day's entries (pilcrow-entries) ---------- */
+.pilcrow-entries-list { list-style: none; padding: 0; margin: 0; }
+.pilcrow-entries-list li,
+.pilcrow-entries-total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--size-4-3); padding: var(--size-2-1) 0; }
+.pilcrow-entries-list li > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pilcrow-entries-words { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pilcrow-entries-total { border-top: 1px solid var(--background-modifier-border); margin-top: var(--size-2-2); padding-top: var(--size-2-3); }
+.pilcrow-entries-total .pilcrow-entries-words { color: var(--text-normal); font-weight: var(--font-semibold); }
+.pilcrow-entries-goal .pilcrow-goal-bar { width: 100%; }
 
-/* Inkwell blocks inside Home callouts: the callout is already the card */
-.home-page .callout .inkwell-block { border: none; padding: 0; }
-.home-page .callout .inkwell-prompt-block { border: none; padding: 0 0 var(--size-4-3); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-2); border-radius: 0; }
-.home-page .inkwell-block-head:empty { display: none; }
-.home-page .inkwell-contribution { border: none; padding: 0; }
-.home-page .callout .inkwell-practice { padding: 0 0 var(--size-4-3); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-3); border-radius: 0; }
+/* Pilcrow blocks inside Home callouts: the callout is already the card */
+.home-page .callout .pilcrow-block { border: none; padding: 0; }
+.home-page .callout .pilcrow-prompt-block { border: none; padding: 0 0 var(--size-4-3); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-2); border-radius: 0; }
+.home-page .pilcrow-block-head:empty { display: none; }
+.home-page .pilcrow-contribution { border: none; padding: 0; }
+.home-page .callout .pilcrow-practice { padding: 0 0 var(--size-4-3); border-bottom: 1px solid var(--background-modifier-border); margin-bottom: var(--size-4-3); border-radius: 0; }
 
 /* Inbox and Practice: one full-width row each */
 .home-page .callout[data-callout="inbox"],
 .home-page .callout[data-callout="practice"] { border-radius: 10px; margin: 12px 0; }
 
-/* Practice this week (inkwell-practice)
+/* Practice this week (pilcrow-practice)
    The week strip, the count and the streak on one row, then the week's numbers as tiles. */
-.inkwell-practice-top {
+.pilcrow-practice-top {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: var(--size-4-3) var(--size-4-6, 24px);
   margin-bottom: var(--size-4-4);
 }
-.inkwell-week { display: flex; align-items: center; gap: var(--size-4-5); flex-wrap: wrap; }
-.inkwell-week-days { display: flex; gap: var(--size-4-2); }
-.inkwell-day {
+.pilcrow-week { display: flex; align-items: center; gap: var(--size-4-5); flex-wrap: wrap; }
+.pilcrow-week-days { display: flex; gap: var(--size-4-2); }
+.pilcrow-day {
   width: 36px; height: 36px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-size: var(--font-ui-small); font-weight: var(--font-semibold); color: var(--text-muted);
   background: var(--background-modifier-hover);
 }
-.inkwell-day.is-done { background: var(--interactive-accent); color: var(--text-on-accent); }
-.inkwell-day.is-today { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.pilcrow-day.is-done { background: var(--interactive-accent); color: var(--text-on-accent); }
+.pilcrow-day.is-today { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
 /* A goal day: an inner ring on the showed-up fill. */
-.inkwell-day.is-goal { box-shadow: inset 0 0 0 2px var(--text-on-accent); }
-.inkwell-day.is-future { opacity: 0.4; }
-.inkwell-practice-big {
+.pilcrow-day.is-goal { box-shadow: inset 0 0 0 2px var(--text-on-accent); }
+.pilcrow-day.is-future { opacity: 0.4; }
+.pilcrow-practice-big {
   font-size: 1.5em; font-weight: var(--font-bold); line-height: 1.15;
   color: var(--text-normal); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.inkwell-week-count .inkwell-muted,
-.inkwell-streak .inkwell-muted { font-size: var(--font-ui-smaller); white-space: nowrap; }
-.inkwell-streak { text-align: right; }
-.inkwell-practice-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--size-4-2); }
-.inkwell-practice-stat {
+.pilcrow-week-count .pilcrow-muted,
+.pilcrow-streak .pilcrow-muted { font-size: var(--font-ui-smaller); white-space: nowrap; }
+.pilcrow-streak { text-align: right; }
+.pilcrow-practice-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--size-4-2); }
+.pilcrow-practice-stat {
   background: var(--background-modifier-hover);
   border-radius: var(--radius-m);
   padding: var(--size-4-2) var(--size-4-3);
 }
-.inkwell-practice-num { font-size: 1.35em; font-weight: var(--font-bold); line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-normal); }
-.inkwell-practice-stat .inkwell-label { justify-content: flex-start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pilcrow-practice-num { font-size: 1.35em; font-weight: var(--font-bold); line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--text-normal); }
+.pilcrow-practice-stat .pilcrow-label { justify-content: flex-start; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* Recent practice (inkwell-recent): one quiet row per piece, title left, numbers and day right */
-.inkwell-recent .inkwell-prompt-label { margin-bottom: var(--size-4-2); }
-.inkwell-recent-list { display: flex; flex-direction: column; }
-.inkwell-recent-row {
+/* Recent practice (pilcrow-recent): one quiet row per piece, title left, numbers and day right */
+.pilcrow-recent .pilcrow-prompt-label { margin-bottom: var(--size-4-2); }
+.pilcrow-recent-list { display: flex; flex-direction: column; }
+.pilcrow-recent-row {
   display: flex; align-items: center; gap: var(--size-4-2);
   padding: var(--size-2-3, 6px) var(--size-4-2);
   border-radius: var(--radius-s);
   font-size: var(--font-ui-small);
 }
-.inkwell-recent-row + .inkwell-recent-row { border-top: 1px solid var(--background-modifier-border); }
-.inkwell-recent-row:hover { background: var(--background-modifier-hover); }
-.inkwell-recent-icon { display: flex; color: var(--text-faint); }
-.inkwell-recent-icon svg { width: var(--icon-xs, 14px); height: var(--icon-xs, 14px); }
-.inkwell-recent-row.is-exercise .inkwell-recent-icon { color: var(--text-accent); }
-.inkwell-recent .inkwell-recent-title {
+.pilcrow-recent-row + .pilcrow-recent-row { border-top: 1px solid var(--background-modifier-border); }
+.pilcrow-recent-row:hover { background: var(--background-modifier-hover); }
+.pilcrow-recent-icon { display: flex; color: var(--text-faint); }
+.pilcrow-recent-icon svg { width: var(--icon-xs, 14px); height: var(--icon-xs, 14px); }
+.pilcrow-recent-row.is-exercise .pilcrow-recent-icon { color: var(--text-accent); }
+.pilcrow-recent .pilcrow-recent-title {
   flex: 1; min-width: 0;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   color: var(--text-normal); text-decoration: none; cursor: pointer;
 }
-.inkwell-recent .inkwell-recent-title:hover { color: var(--text-accent); }
-.inkwell-recent-meta, .inkwell-recent-when {
+.pilcrow-recent .pilcrow-recent-title:hover { color: var(--text-accent); }
+.pilcrow-recent-meta, .pilcrow-recent-when {
   font-size: var(--font-ui-smaller); color: var(--text-muted);
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.inkwell-recent-meta { display: flex; gap: var(--size-4-2); }
-.inkwell-recent-meta span + span::before { content: "·"; margin-right: var(--size-4-2); color: var(--text-faint); }
-.inkwell-recent-when { min-width: 5.5em; text-align: right; color: var(--text-faint); }
-@media (max-width: 600px) { .inkwell-recent-meta { display: none; } }
+.pilcrow-recent-meta { display: flex; gap: var(--size-4-2); }
+.pilcrow-recent-meta span + span::before { content: "·"; margin-right: var(--size-4-2); color: var(--text-faint); }
+.pilcrow-recent-when { min-width: 5.5em; text-align: right; color: var(--text-faint); }
+@media (max-width: 600px) { .pilcrow-recent-meta { display: none; } }
 
-/* Your contribution (inkwell-contribution) */
-.inkwell-contribution .inkwell-block-head { flex-wrap: wrap; }
-.inkwell-contribution-total { font-weight: var(--font-normal); color: var(--text-muted); font-size: var(--font-ui-small); }
-.inkwell-period { margin-left: auto; display: flex; gap: var(--size-2-1); }
-.inkwell-block-head .inkwell-period button { margin-left: 0; font-size: var(--font-ui-smaller); padding: var(--size-2-1) var(--size-4-2); height: auto; }
-.inkwell-period button.is-active { background: var(--interactive-accent); color: var(--text-on-accent); }
-.inkwell-contribution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--size-4-3); }
-.inkwell-contribution-card { background: var(--background-secondary); border-radius: var(--radius-m); padding: var(--size-4-2) var(--size-4-3); }
-.inkwell-contribution-card .inkwell-label { margin-bottom: var(--size-2-2); }
-.inkwell-contribution-line { font-size: var(--font-ui-small); color: var(--text-muted); }
-.inkwell-contribution-num { font-weight: var(--font-semibold); color: var(--text-normal); }
+/* Your contribution (pilcrow-contribution) */
+.pilcrow-contribution .pilcrow-block-head { flex-wrap: wrap; }
+.pilcrow-contribution-total { font-weight: var(--font-normal); color: var(--text-muted); font-size: var(--font-ui-small); }
+.pilcrow-period { margin-left: auto; display: flex; gap: var(--size-2-1); }
+.pilcrow-block-head .pilcrow-period button { margin-left: 0; font-size: var(--font-ui-smaller); padding: var(--size-2-1) var(--size-4-2); height: auto; }
+.pilcrow-period button.is-active { background: var(--interactive-accent); color: var(--text-on-accent); }
+.pilcrow-contribution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--size-4-3); }
+.pilcrow-contribution-card { background: var(--background-secondary); border-radius: var(--radius-m); padding: var(--size-4-2) var(--size-4-3); }
+.pilcrow-contribution-card .pilcrow-label { margin-bottom: var(--size-2-2); }
+.pilcrow-contribution-line { font-size: var(--font-ui-small); color: var(--text-muted); }
+.pilcrow-contribution-num { font-weight: var(--font-semibold); color: var(--text-normal); }
 
 /* Writing timer */
-.inkwell-timer-status,
-.inkwell-timer-time {
+.pilcrow-timer-status,
+.pilcrow-timer-time {
   font-variant-numeric: tabular-nums;
 }
-.inkwell-timer-status.is-paused,
-.inkwell-timer-action.is-paused {
+.pilcrow-timer-status.is-paused,
+.pilcrow-timer-action.is-paused {
   color: var(--text-muted);
 }
-.inkwell-timer-action {
+.pilcrow-timer-action {
   display: inline-flex;
   align-items: center;
   gap: var(--size-2-1);
   width: auto;
 }
-.inkwell-timer-time {
+.pilcrow-timer-time {
   font-size: var(--font-ui-smaller);
 }
-.inkwell-timer-time:empty {
+.pilcrow-timer-time:empty {
   display: none;
 }
 
@@ -475,33 +475,33 @@
    the cursor elsewhere) and to its lines while the cursor is inside (src/writingblockeditor.ts), so moving in and
    out doesn't move anything. Each value falls back to the writer's own `--writing-block-*` snippet variables. */
 body {
-  --inkwell-wb-font: var(--writing-block-font, "Courier Prime", "American Typewriter", "Courier New", var(--font-monospace));
-  --inkwell-wb-size: var(--writing-block-size, 1.05em);
-  --inkwell-wb-line-height: var(--writing-block-line-height, 1.95);
-  --inkwell-wb-pad-y: var(--writing-block-pad-y, 2.25em);
+  --pilcrow-wb-font: var(--writing-block-font, "Courier Prime", "American Typewriter", "Courier New", var(--font-monospace));
+  --pilcrow-wb-size: var(--writing-block-size, 1.05em);
+  --pilcrow-wb-line-height: var(--writing-block-line-height, 1.95);
+  --pilcrow-wb-pad-y: var(--writing-block-pad-y, 2.25em);
   /* Space between the box's sides and the writing: the same on the left and right. */
-  --inkwell-wb-pad-x: 1em;
-  --inkwell-wb-indent: 2.5em;
+  --pilcrow-wb-pad-x: 1em;
+  --pilcrow-wb-indent: 2.5em;
   /* The toolbar sits at the top of the box; then this gap, then the writing. */
-  --inkwell-wb-toolbar-pad: 0.6em;
-  --inkwell-wb-gap: 1.25em;
-  --inkwell-wb-text: var(--writing-block-text, var(--text-normal));
-  --inkwell-wb-bg: var(--writing-block-bg, var(--background-secondary));
-  --inkwell-wb-accent: var(--writing-block-accent, var(--background-modifier-border));
+  --pilcrow-wb-toolbar-pad: 0.6em;
+  --pilcrow-wb-gap: 1.25em;
+  --pilcrow-wb-text: var(--writing-block-text, var(--text-normal));
+  --pilcrow-wb-bg: var(--writing-block-bg, var(--background-secondary));
+  --pilcrow-wb-accent: var(--writing-block-accent, var(--background-modifier-border));
 }
 
 /* Rendered */
 .callout[data-callout="writing"] {
-  --callout-color: var(--inkwell-wb-accent);
+  --callout-color: var(--pilcrow-wb-accent);
   /* Size set on the box itself, so its padding (in em) matches the editing lines, which use the same size. */
-  font-size: var(--inkwell-wb-size);
-  background: var(--inkwell-wb-bg);
+  font-size: var(--pilcrow-wb-size);
+  background: var(--pilcrow-wb-bg);
   border: none;
-  border-left: 3px solid var(--inkwell-wb-accent);
+  border-left: 3px solid var(--pilcrow-wb-accent);
   border-radius: var(--radius-s);
   box-shadow: none;
   mix-blend-mode: normal;
-  padding: var(--inkwell-wb-pad-y) var(--inkwell-wb-pad-x);
+  padding: var(--pilcrow-wb-pad-y) var(--pilcrow-wb-pad-x);
   margin: 1em 0;
 }
 .callout[data-callout="writing"] > .callout-title {
@@ -509,57 +509,57 @@ body {
 }
 .callout[data-callout="writing"] > .callout-content {
   padding: 0;
-  font-family: var(--inkwell-wb-font);
-  line-height: var(--inkwell-wb-line-height);
-  color: var(--inkwell-wb-text);
+  font-family: var(--pilcrow-wb-font);
+  line-height: var(--pilcrow-wb-line-height);
+  color: var(--pilcrow-wb-text);
   letter-spacing: 0.01em;
   /* Break a long word at the edge, as the editor does, rather than letting it run out of the box. */
   overflow-wrap: anywhere;
 }
 .callout[data-callout="writing"] > .callout-content > p {
   margin: 0;
-  text-indent: var(--inkwell-wb-indent);
+  text-indent: var(--pilcrow-wb-indent);
 }
-.callout[data-callout="writing"] > .callout-content > p:not(.inkwell-wb-para) + p {
+.callout[data-callout="writing"] > .callout-content > p:not(.pilcrow-wb-para) + p {
   margin-top: 1em;
 }
 
 /* Editing: the block's lines while the cursor is inside it. Obsidian's quote and callout line styles are reset. */
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-line {
-  background: var(--inkwell-wb-bg);
-  border-left: 3px solid var(--inkwell-wb-accent);
-  font-family: var(--inkwell-wb-font);
-  font-size: var(--inkwell-wb-size);
-  line-height: var(--inkwell-wb-line-height);
-  color: var(--inkwell-wb-text);
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-line {
+  background: var(--pilcrow-wb-bg);
+  border-left: 3px solid var(--pilcrow-wb-accent);
+  font-family: var(--pilcrow-wb-font);
+  font-size: var(--pilcrow-wb-size);
+  line-height: var(--pilcrow-wb-line-height);
+  color: var(--pilcrow-wb-text);
   letter-spacing: 0.01em;
   /* Obsidian indents quote lines itself (a hanging indent for the hidden `>`); these must win over it so the
      writing sits where it does in the rendered block. */
-  padding-inline: var(--inkwell-wb-pad-x) !important;
-  text-indent: var(--inkwell-wb-indent) !important;
+  padding-inline: var(--pilcrow-wb-pad-x) !important;
+  text-indent: var(--pilcrow-wb-indent) !important;
 }
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-line::before {
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-line::before {
   display: none;
 }
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-line .cm-quote,
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-line .cm-callout {
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-line .cm-quote,
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-line .cm-callout {
   color: inherit;
   font-family: inherit;
   font-style: normal;
   background: none;
 }
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-first {
-  padding-top: var(--inkwell-wb-gap);
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-first {
+  padding-top: var(--pilcrow-wb-gap);
 }
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-last {
-  padding-bottom: var(--inkwell-wb-pad-y);
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-last {
+  padding-bottom: var(--pilcrow-wb-pad-y);
   border-bottom-left-radius: var(--radius-s);
   border-bottom-right-radius: var(--radius-s);
 }
 
 /* Toolbar. The same element is drawn inside the rendered callout (reading view, and Live Preview with the cursor
    elsewhere) and as the block's top line while editing. */
-.inkwell-wb-toolbar {
+.pilcrow-wb-toolbar {
   display: flex;
   align-items: center;
   gap: var(--size-4-2);
@@ -569,19 +569,19 @@ body {
   text-indent: 0;
 }
 /* A revision block's controls: the revision selector, Changes, and the icons for a kept revision. */
-.inkwell-wb-revisions {
+.pilcrow-wb-revisions {
   display: inline-flex;
   align-items: center;
   gap: var(--size-2-1);
 }
-.inkwell-wb-type {
+.pilcrow-wb-type {
   color: var(--text-muted);
   font-size: var(--font-ui-smaller);
   padding: 2px 4px;
   user-select: none;
 }
-.inkwell-wb-toolbar button.inkwell-wb-selector,
-.inkwell-wb-toolbar button.inkwell-wb-changes {
+.pilcrow-wb-toolbar button.pilcrow-wb-selector,
+.pilcrow-wb-toolbar button.pilcrow-wb-changes {
   display: inline-flex;
   align-items: center;
   gap: var(--size-2-1);
@@ -595,69 +595,69 @@ body {
   font-size: inherit;
   cursor: pointer;
 }
-.inkwell-wb-toolbar button.inkwell-wb-selector {
+.pilcrow-wb-toolbar button.pilcrow-wb-selector {
   color: var(--text-normal);
 }
-.inkwell-wb-toolbar button.inkwell-wb-selector:hover,
-.inkwell-wb-toolbar button.inkwell-wb-changes:hover {
+.pilcrow-wb-toolbar button.pilcrow-wb-selector:hover,
+.pilcrow-wb-toolbar button.pilcrow-wb-changes:hover {
   color: var(--text-normal);
   background: var(--background-modifier-active-hover);
 }
-.inkwell-wb-toolbar button.inkwell-wb-changes.is-active {
-  background: var(--inkwell-wb-bg);
+.pilcrow-wb-toolbar button.pilcrow-wb-changes.is-active {
+  background: var(--pilcrow-wb-bg);
   color: var(--text-normal);
   box-shadow: var(--shadow-s);
 }
-.inkwell-wb-changes-icon {
+.pilcrow-wb-changes-icon {
   display: inline-flex;
 }
-.inkwell-wb-changes-icon svg {
+.pilcrow-wb-changes-icon svg {
   width: var(--icon-xs);
   height: var(--icon-xs);
 }
-.inkwell-wb-chevron {
+.pilcrow-wb-chevron {
   display: inline-flex;
   color: var(--text-faint);
 }
-.inkwell-wb-chevron svg {
+.pilcrow-wb-chevron svg {
   width: var(--icon-xs);
   height: var(--icon-xs);
 }
-.inkwell-wb-toolbar button.inkwell-wb-icon {
+.pilcrow-wb-toolbar button.pilcrow-wb-icon {
   height: auto;
   padding: 2px 4px;
   color: var(--text-muted);
 }
-.inkwell-wb-toolbar button.inkwell-wb-icon svg {
+.pilcrow-wb-toolbar button.pilcrow-wb-icon svg {
   width: var(--icon-s);
   height: var(--icon-s);
 }
 /* The rename prompt's field fills the dialog. */
-input.inkwell-wb-rename {
+input.pilcrow-wb-rename {
   width: 100%;
   margin-bottom: var(--size-4-3);
 }
 /* Tools the host adds, pushed to the far right of the toolbar. An empty tool takes no room. */
-.inkwell-wb-tools {
+.pilcrow-wb-tools {
   display: inline-flex;
   align-items: center;
   gap: var(--size-2-2);
   margin-left: auto;
 }
-.inkwell-wb-tool:empty,
-.inkwell-wb-tool.is-hidden,
-.inkwell-timer-tool .is-hidden {
+.pilcrow-wb-tool:empty,
+.pilcrow-wb-tool.is-hidden,
+.pilcrow-timer-tool .is-hidden {
   display: none;
 }
 /* The word count: quiet text, so it never pulls the eye from the writing. */
-.inkwell-wordcount-tool {
+.pilcrow-wordcount-tool {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   padding: 2px 4px;
 }
 /* The writing timer: a ring that fills toward the goal (or a timer icon with no goal), then the time. */
-.inkwell-wb-toolbar button.inkwell-timer-tool {
+.pilcrow-wb-toolbar button.pilcrow-timer-tool {
   display: inline-flex;
   align-items: center;
   gap: var(--size-2-2);
@@ -671,105 +671,105 @@ input.inkwell-wb-rename {
   font-size: inherit;
   cursor: pointer;
 }
-.inkwell-wb-toolbar button.inkwell-timer-tool:hover {
+.pilcrow-wb-toolbar button.pilcrow-timer-tool:hover {
   background: var(--background-modifier-hover);
 }
-.inkwell-timer-tool.is-paused,
-.inkwell-timer-tool .inkwell-timer-tool-icon {
+.pilcrow-timer-tool.is-paused,
+.pilcrow-timer-tool .pilcrow-timer-tool-icon {
   color: var(--text-muted);
 }
-.inkwell-timer-tool .inkwell-timer-tool-icon {
+.pilcrow-timer-tool .pilcrow-timer-tool-icon {
   display: inline-flex;
 }
-.inkwell-timer-tool .inkwell-timer-tool-icon svg {
+.pilcrow-timer-tool .pilcrow-timer-tool-icon svg {
   width: 14px;
   height: 14px;
 }
-.inkwell-timer-ring {
+.pilcrow-timer-ring {
   width: 14px;
   height: 14px;
   fill: none;
   stroke-width: 3;
 }
-.inkwell-timer-ring-track {
+.pilcrow-timer-ring-track {
   stroke: var(--text-faint);
   opacity: 0.5;
 }
-.inkwell-timer-ring-arc {
+.pilcrow-timer-ring-arc {
   stroke: var(--interactive-accent);
 }
-.inkwell-timer-tool.is-paused .inkwell-timer-ring-arc {
+.pilcrow-timer-tool.is-paused .pilcrow-timer-ring-arc {
   stroke: var(--text-muted);
 }
 
 /* Rendered (reading view, and Live Preview with the cursor elsewhere): the toolbar inside the callout, then the gap. */
-.callout[data-callout="writing"].inkwell-wb-has-toolbar {
-  padding-top: var(--inkwell-wb-toolbar-pad);
+.callout[data-callout="writing"].pilcrow-wb-has-toolbar {
+  padding-top: var(--pilcrow-wb-toolbar-pad);
 }
-.callout[data-callout="writing"].inkwell-wb-has-toolbar > .callout-content {
-  margin-top: var(--inkwell-wb-gap);
+.callout[data-callout="writing"].pilcrow-wb-has-toolbar > .callout-content {
+  margin-top: var(--pilcrow-wb-gap);
 }
 /* Live Preview puts its edit-block button over the callout's top-right corner on hover: keep the tools clear of it. */
-.markdown-source-view.mod-cm6 .cm-embed-block .callout[data-callout="writing"] .inkwell-wb-tools {
+.markdown-source-view.mod-cm6 .cm-embed-block .callout[data-callout="writing"] .pilcrow-wb-tools {
   margin-right: var(--size-4-6);
 }
 
 /* Editing: the toolbar is the top of the box. */
-.markdown-source-view.mod-cm6 .inkwell-wb-toolbar-line {
-  background: var(--inkwell-wb-bg);
-  border-left: 3px solid var(--inkwell-wb-accent);
+.markdown-source-view.mod-cm6 .pilcrow-wb-toolbar-line {
+  background: var(--pilcrow-wb-bg);
+  border-left: 3px solid var(--pilcrow-wb-accent);
   border-top-left-radius: var(--radius-s);
   border-top-right-radius: var(--radius-s);
-  padding: var(--inkwell-wb-toolbar-pad) var(--inkwell-wb-pad-x) 0;
-  font-size: var(--inkwell-wb-size);
+  padding: var(--pilcrow-wb-toolbar-pad) var(--pilcrow-wb-pad-x) 0;
+  font-size: var(--pilcrow-wb-size);
 }
 
 /* The kept first draft, folded while editing. */
-.markdown-source-view.mod-cm6 .inkwell-wb-kept {
-  padding: 0 var(--inkwell-wb-pad-x);
+.markdown-source-view.mod-cm6 .pilcrow-wb-kept {
+  padding: 0 var(--pilcrow-wb-pad-x);
   color: var(--text-faint);
   font-size: var(--font-ui-smaller);
   font-style: italic;
 }
-.markdown-source-view.mod-cm6 .inkwell-wb-kept:hover {
+.markdown-source-view.mod-cm6 .pilcrow-wb-kept:hover {
   color: var(--text-muted);
   cursor: pointer;
 }
 
 /* Review: what changed since the first draft. Never colour alone: added text is underlined, removed text struck. */
-.inkwell-wb-added {
+.pilcrow-wb-added {
   background: rgba(var(--color-green-rgb), 0.18);
   text-decoration: underline;
   text-decoration-color: rgba(var(--color-green-rgb), 0.6);
   text-underline-offset: 0.2em;
   border-radius: 2px;
 }
-.inkwell-wb-removed {
+.pilcrow-wb-removed {
   background: rgba(var(--color-red-rgb), 0.12);
   color: var(--text-muted);
   text-decoration: line-through;
   text-decoration-color: rgba(var(--color-red-rgb), 0.7);
   border-radius: 2px;
 }
-.inkwell-wb-break {
+.pilcrow-wb-break {
   margin-left: 0.15em;
   text-decoration: none;
 }
-.callout[data-callout="writing"] p.inkwell-wb-blank {
+.callout[data-callout="writing"] p.pilcrow-wb-blank {
   min-height: 1em;
 }
 
 /* Draft mode after review: the first draft, read-only. */
-.callout[data-callout="writing"].inkwell-wb-locked > .callout-content {
+.callout[data-callout="writing"].pilcrow-wb-locked > .callout-content {
   color: var(--text-muted);
   cursor: default;
 }
 
 /* A Shift+Enter line: the same paragraph, so no first-line indent. */
-.markdown-source-view.mod-cm6 .cm-line.inkwell-wb-line.inkwell-wb-cont {
+.markdown-source-view.mod-cm6 .cm-line.pilcrow-wb-line.pilcrow-wb-cont {
   text-indent: 0 !important;
 }
 
 /* A draft or scene whose writing isn't counted (no writing block) */
-.inkwell-not-counted { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-2-2); margin-top: var(--size-2-2); font-size: var(--font-ui-small); }
-.inkwell-not-counted button { font-size: var(--font-ui-smaller); height: auto; padding: var(--size-2-1) var(--size-4-2); }
+.pilcrow-not-counted { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-2-2); margin-top: var(--size-2-2); font-size: var(--font-ui-small); }
+.pilcrow-not-counted button { font-size: var(--font-ui-smaller); height: auto; padding: var(--size-2-1) var(--size-4-2); }

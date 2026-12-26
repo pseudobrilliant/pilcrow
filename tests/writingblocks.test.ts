@@ -412,7 +412,7 @@ describe("restoring, renaming and deleting revisions", () => {
 
   it("restoring is not the writer's typing", () => {
     // Restore is a revision change: never counted, and neither is undoing or redoing it.
-    expect(countsAsWriting("inkwell.block-revision")).toBe(false);
+    expect(countsAsWriting("pilcrow.block-revision")).toBe(false);
     const history = new RevisionHistory();
     history.kept("[restore]", "[inverse]");
     expect(history.undoes("undo", "[inverse]")).toBe(true);
@@ -923,10 +923,10 @@ describe("counting the writer's words", () => {
   const words = (n: number, w = "word") => Array.from({ length: n }, () => w).join(" ");
 
   it("counts only the writer's own edits", () => {
-    for (const e of ["input.type", "input.paste", "input", "delete.backward", "delete.cut", "move.drop", "undo", "redo", "inkwell.block-key"]) {
+    for (const e of ["input.type", "input.paste", "input", "delete.backward", "delete.cut", "move.drop", "undo", "redo", "pilcrow.block-key"]) {
       expect(countsAsWriting(e)).toBe(true);
     }
-    for (const e of [undefined, "", "inkwell.block-revision", "select.pointer", "inputs", "set"]) expect(countsAsWriting(e)).toBe(false);
+    for (const e of [undefined, "", "pilcrow.block-revision", "select.pointer", "inputs", "set"]) expect(countsAsWriting(e)).toBe(false);
   });
 
   it("typing in a block reports the words added", () => {

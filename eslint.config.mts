@@ -30,11 +30,11 @@ export default defineConfig(
   ...obsidianmd.configs.recommended,
   {
     files: ["src/**/*.ts"],
-    rules: { "obsidianmd/ui/sentence-case": ["warn", { brands: ["Inkwell", "Obsidian", "StoryLine", "Bases"] }] },
+    rules: { "obsidianmd/ui/sentence-case": ["warn", { brands: ["Pilcrow", "Obsidian", "StoryLine", "Bases"] }] },
   },
   {
     // Writing blocks are a self-contained component (openspec/changes/archive/2026-11-26-writing-blocks/design.md, decision 10): they
-    // import only Obsidian, CodeMirror and each other, and the rest of Inkwell calls into them, never the reverse.
+    // import only Obsidian, CodeMirror and each other, and the rest of Pilcrow calls into them, never the reverse.
     // The core rule is used because Obsidian's config already sets the TypeScript one.
     files: ["src/writingblock*.ts"],
     rules: {
@@ -44,7 +44,7 @@ export default defineConfig(
           patterns: [
             {
               group: ["./*", "../*", "!./writingblock*"],
-              message: "Writing blocks must not depend on the rest of Inkwell. Have that code call into the block instead.",
+              message: "Writing blocks must not depend on the rest of Pilcrow. Have that code call into the block instead.",
             },
           ],
         },

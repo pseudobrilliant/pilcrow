@@ -1,5 +1,5 @@
 import { debounce, Menu, Plugin, TFile } from "obsidian";
-import { InkwellSettings, InkwellSettingTab, mergeSettings, type LegacyLocalState } from "./settings";
+import { PilcrowSettings, PilcrowSettingTab, mergeSettings, type LegacyLocalState } from "./settings";
 import { CaptureModal, LAST_KIND_KEY } from "./capture";
 import { writeDefaultTemplates } from "./templates";
 import { openTodaysJournal } from "./journal";
@@ -21,9 +21,10 @@ import { WritingTimer } from "./timer";
 import { createResourcesBase, exerciseFromResource, promptFromResource } from "./resources";
 import { registerWritingBlocks } from "./blockhost";
 import { WordLog } from "./wordlogstore";
+import { addRibbon } from "./icon";
 
-export default class InkwellPlugin extends Plugin {
-  settings!: InkwellSettings;
+export default class PilcrowPlugin extends Plugin {
+  settings!: PilcrowSettings;
   words!: WordLog;
   timer!: WritingTimer;
   private statusEl: HTMLElement | null = null;
@@ -32,18 +33,16 @@ export default class InkwellPlugin extends Plugin {
     const legacy = await this.loadSettings();
     this.words = new WordLog(this);
     this.words.register();
-    this.addSettingTab(new InkwellSettingTab(this.app, this));
+    this.addSettingTab(new PilcrowSettingTab(this.app, this));
     this.timer = new WritingTimer(this);
     await this.migrateLegacyState(legacy);
 
     // Home
     this.addCommand({ id: "open-home", name: "Open home", callback: () => openHome(this) });
-    this.addRibbonIcon("home", "Inkwell: home", () => openHome(this));
 
     // Capture
     const capture = () => new CaptureModal(this.app, this).open();
     this.addCommand({ id: "quick-capture", name: "Quick capture", callback: capture });
-    this.addRibbonIcon("feather", "Inkwell: quick capture", capture);
     const captureResource = () => new CaptureModal(this.app, this, { resource: true }).open();
     this.addCommand({ id: "capture-resource", name: "Capture a resource", callback: captureResource });
     this.addCommand({ id: "resources-table", name: "Open resources table", callback: () => createResourcesBase(this) });
@@ -51,7 +50,6 @@ export default class InkwellPlugin extends Plugin {
     // Inbox
     this.registerView(INBOX_VIEW, (leaf) => new InboxView(leaf, this));
     this.addCommand({ id: "open-inbox", name: "Open inbox", callback: () => this.activateInbox() });
-    this.addRibbonIcon("inbox", "Inkwell: inbox", () => this.activateInbox());
     this.addCommand({
       id: "triage-capture",
       name: "Triage this capture",
@@ -110,7 +108,12 @@ export default class InkwellPlugin extends Plugin {
     this.addCommand({ id: "story-progress", name: "Story progress", callback: () => showStoryProgress(this) });
     this.registerView(STORY_VIEW, (leaf) => new StoryView(leaf, this));
     this.addCommand({ id: "open-story-panel", name: "Open story panel", callback: () => this.activateView(STORY_VIEW) });
-    this.addRibbonIcon("book-open", "Inkwell: story panel", () => this.activateView(STORY_VIEW));
+    addRibbon(this, {
+      home: () => openHome(this),
+      capture,
+      inbox: () => this.activateInbox(),
+      storyPanel: () => this.activateView(STORY_VIEW),
+    });
     const storyCommand = (id: string, name: string, fn: (s: Story) => unknown) =>
       this.addCommand({
         id,

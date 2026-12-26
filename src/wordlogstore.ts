@@ -1,10 +1,10 @@
 /**
  * The word log in the vault (spec word-log; ADR 0008). Each device writes only its own folder,
  * `<folders.wordLog>/<device>/`, one note per month, and reads every device's. The format and the sums are pure, in
- * src/wordlog.ts. Every word number Inkwell shows comes through `WordLog`, reached as `plugin.words`.
+ * src/wordlog.ts. Every word number Pilcrow shows comes through `WordLog`, reached as `plugin.words`.
  */
 import { moment, normalizePath, Notice, Platform, TFile, type App } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { modeMatchers } from "./contribution";
 import { ensureFolder } from "./util";
 import {
@@ -29,9 +29,9 @@ import {
 
 const DAY = "YYYY-MM-DD";
 /** This device's id, kept in local storage (ADR 0003), never in the synced settings. */
-export const DEVICE_KEY = "inkwell-word-log-device";
+export const DEVICE_KEY = "pilcrow-word-log-device";
 /** The day and week this device last showed each goal notice (ADR 0003: device-local, never synced). */
-export const GOAL_NOTICES_KEY = "inkwell-goal-notices";
+export const GOAL_NOTICES_KEY = "pilcrow-goal-notices";
 /** At most this long between a word being typed and it being written to the log. */
 export const FLUSH_MS = 10_000;
 
@@ -112,7 +112,7 @@ export class WordLogStore {
 
   /** Write what's buffered to this device's month notes. Flushes run one at a time. */
   flush(): Promise<void> {
-    this.writing = this.writing.then(() => this.write()).catch((e) => console.error("Inkwell: could not write the word log", e));
+    this.writing = this.writing.then(() => this.write()).catch((e) => console.error("Pilcrow: could not write the word log", e));
     return this.writing;
   }
 
@@ -202,14 +202,14 @@ export class WordLogStore {
 }
 
 /**
- * Inkwell's word numbers, all from the log (`plugin.words`). Never null: with nothing logged, the numbers are zero.
+ * Pilcrow's word numbers, all from the log (`plugin.words`). Never null: with nothing logged, the numbers are zero.
  * `match` picks notes by path; `modeMatchers` (src/contribution.ts) has the ones for each mode.
  */
 export class WordLog {
   readonly store: WordLogStore;
 
   constructor(
-    private plugin: InkwellPlugin,
+    private plugin: PilcrowPlugin,
     opts: StoreOptions = {}
   ) {
     this.store = new WordLogStore(plugin.app, () => plugin.settings.folders.wordLog, deviceId(plugin.app), opts);
@@ -235,7 +235,7 @@ export class WordLog {
   add(path: string, words: number): void {
     this.store.add(path, words);
     if (!words || this.store.inLog(path) || !modeMatchers(this.plugin).all(path)) return;
-    this.goalCheck = this.checkGoals(words).catch((e) => console.error("Inkwell: could not check the word goals", e));
+    this.goalCheck = this.checkGoals(words).catch((e) => console.error("Pilcrow: could not check the word goals", e));
   }
 
   /**

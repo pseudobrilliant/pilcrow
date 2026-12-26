@@ -38,9 +38,26 @@ describe("mergeSettings", () => {
 
   it("defaults the word log folder and the week start, and ignores a week start it can't read", () => {
     const { settings } = mergeSettings({ weekStart: "someday" });
-    expect(settings.folders.wordLog).toBe("99 - System/Inkwell/Word log");
+    expect(settings.folders.wordLog).toBe("99 - System/Pilcrow/Word log");
     expect(settings.weekStart).toBe("monday");
     expect(mergeSettings({ weekStart: "sunday" }).settings.weekStart).toBe("sunday");
+  });
+
+  it("default folders carry Pilcrow's name", () => {
+    const { settings } = mergeSettings(null);
+    expect(settings.folders.wordLog).toBe("99 - System/Pilcrow/Word log");
+    expect(settings.templates.journal).toBe("99 - System/Templates/Pilcrow/Journal.md");
+    for (const path of Object.values(settings.templates)) expect(path).toMatch(/^99 - System\/Templates\/Pilcrow\//);
+  });
+
+  it("saved folders are kept", () => {
+    const { settings } = mergeSettings({
+      folders: { wordLog: "99 - System/Inkwell/Word log" },
+      templates: { journal: "99 - System/Templates/Inkwell/Journal.md" },
+    });
+    expect(settings.folders.wordLog).toBe("99 - System/Inkwell/Word log");
+    expect(settings.templates.journal).toBe("99 - System/Templates/Inkwell/Journal.md");
+    expect(settings.templates.home).toBe("99 - System/Templates/Pilcrow/Home.md");
   });
 
   it("a goal that isn't a number falls back to the default", () => {

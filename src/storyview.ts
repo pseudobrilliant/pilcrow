@@ -1,6 +1,6 @@
 import { debounce, ItemView, moment, setIcon, TFile, TFolder, WorkspaceLeaf } from "obsidian";
 import { fmOf, type Frontmatter, fmStr } from "./util";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { promoteToLongForm } from "./promote";
 import { listLongProjects, LongProject, newScene, projectForFile, projectFromFolder, projectProgress } from "./projects";
 import { countWords } from "./wordcount";
@@ -10,13 +10,13 @@ import { hasWritingBlock, putInWritingBlock } from "./blockhost";
 import { draftRevisions, keepDraftRevision, showDraftRevision } from "./revisions";
 import { formatProgress, listStories, newCodexNote, Story, storyForFile, storyFromFolder, storyProgress } from "./stories";
 
-export const STORY_VIEW = "inkwell-story";
+export const STORY_VIEW = "pilcrow-story";
 
 export class StoryView extends ItemView {
   private story: Story | null = null;
   private project: LongProject | null = null;
 
-  constructor(leaf: WorkspaceLeaf, private plugin: InkwellPlugin) {
+  constructor(leaf: WorkspaceLeaf, private plugin: PilcrowPlugin) {
     super(leaf);
   }
   getViewType() {
@@ -70,7 +70,7 @@ export class StoryView extends ItemView {
   async render() {
     const el = this.contentEl;
     el.empty();
-    el.addClass("inkwell-story-view");
+    el.addClass("pilcrow-story-view");
 
     // Re-resolve: the folder may have been renamed, promoted or deleted.
     if (this.story) {
@@ -92,13 +92,13 @@ export class StoryView extends ItemView {
     this.renderHead(el, story.name, story.hub, p.status, fm?.logline);
 
     // Progress
-    const prog = el.createDiv({ cls: "inkwell-story-section" });
+    const prog = el.createDiv({ cls: "pilcrow-story-section" });
     if (p.target) {
-      const bar = prog.createEl("progress", { cls: "inkwell-progress" });
+      const bar = prog.createEl("progress", { cls: "pilcrow-progress" });
       bar.max = p.target;
       bar.value = Math.min(p.words, p.target);
     }
-    const stats = prog.createDiv({ cls: "inkwell-story-stats" });
+    const stats = prog.createDiv({ cls: "pilcrow-story-stats" });
     stats.createDiv({ text: formatProgress(p) + (p.target ? ` · ${Math.round((p.words / p.target) * 100)}%` : "") });
     const draft = story.draft;
     if (draft) {
@@ -106,7 +106,7 @@ export class StoryView extends ItemView {
       stats.createDiv({ text: `${week.toLocaleString()} words this week` });
     }
     stats.createDiv({
-      cls: "inkwell-muted",
+      cls: "pilcrow-muted",
       text: p.lastWorked ? `Last worked ${moment(p.lastWorked).fromNow()}` : "No draft yet",
     });
     if (draft && !(await hasWritingBlock(this.app, draft))) {
@@ -137,9 +137,9 @@ export class StoryView extends ItemView {
     // Revisions: the draft block's kept revisions, then the current one. A row opens the draft showing it.
     const revs = draft ? await draftRevisions(this.app, draft) : [];
     if (draft && revs.length > 1) {
-      const sec = el.createDiv({ cls: "inkwell-story-section" });
-      sec.createDiv({ cls: "inkwell-label", text: "Revisions" });
-      const list = sec.createEl("ul", { cls: "inkwell-revisions" });
+      const sec = el.createDiv({ cls: "pilcrow-story-section" });
+      sec.createDiv({ cls: "pilcrow-label", text: "Revisions" });
+      const list = sec.createEl("ul", { cls: "pilcrow-revisions" });
       let prev: number | null = null;
       for (const r of revs) {
         const li = list.createEl("li");
@@ -156,14 +156,14 @@ export class StoryView extends ItemView {
 
     // Writing days for this draft
     if (draft) {
-      const sec = el.createDiv({ cls: "inkwell-story-section" });
-      sec.createDiv({ cls: "inkwell-label", text: "Writing days" });
+      const sec = el.createDiv({ cls: "pilcrow-story-section" });
+      sec.createDiv({ cls: "pilcrow-label", text: "Writing days" });
       await renderHeatmap(sec, plugin, (path) => path === draft.path, { weeks: 12 });
     }
   }
 
   private renderHead(el: HTMLElement, name: string, hub: TFile | null, status: string, logline: unknown) {
-    const head = el.createDiv({ cls: "inkwell-story-head" });
+    const head = el.createDiv({ cls: "pilcrow-story-head" });
     const back = head.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "All stories and projects" } });
     setIcon(back, "list");
     back.onclick = () => {
@@ -171,7 +171,7 @@ export class StoryView extends ItemView {
       this.project = null;
       void this.render();
     };
-    const title = head.createEl("h3", { text: name, cls: "inkwell-story-title" });
+    const title = head.createEl("h3", { text: name, cls: "pilcrow-story-title" });
     if (hub) {
       title.onclick = () => this.open(hub);
       const statuses = [...this.plugin.settings.shortStatuses];
@@ -181,16 +181,16 @@ export class StoryView extends ItemView {
       sel.value = status || (statuses[0] ?? "");
       sel.onchange = () => void this.app.fileManager.processFrontMatter(hub, (f: Frontmatter) => (f.status = sel.value));
     }
-    if (logline) el.createEl("p", { cls: "inkwell-story-logline", text: fmStr(logline) });
+    if (logline) el.createEl("p", { cls: "pilcrow-story-logline", text: fmStr(logline) });
   }
 
   /** Next step (hub frontmatter `next`). */
   private renderNext(el: HTMLElement, hub: TFile, value: unknown) {
-    const next = el.createDiv({ cls: "inkwell-story-section" });
-    next.createDiv({ cls: "inkwell-label", text: "Next step" });
+    const next = el.createDiv({ cls: "pilcrow-story-section" });
+    next.createDiv({ cls: "pilcrow-label", text: "Next step" });
     const input = next.createEl("input", {
       type: "text",
-      cls: "inkwell-next",
+      cls: "pilcrow-next",
       attr: { placeholder: "What's the next thing to do?" },
     });
     input.value = fmStr(value);
@@ -198,7 +198,7 @@ export class StoryView extends ItemView {
   }
 
   private actions(el: HTMLElement) {
-    const actions = el.createDiv({ cls: "inkwell-story-actions" });
+    const actions = el.createDiv({ cls: "pilcrow-story-actions" });
     return (text: string, icon: string, fn: () => unknown, cta = false) => {
       const b = actions.createEl("button", { cls: cta ? "mod-cta" : "" });
       const i = b.createSpan();
@@ -223,19 +223,19 @@ export class StoryView extends ItemView {
     this.renderHead(el, project.name, project.hub, p.status, fm?.logline);
 
     // Progress
-    const prog = el.createDiv({ cls: "inkwell-story-section" });
+    const prog = el.createDiv({ cls: "pilcrow-story-section" });
     if (p.target) {
-      const bar = prog.createEl("progress", { cls: "inkwell-progress" });
+      const bar = prog.createEl("progress", { cls: "pilcrow-progress" });
       bar.max = p.target;
       bar.value = Math.min(p.words, p.target);
     }
-    const stats = prog.createDiv({ cls: "inkwell-story-stats" });
+    const stats = prog.createDiv({ cls: "pilcrow-story-stats" });
     stats.createDiv({ text: formatProgress(p) + (p.target ? ` · ${Math.round((p.words / p.target) * 100)}%` : "") });
     const scenesPrefix = `${project.folder.path}/Scenes/`;
     const week = await plugin.words.wordsThisWeek((path) => path.startsWith(scenesPrefix));
     stats.createDiv({ text: `${week.toLocaleString()} words this week` });
     stats.createDiv({
-      cls: "inkwell-muted",
+      cls: "pilcrow-muted",
       text: p.lastWorked ? `Last worked ${moment(p.lastWorked).fromNow()}` : "No scenes yet",
     });
 
@@ -246,20 +246,20 @@ export class StoryView extends ItemView {
     btn("New scene", "plus", () => newScene(plugin, project), !project.scenes.length);
 
     // Scenes in order, with status and word count
-    const sec = el.createDiv({ cls: "inkwell-story-section" });
-    const h = sec.createDiv({ cls: "inkwell-label" });
+    const sec = el.createDiv({ cls: "pilcrow-story-section" });
+    const h = sec.createDiv({ cls: "pilcrow-label" });
     h.setText(`Scenes (${project.scenes.length})`);
     const add = h.createEl("button", { cls: "clickable-icon", attr: { "aria-label": "New scene" } });
     setIcon(add, "plus");
     add.onclick = () => void newScene(plugin, project);
     if (project.scenes.length) {
-      const ol = sec.createEl("ol", { cls: "inkwell-scene-list" });
+      const ol = sec.createEl("ol", { cls: "pilcrow-scene-list" });
       for (const s of project.scenes) {
         const sfm = fmOf(this.app, s);
         const li = ol.createEl("li");
         li.createEl("a", { text: fmStr(sfm?.title) || s.basename }).onclick = () => this.open(s);
         const text = await this.app.vault.cachedRead(s);
-        li.createSpan({ cls: "inkwell-muted", text: ` — ${fmStr(sfm?.status) || "?"} · ${countWords(text).toLocaleString()} words` });
+        li.createSpan({ cls: "pilcrow-muted", text: ` — ${fmStr(sfm?.status) || "?"} · ${countWords(text).toLocaleString()} words` });
         if (!findBlocks(text).length) this.notCounted(li, "Not counted: no writing block.", s);
       }
     }
@@ -278,22 +278,22 @@ export class StoryView extends ItemView {
     if (research.length) this.fileList(el, "Research", research);
 
     // Writing days for this project's scenes
-    const hs = el.createDiv({ cls: "inkwell-story-section" });
-    hs.createDiv({ cls: "inkwell-label", text: "Writing days" });
+    const hs = el.createDiv({ cls: "pilcrow-story-section" });
+    hs.createDiv({ cls: "pilcrow-label", text: "Writing days" });
     await renderHeatmap(hs, plugin, (path) => path.startsWith(scenesPrefix), { weeks: 12 });
   }
 
   /** Say a note's writing isn't counted, and offer to put it in a writing block. */
   private notCounted(el: HTMLElement, message: string, file: TFile) {
-    const row = el.createDiv({ cls: "inkwell-not-counted" });
-    row.createSpan({ cls: "inkwell-muted", text: message + " " });
+    const row = el.createDiv({ cls: "pilcrow-not-counted" });
+    row.createSpan({ cls: "pilcrow-muted", text: message + " " });
     const b = row.createEl("button", { text: "Put in a writing block" });
     b.onclick = () => void putInWritingBlock(this.app, file).then(() => this.render());
   }
 
   private fileList(el: HTMLElement, label: string, files: TFile[], onAdd?: () => unknown) {
-    const sec = el.createDiv({ cls: "inkwell-story-section" });
-    const h = sec.createDiv({ cls: "inkwell-label" });
+    const sec = el.createDiv({ cls: "pilcrow-story-section" });
+    const h = sec.createDiv({ cls: "pilcrow-label" });
     h.setText(`${label} (${files.length})`);
     if (onAdd) {
       const add = h.createEl("button", { cls: "clickable-icon", attr: { "aria-label": `New ${label.toLowerCase()}` } });
@@ -311,8 +311,8 @@ export class StoryView extends ItemView {
   private async renderList(el: HTMLElement) {
     el.createEl("h3", { text: "Stories" });
     const stories = listStories(this.plugin);
-    if (!stories.length) el.createEl("p", { cls: "inkwell-muted", text: "No stories yet." });
-    const ul = el.createEl("ul", { cls: "inkwell-story-list" });
+    if (!stories.length) el.createEl("p", { cls: "pilcrow-muted", text: "No stories yet." });
+    const ul = el.createEl("ul", { cls: "pilcrow-story-list" });
     for (const s of stories) {
       const p = await storyProgress(this.plugin, s);
       const li = ul.createEl("li");
@@ -321,13 +321,13 @@ export class StoryView extends ItemView {
         this.story = s;
         void this.render();
       };
-      li.createSpan({ cls: "inkwell-muted", text: ` — ${p.status || "?"} · ${formatProgress(p)}` });
+      li.createSpan({ cls: "pilcrow-muted", text: ` — ${p.status || "?"} · ${formatProgress(p)}` });
     }
 
     el.createEl("h3", { text: "Projects" });
     const projects = listLongProjects(this.plugin);
-    if (!projects.length) el.createEl("p", { cls: "inkwell-muted", text: "No projects yet." });
-    const pl = el.createEl("ul", { cls: "inkwell-story-list" });
+    if (!projects.length) el.createEl("p", { cls: "pilcrow-muted", text: "No projects yet." });
+    const pl = el.createEl("ul", { cls: "pilcrow-story-list" });
     for (const pr of projects) {
       const p = await projectProgress(this.plugin, pr);
       const li = pl.createEl("li");
@@ -336,7 +336,7 @@ export class StoryView extends ItemView {
         this.story = null;
         void this.render();
       };
-      li.createSpan({ cls: "inkwell-muted", text: ` — ${p.status || "?"} · ${formatProgress(p)}` });
+      li.createSpan({ cls: "pilcrow-muted", text: ` — ${p.status || "?"} · ${formatProgress(p)}` });
     }
   }
 }

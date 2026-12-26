@@ -6,7 +6,7 @@ import { fakePlugin, FakeApp } from "./helpers/fake-app";
 
 const DAY = "YYYY-MM-DD";
 const TODAY = moment().format(DAY);
-const LOG = "99 - System/Inkwell/Word log";
+const LOG = "99 - System/Pilcrow/Word log";
 const DRAFT = "02 - Stories/The Chapel/The Chapel - Draft.md";
 const SCENE = "03 - Projects/Tide/Scenes/00-10 Low Water.md";
 const EXERCISE = "01 - Practice/Exercises/Writing/2026-11-25 Low Tide.md";

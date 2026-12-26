@@ -1,8 +1,8 @@
 import { App, normalizePath, Notice, TFile } from "obsidian";
 import { ensureFolder } from "./util";
-import type { InkwellSettings } from "./settings";
+import type { PilcrowSettings } from "./settings";
 
-export type TemplateKey = keyof InkwellSettings["templates"];
+export type TemplateKey = keyof PilcrowSettings["templates"];
 
 /** Home dashboard. {{practice}} (the practice folder, from the folder settings) is still filled in for a custom Home template. */
 const HOME_TEMPLATE = `---
@@ -20,36 +20,36 @@ cssclasses:
 > - **Ribbon** Inbox · Story panel · StoryLine
 > - **⌘P** Everything else
 
-\`\`\`inkwell-heatmap
+\`\`\`pilcrow-heatmap
 of: all
 weeks: 48
 \`\`\`
 
-\`\`\`inkwell-words
+\`\`\`pilcrow-words
 \`\`\`
 
 ## ▶ Pick Up Where You Left Off
-\`\`\`inkwell-in-progress
+\`\`\`pilcrow-in-progress
 title: none
 \`\`\`
 
 > [!inbox] 📥 Inbox (to sort)
-> \`\`\`inkwell-inbox
+> \`\`\`pilcrow-inbox
 > title: none
 > limit: 7
 > \`\`\`
 
 > [!practice] 📓 Practice
-> \`\`\`inkwell-practice
+> \`\`\`pilcrow-practice
 > title: none
 > \`\`\`
-> \`\`\`inkwell-prompt
+> \`\`\`pilcrow-prompt
 > \`\`\`
-> \`\`\`inkwell-recent
+> \`\`\`pilcrow-recent
 > \`\`\`
 
 ## 🌱 Your Contribution
-\`\`\`inkwell-contribution
+\`\`\`pilcrow-contribution
 title: none
 \`\`\`
 
@@ -74,7 +74,7 @@ views:
 
 /**
  * Built-in templates. Placeholders: {{name}} is replaced with the value passed
- * in, or left empty. Frontmatter here holds optional extras only — Inkwell sets
+ * in, or left empty. Frontmatter here holds optional extras only — Pilcrow sets
  * the required fields (type, status, project…) itself after creating the note.
  */
 export const BUILTIN_TEMPLATES: Record<TemplateKey, string> = {
@@ -98,7 +98,7 @@ writing_min:
 ## Writing
 
 ## Words Written today
-\`\`\`inkwell-entries
+\`\`\`pilcrow-entries
 \`\`\`
 `,
   exercise: `---
@@ -297,7 +297,7 @@ export function render(template: string, vars: Record<string, string>): string {
 }
 
 /** Template text from the configured file, falling back to the built-in. */
-export async function loadTemplate(app: App, settings: InkwellSettings, key: TemplateKey): Promise<string> {
+export async function loadTemplate(app: App, settings: PilcrowSettings, key: TemplateKey): Promise<string> {
   const path = settings.templates[key];
   if (path) {
     const p = normalizePath(path.endsWith(".md") ? path : `${path}.md`);
@@ -308,7 +308,7 @@ export async function loadTemplate(app: App, settings: InkwellSettings, key: Tem
 }
 
 /** Write the built-in templates to the configured paths. Never overwrites. */
-export async function writeDefaultTemplates(app: App, settings: InkwellSettings): Promise<void> {
+export async function writeDefaultTemplates(app: App, settings: PilcrowSettings): Promise<void> {
   let written = 0;
   for (const key of Object.keys(BUILTIN_TEMPLATES) as TemplateKey[]) {
     const path = settings.templates[key];
