@@ -41,8 +41,8 @@
 
 ## 7. The author's vault
 
-- [ ] 7.1 Write `scripts/move-vault-to-pilcrow.mjs <vault> [--dry-run]` (design decision 6): back up the whole vault outside it and stop if that fails, create `.obsidian/plugins/pilcrow/` with the old `data.json`, switch `community-plugins.json` to `pilcrow`, rewrite `inkwell-<name>` fence lines to `pilcrow-<name>` in every `.md` file (callouts included), list every file it changes, and remove `.obsidian/plugins/inkwell/`. Test the fence rewrite as a pure function in `tests/identity.test.ts` ("rewrites inkwell- fences, inside callouts too, and nothing else").
-- [ ] 7.2 With the author: close Obsidian on the desktop, run the script with `--dry-run` on `~/Documents/writing` and review the list, then run it for real, then `npm run build` and `scripts/deploy.sh ~/Documents/writing`. Open the vault and check Home, today's journal and an old journal. Then delete the script in its own commit.
+- [x] 7.1 Write `scripts/move-vault-to-pilcrow.ts <vault> [--dry-run]` (design decision 6): back up the whole vault outside it and stop if that fails, create `.obsidian/plugins/pilcrow/` with the old `data.json`, switch `community-plugins.json` to `pilcrow`, rewrite Inkwell's command ids, ribbon keys and view types in `hotkeys.json` and `workspace*.json`, rewrite `inkwell-<name>` fence lines to `pilcrow-<name>` in every `.md` file (callouts included), list every file it changes, and remove `.obsidian/plugins/inkwell/`. Test the rewrites as pure functions in `tests/move-vault.test.ts` ("rewrites inkwell- fences, inside callouts too, and nothing else"), deleted with the script.
+- [ ] 7.2 With the author: close Obsidian on the desktop, run the script with `--dry-run` on `~/Documents/writing` and review the list, then run it for real, then `npm run build` and `scripts/deploy.sh ~/Documents/writing`. Open the vault and check Home, today's journal and an old journal. Then delete the script and its test in their own commit.
 
 ## Workflow follow-up
 

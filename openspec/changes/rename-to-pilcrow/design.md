@@ -52,10 +52,10 @@ CSS classes and variables, view types, user events, TypeScript names and the dev
 The assets come from the **Book edition** pack (`Pilcrow-Book-Suite.zip`), chosen by the author on 2026-12-25 over the blackletter pack: its Lora serif lettering is warmer, matches the low-stakes tone, reads at small sizes, and lets the crow stand out. The crow mark, app icons and favicon are identical in both packs, so the ribbon icon (made from the favicon) is the same either way. `assets/brand/` holds what the repo's own pages need: the mark, the horizontal and stacked logos (black and white SVG), `ribbon-icon.svg`, the 1200 × 630 social card and the 1500 × 500 header, plus a short `README.md` with the colours and usage rules from the pack. The full pack (favicons, web manifest, the valley banner, every PNG) stays outside the repo. Nothing in `assets/` is part of the release (`main.js`, `manifest.json`, `styles.css`), so it doesn't grow the plugin. The README shows the horizontal logo, black on light and white on dark (`<picture>` with `prefers-color-scheme`).
 
 ### 6. The author's vault moves with a one-off script
-`scripts/move-vault-to-pilcrow.mjs <vault>`, run once with `--dry-run` first, then for real, with Obsidian closed on that machine:
-1. **Back up first** (safe by default): a `.tar.gz` of the whole vault, `.obsidian` included, written outside the vault (`~/writing-before-pilcrow-YYYY-MM-DD.tar.gz`). It stops if the backup fails.
+`node scripts/move-vault-to-pilcrow.ts <vault>` (Node runs TypeScript directly), run once with `--dry-run` first, then for real, with Obsidian closed on that machine:
+1. **Back up first** (safe by default): a `.tar.gz` of the whole vault, `.obsidian` included, written beside the vault, outside it (`~/Documents/writing-before-pilcrow-YYYY-MM-DD.tar.gz`). It stops if the backup fails, if Obsidian is running, or if the vault has already moved.
 2. Create `.obsidian/plugins/pilcrow/` and copy `data.json` into it. Settings carry over unchanged, so the folders under `99 - System/Inkwell` keep working.
-3. In `.obsidian/community-plugins.json`, replace `inkwell` with `pilcrow`.
+3. In `.obsidian/community-plugins.json`, replace `inkwell` with `pilcrow`. In `hotkeys.json` and `workspace*.json`, rewrite Inkwell's command ids (`inkwell:quick-capture`, so hotkeys keep working), ribbon item keys and view types.
 4. Rewrite code fences whose info string is `inkwell-<name>` to `pilcrow-<name>`, in every `.md` file, including fences inside callouts (`> ```inkwell-words`). Only the fence line changes. The script lists every file it changes.
 5. Remove `.obsidian/plugins/inkwell/`.
 6. Then `npm run build` and `scripts/deploy.sh <vault>` (now targeting `plugins/pilcrow`) install the build.

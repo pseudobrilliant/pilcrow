@@ -11,6 +11,7 @@ export default defineConfig(
     "vitest.config.mts",
     "version-bump.mjs",
     "scripts/check-spec-tests.mjs",
+    "scripts/move-vault-to-pilcrow.ts",
     "versions.json",
     "main.js",
     "package.json",
