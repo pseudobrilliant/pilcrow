@@ -2,7 +2,7 @@
 
 ## Why
 
-Inkwell is mostly built by agents, and the unit tests run against an in-memory fake vault (`tests/helpers/fake-app.ts`). Nothing checks the plugin inside real Obsidian: that it loads, that modals and sidebar panels open, that the timer's header button appears, or that it behaves on a phone-sized screen. Today the only way to know is for the writer to try it, which takes time away from writing. Several writing-timer scenarios are `Test: none yet` for exactly this reason.
+Pilcrow is mostly built by agents, and the unit tests run against an in-memory fake vault (`tests/helpers/fake-app.ts`). Nothing checks the plugin inside real Obsidian: that it loads, that modals and sidebar panels open, that the timer's header button appears, or that it behaves on a phone-sized screen. Today the only way to know is for the writer to try it, which takes time away from writing. Several writing-timer scenarios are `Test: none yet` for exactly this reason.
 
 ## What Changes
 

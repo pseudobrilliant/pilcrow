@@ -6,7 +6,7 @@ import { Notice } from "./helpers/obsidian";
 import { addToLog, newLogFile, parseLog } from "../src/wordlog";
 import { fakePlugin, FakeApp } from "./helpers/fake-app";
 
-const LOG = "99 - System/Inkwell/Word log";
+const LOG = "99 - System/Pilcrow/Word log";
 const TODAY = moment().format("YYYY-MM-DD");
 const MONTH = TODAY.slice(0, 7);
 const DRAFT = "02 - Stories/The Chapel/The Chapel - Draft.md";

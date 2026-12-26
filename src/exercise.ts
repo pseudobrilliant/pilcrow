@@ -1,5 +1,5 @@
 import { moment, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm, pick } from "./modals";
 import { pickDrill, type Drill } from "./drills";
 import { listPrompts, markPromptUsed, Prompt, promptText, rankPrompts } from "./prompts";
@@ -9,7 +9,7 @@ import { cleanName, createNote, fmOf, fmStr, slugWords, uniquePath } from "./uti
 type Choice = { label: string; prompt: Prompt | null; random?: boolean };
 
 /** Ask which prompt to use (random / none / a specific one), then create the exercise. */
-export async function newExercise(plugin: InkwellPlugin): Promise<void> {
+export async function newExercise(plugin: PilcrowPlugin): Promise<void> {
   const ranked = rankPrompts(listPrompts(plugin));
   const choices: Choice[] = [
     ...(ranked.length ? [{ label: "🎲 Random prompt", prompt: null, random: true }] : []),
@@ -22,7 +22,7 @@ export async function newExercise(plugin: InkwellPlugin): Promise<void> {
 }
 
 export async function createExercise(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   prompt: Prompt | null,
   opts: { text?: string; drill?: Drill; resource?: TFile } = {}
 ): Promise<TFile | null> {
@@ -58,7 +58,7 @@ export async function createExercise(
 }
 
 /** Start an exercise from a drill: the active drill note, or one picked from the list. */
-export async function exerciseFromDrill(plugin: InkwellPlugin): Promise<void> {
+export async function exerciseFromDrill(plugin: PilcrowPlugin): Promise<void> {
   const drill = await pickDrill(plugin);
   if (drill) await createExercise(plugin, null, { drill });
 }

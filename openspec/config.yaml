@@ -1,21 +1,21 @@
 schema: spec-driven
 
-# Project context for OpenSpec artifacts. Inkwell's themes, design principles and
+# Project context for OpenSpec artifacts. Pilcrow's themes, design principles and
 # tenets live in openspec/constitution.md, and its engineering rules in CLAUDE.md:
 # read them, don't copy them here.
 context: |
-  Inkwell is a writing-practice toolkit plugin for Obsidian (TypeScript, Obsidian 1.13+,
+  Pilcrow is a writing-practice toolkit plugin for Obsidian (TypeScript, Obsidian 1.13+,
   esbuild, Vitest). Capture feeds three modes: Practice, Short form, Long form; Home shows them together.
   openspec/constitution.md holds the core themes, design principles and tenets, and every artifact answers
   to it. CLAUDE.md holds the engineering rules. Follow them, in particular: the writing block is the heart
-  of the writing experience, Inkwell counts the writing itself, daily and weekly goals are core,
+  of the writing experience, Pilcrow counts the writing itself, daily and weekly goals are core,
   plain Markdown notes only, works on mobile, nothing that moves or rewrites notes without saving the original
   first, and no publishing or export features.
   The reasons behind past decisions are ADRs in openspec/decisions/. Read the ones a change touches.
   A change that reverses or replaces an accepted ADR needs a new ADR that supersedes it.
   Capability names (flat, kebab-case): capture, resources, practice, writing-timer, short-form,
   long-form, movement, practice-stats (day level), piece-progress (piece level),
-  contribution (mode and lifetime levels), word-log (ADRs 0007, 0008), word-goals. A capability is behaviour the writer can see.
+  contribution (mode and lifetime levels), word-log (ADRs 0007, 0008), word-goals, identity (ADR 0010). A capability is behaviour the writer can see.
   Cross-cutting rules (data model, settings sync) stay in CLAUDE.md and ADRs, not in a spec of their own.
   Ideas nobody is working on yet live in openspec/ideas/, not in openspec/changes/. A change picked up
   from an idea starts from that idea's Why and constraints, and deletes the idea file.
@@ -23,10 +23,10 @@ context: |
 rules:
   specs:
     - >-
-      Write each requirement as an EARS sentence with an uppercase SHALL, and name the system "Inkwell".
-      Patterns: always true "Inkwell SHALL …"; event "WHEN <trigger>, Inkwell SHALL …";
-      state "WHILE <state>, Inkwell SHALL …"; unwanted case "IF <condition>, THEN Inkwell SHALL …";
-      optional feature "WHERE <feature or setting>, Inkwell SHALL …". Patterns may be combined.
+      Write each requirement as an EARS sentence with an uppercase SHALL, and name the system "Pilcrow".
+      Patterns: always true "Pilcrow SHALL …"; event "WHEN <trigger>, Pilcrow SHALL …";
+      state "WHILE <state>, Pilcrow SHALL …"; unwanted case "IF <condition>, THEN Pilcrow SHALL …";
+      optional feature "WHERE <feature or setting>, Pilcrow SHALL …". Patterns may be combined.
     - Every requirement has at least one scenario, written with GIVEN (optional), WHEN, THEN, AND bullets.
     - >-
       End every scenario with a line naming the test that covers it,

@@ -1,5 +1,5 @@
 import { normalizePath } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { loadTemplate, render } from "./templates";
 import { ensureFolder } from "./util";
 
@@ -17,7 +17,7 @@ function commonFolder(a: string, b: string): string {
 }
 
 /** Open the Home dashboard, creating it from the template if it doesn't exist. Never overwrites. */
-export async function openHome(plugin: InkwellPlugin): Promise<void> {
+export async function openHome(plugin: PilcrowPlugin): Promise<void> {
   const { app, settings } = plugin;
   const raw = settings.homeNote.endsWith(".md") ? settings.homeNote : `${settings.homeNote}.md`;
   const path = normalizePath(raw);

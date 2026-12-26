@@ -1,12 +1,12 @@
 /**
- * An in-memory vault with the parts of Obsidian's App that Inkwell uses: vault, fileManager, metadataCache
+ * An in-memory vault with the parts of Obsidian's App that Pilcrow uses: vault, fileManager, metadataCache
  * (frontmatter parsed from the file text, like Obsidian's), a no-op workspace, and local storage.
  * Strict where Obsidian is: creating a file that exists, or one whose folder is missing, throws.
  */
 import { parse, stringify } from "yaml";
 import { normalizePath, TAbstractFile, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "../../src/main";
-import { mergeSettings, type InkwellSettings } from "../../src/settings";
+import type PilcrowPlugin from "../../src/main";
+import { mergeSettings, type PilcrowSettings } from "../../src/settings";
 import { WordLog } from "../../src/wordlogstore";
 
 const FM = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
@@ -218,22 +218,38 @@ function inertElement(): HTMLElement {
   return el as HTMLElement;
 }
 
+/** What a fake plugin was asked to register: code block names, and ribbon buttons in order. */
+export interface Recorded {
+  blocks: string[];
+  ribbon: { icon: string; title: string }[];
+}
+
+export type FakePlugin = PilcrowPlugin & { app: FakeApp; recorded: Recorded };
+
 /**
  * A stand-in for the plugin: the fake app, default settings (with overrides), and a real word log on the fake vault.
- * Registering events, intervals, commands and status bar items is accepted and does nothing.
+ * Registering events, intervals, commands and status bar items is accepted and does nothing. Code blocks and ribbon
+ * buttons are recorded in `recorded`.
  */
-export function fakePlugin(app = new FakeApp(), settings: Partial<InkwellSettings> = {}): InkwellPlugin & { app: FakeApp } {
+export function fakePlugin(app = new FakeApp(), settings: Partial<PilcrowSettings> = {}): FakePlugin {
   const s = mergeSettings(settings).settings;
+  const recorded: Recorded = { blocks: [], ribbon: [] };
   const plugin = {
     app,
     settings: s,
+    recorded,
     saveSettings: async () => undefined,
     addStatusBarItem: inertElement,
     addCommand: () => undefined,
     register: () => undefined,
     registerEvent: () => undefined,
     registerInterval: (id: number) => id,
-  } as unknown as InkwellPlugin & { app: FakeApp };
+    registerMarkdownCodeBlockProcessor: (language: string) => void recorded.blocks.push(language),
+    addRibbonIcon: (icon: string, title: string) => {
+      recorded.ribbon.push({ icon, title });
+      return inertElement();
+    },
+  } as unknown as FakePlugin;
   plugin.words = new WordLog(plugin, { schedule: () => undefined });
   return plugin;
 }

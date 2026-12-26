@@ -1,5 +1,5 @@
 import { App, Modal, moment, Notice, normalizePath, Setting, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm, pick } from "./modals";
 import { loadTemplate, render } from "./templates";
 import { cleanName, createNote, ensureFolder, uniquePath, fmOf, type Frontmatter, fmStr } from "./util";
@@ -19,7 +19,7 @@ function typeOf(app: App, f: TFile): string | undefined {
 }
 
 /** All short-story folders under the writing root. */
-export function listStories(plugin: InkwellPlugin): Story[] {
+export function listStories(plugin: PilcrowPlugin): Story[] {
   const root = plugin.app.vault.getAbstractFileByPath(normalizePath(plugin.settings.folders.writing));
   if (!(root instanceof TFolder)) return [];
   return root.children
@@ -28,7 +28,7 @@ export function listStories(plugin: InkwellPlugin): Story[] {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function storyFromFolder(plugin: InkwellPlugin, folder: TFolder): Story {
+export function storyFromFolder(plugin: PilcrowPlugin, folder: TFolder): Story {
   const { app } = plugin;
   const files = folder.children.filter((c): c is TFile => c instanceof TFile && c.extension === "md");
   const hub =
@@ -43,7 +43,7 @@ export function storyFromFolder(plugin: InkwellPlugin, folder: TFolder): Story {
 }
 
 /** The story a file belongs to, if it sits inside a short-story folder. */
-export function storyForFile(plugin: InkwellPlugin, file: TFile | null): Story | null {
+export function storyForFile(plugin: PilcrowPlugin, file: TFile | null): Story | null {
   if (!file) return null;
   const root = normalizePath(plugin.settings.folders.writing);
   if (!file.path.startsWith(root + "/")) return null;
@@ -60,7 +60,7 @@ export interface StoryInput {
 }
 
 export async function askStoryDetails(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   prefill: Partial<StoryInput> = {},
   heading = "New short story"
 ): Promise<StoryInput | null> {
@@ -79,7 +79,7 @@ export async function askStoryDetails(
 
 /** Build the short-story layout. Returns null if the folder already exists. */
 export async function createShortStory(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   input: StoryInput,
   opts: { draftWriting?: string; hubFields?: Record<string, unknown>; open?: boolean } = {}
 ): Promise<Story | null> {
@@ -117,7 +117,7 @@ export async function createShortStory(
   return { name: title, folder: f, hub, draft };
 }
 
-export async function newShortStory(plugin: InkwellPlugin): Promise<void> {
+export async function newShortStory(plugin: PilcrowPlugin): Promise<void> {
   const input = await askStoryDetails(plugin);
   if (input) await createShortStory(plugin, input);
 }
@@ -129,7 +129,7 @@ export interface Progress {
   lastWorked: number | null;
 }
 
-export async function storyProgress(plugin: InkwellPlugin, story: Story): Promise<Progress> {
+export async function storyProgress(plugin: PilcrowPlugin, story: Story): Promise<Progress> {
   const fm = story.hub ? fmOf(plugin.app, story.hub) : undefined;
   const words = story.draft ? countWords(await plugin.app.vault.cachedRead(story.draft)) : 0;
   return {
@@ -146,14 +146,14 @@ export function formatProgress(p: Progress): string {
 }
 
 export class ProgressModal extends Modal {
-  constructor(private plugin: InkwellPlugin, private story: Story, private p: Progress) {
+  constructor(private plugin: PilcrowPlugin, private story: Story, private p: Progress) {
     super(plugin.app);
   }
   onOpen() {
     const { contentEl, story, p, plugin } = this;
     this.setTitle(story.name);
     if (p.target) {
-      const bar = contentEl.createEl("progress", { cls: "inkwell-progress" });
+      const bar = contentEl.createEl("progress", { cls: "pilcrow-progress" });
       bar.max = p.target;
       bar.value = Math.min(p.words, p.target);
     }
@@ -199,7 +199,7 @@ export class ProgressModal extends Modal {
   }
 }
 
-export async function showStoryProgress(plugin: InkwellPlugin): Promise<void> {
+export async function showStoryProgress(plugin: PilcrowPlugin): Promise<void> {
   let story = storyForFile(plugin, plugin.app.workspace.getActiveFile());
   if (!story) {
     story = await pick(plugin.app, listStories(plugin), (s) => s.name, "Which story?");
@@ -215,7 +215,7 @@ interface CodexHome {
 }
 
 /** Where a character/location goes: a story folder, or a project's Codex/ sub-folder. */
-function codexHomeForFile(plugin: InkwellPlugin, file: TFile | null, kind: "character" | "location"): CodexHome | null {
+function codexHomeForFile(plugin: PilcrowPlugin, file: TFile | null, kind: "character" | "location"): CodexHome | null {
   const story = storyForFile(plugin, file);
   if (story) return { name: story.name, folder: story.folder.path, link: `[[${story.hub?.basename ?? story.name}]]` };
   const project = projectForFile(plugin, file);
@@ -233,7 +233,7 @@ function projectCodexHome(project: LongProject, kind: "character" | "location"):
 
 /** New character or location: in the current story or project, or a chosen one. */
 export async function newCodexNote(
-  plugin: InkwellPlugin,
+  plugin: PilcrowPlugin,
   kind: "character" | "location",
   forFile: TFile | null = plugin.app.workspace.getActiveFile()
 ): Promise<void> {

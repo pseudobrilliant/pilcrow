@@ -1,5 +1,5 @@
 import { moment, normalizePath, Notice, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm } from "./modals";
 import { emptyBlock, REVISION, unwrapBlocks, wrapLines } from "./writingblocks";
 import { PROJECT_FOLDERS, sceneFileName } from "./projects";
@@ -42,7 +42,7 @@ export function splitScenes(body: string): SceneText[] {
     .map((s, i) => ({ ...s, title: s.title || slugWords(s.text, 6, 50) || `Scene ${i + 1}` }));
 }
 
-export async function promoteToLongForm(plugin: InkwellPlugin, story: Story): Promise<void> {
+export async function promoteToLongForm(plugin: PilcrowPlugin, story: Story): Promise<void> {
   const { app, settings } = plugin;
   const { hub, draft } = story;
   if (!hub || !draft) {

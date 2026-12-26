@@ -4,7 +4,7 @@
  * read and annotated later. See CLAUDE.md → Capture: feed the well.
  */
 import { moment, normalizePath, Notice, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { createExercise } from "./exercise";
 import { logCaptureInJournal } from "./journal";
 import { pick } from "./modals";
@@ -169,7 +169,7 @@ export function parseResource(text: string): ParsedResource {
 }
 
 /** The template for a kind: a "Resource - <Kind>.md" note next to the resource template if there is one. */
-async function resourceTemplate(plugin: InkwellPlugin, kind: ResourceKind): Promise<string> {
+async function resourceTemplate(plugin: PilcrowPlugin, kind: ResourceKind): Promise<string> {
   const { app, settings } = plugin;
   const base = settings.templates.resource;
   if (base) {
@@ -219,7 +219,7 @@ function sourceLines(kind: ResourceKind, v: Record<ResourceField, string>): stri
 }
 
 /** Save a resource from the capture popup into the resources folder. The note isn't opened. */
-export async function createResource(plugin: InkwellPlugin, kind: ResourceKind, input: ResourceValues): Promise<TFile> {
+export async function createResource(plugin: PilcrowPlugin, kind: ResourceKind, input: ResourceValues): Promise<TFile> {
   const { app, settings } = plugin;
   const r = resourceValues(kind, input);
   const now = moment();
@@ -264,12 +264,12 @@ export async function createResource(plugin: InkwellPlugin, kind: ResourceKind, 
   return file;
 }
 
-export function isResource(plugin: InkwellPlugin, file: TFile | null): file is TFile {
+export function isResource(plugin: PilcrowPlugin, file: TFile | null): file is TFile {
   return !!file && fmOf(plugin.app, file)?.type === "resource";
 }
 
 /** Every resource note, wherever it was filed: in progress first, then to-do, then newest. */
-export function listResources(plugin: InkwellPlugin): TFile[] {
+export function listResources(plugin: PilcrowPlugin): TFile[] {
   const rank = (f: TFile) => {
     const s = fmStr(fmOf(plugin.app, f)?.status);
     return s === "in-progress" ? 0 : s === "done" ? 2 : 1;
@@ -294,13 +294,13 @@ export function oneLine(text: string): string {
 }
 
 /** The resource to work from: the open note if it's a resource, or one the writer picks. Null if cancelled. */
-export async function pickResource(plugin: InkwellPlugin, placeholder = "Pick a resource"): Promise<TFile | null> {
+export async function pickResource(plugin: PilcrowPlugin, placeholder = "Pick a resource"): Promise<TFile | null> {
   const { app } = plugin;
   const active = app.workspace.getActiveFile();
   if (isResource(plugin, active)) return active;
   const all = listResources(plugin);
   if (!all.length) {
-    new Notice('No resources yet. Use "Inkwell: Capture a resource" to add one.');
+    new Notice('No resources yet. Use "Pilcrow: Capture a resource" to add one.');
     return null;
   }
   return pick(app, all, (f) => {
@@ -312,7 +312,7 @@ export async function pickResource(plugin: InkwellPlugin, placeholder = "Pick a 
 }
 
 /** Start a timed exercise that responds to or imitates a resource (the open one, or one you pick). */
-export async function exerciseFromResource(plugin: InkwellPlugin): Promise<void> {
+export async function exerciseFromResource(plugin: PilcrowPlugin): Promise<void> {
   const { app } = plugin;
   const file = await pickResource(plugin);
   if (!file) return;
@@ -325,7 +325,7 @@ export async function exerciseFromResource(plugin: InkwellPlugin): Promise<void>
 }
 
 /** Keep a question a resource gives you as a prompt that links back to it, its text filled in from Try This. */
-export async function promptFromResource(plugin: InkwellPlugin): Promise<TFile | null> {
+export async function promptFromResource(plugin: PilcrowPlugin): Promise<TFile | null> {
   const file = await pickResource(plugin);
   if (!file) return null;
   const text = oneLine(tryThisText(await plugin.app.vault.read(file)));
@@ -333,7 +333,7 @@ export async function promptFromResource(plugin: InkwellPlugin): Promise<TFile |
 }
 
 /** Open the resources table (a Bases file in the resources folder), creating it the first time. */
-export async function createResourcesBase(plugin: InkwellPlugin): Promise<void> {
+export async function createResourcesBase(plugin: PilcrowPlugin): Promise<void> {
   const folder = normalizePath(plugin.settings.folders.resources);
   const path = `${folder}/Resources.base`;
   const existing = plugin.app.vault.getFileByPath(path);

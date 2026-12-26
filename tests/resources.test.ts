@@ -160,7 +160,7 @@ describe("pickResource", () => {
     const before = app.paths();
     Notice.messages = [];
     await exerciseFromResource(plugin);
-    expect(Notice.messages).toEqual(['No resources yet. Use "Inkwell: Capture a resource" to add one.']);
+    expect(Notice.messages).toEqual(['No resources yet. Use "Pilcrow: Capture a resource" to add one.']);
     expect(pick).not.toHaveBeenCalled();
     expect(askForm).not.toHaveBeenCalled();
     expect(app.paths()).toEqual(before);
@@ -186,7 +186,7 @@ describe("pickResource", () => {
 
 describe("promptFromResource", () => {
   const question = "What happened to a famous mystery author after being missing for 11 days?";
-  /** The form's fields as Inkwell offered them, from the last askForm call. */
+  /** The form's fields as Pilcrow offered them, from the last askForm call. */
   const formFields = () => vi.mocked(askForm).mock.calls.at(-1)?.[2] ?? [];
 
   it("prompt from a resource fills the text from Try This on one line", async () => {

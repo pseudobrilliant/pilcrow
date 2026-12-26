@@ -294,7 +294,7 @@ describe("a day's entries", () => {
   it("a day's entries leave out resources, the log, and notes that add up to zero", () => {
     const rows: LogRow[] = [
       { date: "2026-11-22", path: "05 - Resources/A poem.md", words: 80 },
-      { date: "2026-11-22", path: "99 - System/Inkwell/Word log/phone/2026-11.md", words: 10 },
+      { date: "2026-11-22", path: "99 - System/Pilcrow/Word log/phone/2026-11.md", words: 10 },
       { date: "2026-11-22", path: TIDE, words: 40 },
       { date: "2026-11-22", path: TIDE, words: -40 },
     ];

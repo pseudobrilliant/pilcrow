@@ -2,38 +2,38 @@
 
 ## Purpose
 
-A writing block marks the writing in a note, apart from the prompt, goal and notes around it, so Inkwell can help with it. Every block is a free-write block unless its header says otherwise: just the box to write in. A revision block (`[!writing|revision]`) adds revisions: keep each pass as you revise, see what changed since the one before, look back at any of them, and restore one, with every revision kept in the same note. Any block can be timed (`timer` in its header).
+A writing block marks the writing in a note, apart from the prompt, goal and notes around it, so Pilcrow can help with it. Every block is a free-write block unless its header says otherwise: just the box to write in. A revision block (`[!writing|revision]`) adds revisions: keep each pass as you revise, see what changed since the one before, look back at any of them, and restore one, with every revision kept in the same note. Any block can be timed (`timer` in its header).
 
 Decisions behind this spec: [ADR 0009](../../decisions/0009-block-revisions-are-numbered-comments.md) (the format, superseding [ADR 0006](../../decisions/0006-writing-block-first-draft-in-a-comment.md)), [ADR 0007](../../decisions/0007-inkwell-keeps-its-own-word-log.md).
 
 ## Requirements
 
 ### Requirement: Block format
-Inkwell SHALL treat a callout of type `writing` (`> [!writing]`, with an optional title after it) as a writing block, in any note. The block's lines hold the writing as it is now, including lines without `>` that Markdown joins to the callout. The block SHALL be plain Markdown that reads as a callout without Inkwell.
+Pilcrow SHALL treat a callout of type `writing` (`> [!writing]`, with an optional title after it) as a writing block, in any note. The block's lines hold the writing as it is now, including lines without `>` that Markdown joins to the callout. The block SHALL be plain Markdown that reads as a callout without Pilcrow.
 
 #### Scenario: A writing callout is a writing block
 - **GIVEN** a note containing `> [!writing] Opening` followed by `> The chapel door had never had a lock.`
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** it finds one writing block titled "Opening" whose text is "The chapel door had never had a lock."
 
 Test: tests/writingblocks.test.ts › "finds a writing callout and its text"
 
 #### Scenario: A line without > straight after the writing
 - **GIVEN** a writing block whose last line is followed directly by a line of text with no `>`
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** that line is part of the block, as Obsidian shows it
 
 Test: tests/writingblocks.test.ts › "includes text straight after a line of writing, as Obsidian shows it"
 
 #### Scenario: Two blocks in one note
 - **GIVEN** a note with two writing callouts separated by other text
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** it finds two blocks, each with its own text and what it shows
 
 Test: tests/writingblocks.test.ts › "finds two blocks, each with what it shows"
 
 ### Requirement: New writing block
-WHEN the writer runs "New writing block", Inkwell SHALL insert an empty writing block at the cursor, or, IF text is selected, THEN wrap the selected lines in a writing block, keeping their words and paragraph breaks.
+WHEN the writer runs "New writing block", Pilcrow SHALL insert an empty writing block at the cursor, or, IF text is selected, THEN wrap the selected lines in a writing block, keeping their words and paragraph breaks.
 
 #### Scenario: Empty block at the cursor
 - **WHEN** the writer runs "New writing block" with nothing selected
@@ -49,7 +49,7 @@ Test: tests/writingblocks.test.ts › "inserts an empty block with the cursor on
 Test: tests/writingblocks.test.ts › "wraps a selection, keeping words and paragraphs" [the command is checked by hand]
 
 ### Requirement: Convert a tabbed block
-WHEN the writer runs "New writing block" with the cursor in a run of tab-indented lines and nothing selected, Inkwell SHALL convert that run into a writing block, removing the leading tabs, keeping every word and each line as its own paragraph.
+WHEN the writer runs "New writing block" with the cursor in a run of tab-indented lines and nothing selected, Pilcrow SHALL convert that run into a writing block, removing the leading tabs, keeping every word and each line as its own paragraph.
 
 #### Scenario: Old tabbed writing becomes a block
 - **GIVEN** two lines that each start with a tab, as in today's indented writing
@@ -59,7 +59,7 @@ WHEN the writer runs "New writing block" with the cursor in a run of tab-indente
 Test: tests/writingblocks.test.ts › "converts tab-indented lines into a block" [the command is checked by hand]
 
 ### Requirement: Look
-Inkwell SHALL show a writing block as a box in a typewriter font (falling back to the editor's monospace font) with a first-line indent on every paragraph, with no callout title or icon; the block's toolbar takes the title's place. It SHALL look the same in reading view and in Live Preview, whether the cursor is inside the block or not.
+Pilcrow SHALL show a writing block as a box in a typewriter font (falling back to the editor's monospace font) with a first-line indent on every paragraph, with no callout title or icon; the block's toolbar takes the title's place. It SHALL look the same in reading view and in Live Preview, whether the cursor is inside the block or not.
 
 #### Scenario: Paragraphs are indented
 - **GIVEN** a writing block with two paragraphs
@@ -76,7 +76,7 @@ Test: none yet [checked by hand in test-vault]
 Test: none yet [checked by hand in test-vault]
 
 ### Requirement: Writing inside the block
-WHILE the cursor is inside a writing block in Live Preview, Inkwell SHALL hide the block's Markdown (the `> [!writing]` header line and the `> ` starting each line), and the cursor SHALL never land inside it. Source mode SHALL show the Markdown.
+WHILE the cursor is inside a writing block in Live Preview, Pilcrow SHALL hide the block's Markdown (the `> [!writing]` header line and the `> ` starting each line), and the cursor SHALL never land inside it. Source mode SHALL show the Markdown.
 
 #### Scenario: Typing shows only the writing
 - **GIVEN** a writing block in Live Preview
@@ -134,7 +134,7 @@ WHILE the cursor is on a writing block's last line in Live Preview, the down arr
 Test: tests/writingblocks.test.ts › "down arrow on the last line of a note leaves the block" [the keymap is checked by hand]
 
 ### Requirement: Every line keeps its >
-WHEN an edit in Live Preview removes the `>` at the start of a line of writing (a paragraph selected from its start and deleted or typed over, or a deletion back to the line's start), Inkwell SHALL put the `>` back in front of what is left on that line, unless the edit removes whole lines only.
+WHEN an edit in Live Preview removes the `>` at the start of a line of writing (a paragraph selected from its start and deleted or typed over, or a deletion back to the line's start), Pilcrow SHALL put the `>` back in front of what is left on that line, unless the edit removes whole lines only.
 
 #### Scenario: Deleting a whole paragraph
 - **GIVEN** a paragraph selected from its start through its line break, as a triple-click selects it
@@ -161,7 +161,7 @@ WHILE a writing block shows in Live Preview, the cursor SHALL NOT rest on its hi
 Test: tests/writingblocks.test.ts › "the cursor never rests on the hidden header" [the editor's handling is checked by hand]
 
 ### Requirement: Edits that break the header
-IF an edit in Live Preview would break a block's header (typing before it, joining it onto the line above, or joining the writing onto it), THEN Inkwell SHALL refuse the edit and show a notice. Deleting the whole block, or whole lines above it, SHALL be allowed.
+IF an edit in Live Preview would break a block's header (typing before it, joining it onto the line above, or joining the writing onto it), THEN Pilcrow SHALL refuse the edit and show a notice. Deleting the whole block, or whole lines above it, SHALL be allowed.
 
 #### Scenario: Delete at the end of the heading above
 - **GIVEN** a block directly below the heading "Work"
@@ -171,7 +171,7 @@ IF an edit in Live Preview would break a block's header (typing before it, joini
 Test: tests/writingblocks.test.ts › "edits that would break the header are refused" [the notice is checked by hand]
 
 ### Requirement: Typing below a block
-WHEN the writer types on the blank line straight below a block that has no kept revisions, Inkwell SHALL start the text one line further down, so a blank line keeps it out of the block.
+WHEN the writer types on the blank line straight below a block that has no kept revisions, Pilcrow SHALL start the text one line further down, so a blank line keeps it out of the block.
 
 #### Scenario: Typing below a block
 - **GIVEN** a block followed by a blank line and a heading
@@ -198,7 +198,7 @@ Test: tests/writingblocks.test.ts › "shift+enter breaks the line and saves a \
 Test: tests/writingblocks.test.ts › "joining a line break removes its \\"
 
 ### Requirement: Comment marks in the writing
-IF the current text contains `%%`, THEN Inkwell SHALL refuse "New revision" and Restore and show a notice, leaving the note unchanged.
+IF the current text contains `%%`, THEN Pilcrow SHALL refuse "New revision" and Restore and show a notice, leaving the note unchanged.
 
 #### Scenario: Writing that would end the comment early
 - **GIVEN** a block whose text contains `%%`
@@ -208,7 +208,7 @@ IF the current text contains `%%`, THEN Inkwell SHALL refuse "New revision" and 
 Test: tests/writingblocks.test.ts › "refuses a new revision when the writing contains %%" [the notice is checked by hand]
 
 ### Requirement: Typewriter Mode while writing
-WHERE the Typewriter Mode plugin is installed and enabled, WHEN the cursor moves into a block's writing in the focused editor in Live Preview, Inkwell SHALL turn Typewriter Mode on, and WHEN the writer stops writing in a block (the cursor leaves it, another editor takes focus, or the note closes), Inkwell SHALL turn it off. Inkwell SHALL use Typewriter Mode's own enable and disable commands, so its other settings still apply. A block showing a kept revision is not written in.
+WHERE the Typewriter Mode plugin is installed and enabled, WHEN the cursor moves into a block's writing in the focused editor in Live Preview, Pilcrow SHALL turn Typewriter Mode on, and WHEN the writer stops writing in a block (the cursor leaves it, another editor takes focus, or the note closes), Pilcrow SHALL turn it off. Pilcrow SHALL use Typewriter Mode's own enable and disable commands, so its other settings still apply. A block showing a kept revision is not written in.
 
 #### Scenario: Into and out of a block
 - **GIVEN** Typewriter Mode installed and enabled
@@ -232,7 +232,7 @@ Test: tests/typewriter-mode.test.ts › "turns Typewriter Mode on entering a blo
 Test: tests/typewriter-mode.test.ts › "does nothing when Typewriter Mode isn't installed or enabled"
 
 ### Requirement: Moving work up
-WHEN the writer runs "This became a story" on an exercise, or "Promote story to long form" on a story, Inkwell SHALL carry each writing block forward as an untimed revision block (`> [!writing|revision]`) holding its current text, with no kept revisions, so the writing keeps counting in its new note. Breaks and headings inside kept revisions SHALL NOT split scenes.
+WHEN the writer runs "This became a story" on an exercise, or "Promote story to long form" on a story, Pilcrow SHALL carry each writing block forward as an untimed revision block (`> [!writing|revision]`) holding its current text, with no kept revisions, so the writing keeps counting in its new note. Breaks and headings inside kept revisions SHALL NOT split scenes.
 
 #### Scenario: A story starts from the revised text
 - **GIVEN** an exercise whose Work section has a block with kept revisions
@@ -258,7 +258,7 @@ Test: tests/promote.test.ts › "scenes hold only current text, and the original
 Test: tests/promote.test.ts › "each scene's text goes in a revision block"
 
 ### Requirement: Exercise template
-Inkwell's built-in exercise template SHALL start its `## Work` section with an empty timed revision block (`> [!writing|revision timer]`), and its `## Reflection` section with an empty timed free-write block (`> [!writing|timer]`). Template files the writer already has SHALL NOT be changed.
+Pilcrow's built-in exercise template SHALL start its `## Work` section with an empty timed revision block (`> [!writing|revision timer]`), and its `## Reflection` section with an empty timed free-write block (`> [!writing|timer]`). Template files the writer already has SHALL NOT be changed.
 
 #### Scenario: New exercise has a block
 - **GIVEN** no custom exercise template
@@ -268,31 +268,31 @@ Inkwell's built-in exercise template SHALL start its `## Work` section with an e
 Test: tests/blocks.test.ts › "the built-in exercise template starts Work with a timed revision block and Reflection with a timed free-write block"
 
 ### Requirement: Drafts, scenes and journals start with a block
-Inkwell's built-in story draft template SHALL hold an empty untimed revision block (`> [!writing|revision]`), and a new scene SHALL start with one. The built-in journal template SHALL hold an empty timed free-write block (`> [!writing|timer]`) under "Journal Notes", and the journal SHALL end with a "Words Written today" section holding an `inkwell-entries` block. Template files the writer already has, and notes that already exist, SHALL NOT be changed.
+Pilcrow's built-in story draft and journal templates SHALL hold an empty writing block, and a new scene SHALL start with one. In a journal the block SHALL sit under "Journal Notes", and the journal SHALL end with a "Words Written today" section holding an `pilcrow-entries` block. Template files the writer already has, and notes that already exist, SHALL NOT be changed.
 
 #### Scenario: A new story draft
 - **GIVEN** no custom story draft template
 - **WHEN** the writer creates a short story
-- **THEN** its draft holds an empty `> [!writing|revision]` block
+- **THEN** its draft holds an empty writing block
 
 Test: tests/blocks.test.ts › "a new story draft holds an empty writing block"
 
 #### Scenario: A new scene
 - **WHEN** the writer adds a scene to a project
-- **THEN** the scene's body is an empty `> [!writing|revision]` block
+- **THEN** the scene's body is an empty writing block
 
 Test: tests/blocks.test.ts › "a new scene's body is an empty writing block, unless it's given one"
 
 #### Scenario: Today's journal
 - **GIVEN** no custom journal template
 - **WHEN** the writer opens today's journal for the first time
-- **THEN** its sections are "Daily Goals", "Ideas, Observations, Reflections", "Journal Notes" holding an empty timed free-write block, an empty "Writing", and "Words Written today" holding an `inkwell-entries` block
+- **THEN** its sections are "Daily Goals", "Ideas, Observations, Reflections", "Journal Notes" holding an empty writing block, an empty "Writing", and "Words Written today" holding an `pilcrow-entries` block
 - **AND** it holds no `ktr-entries` block
 
 Test: tests/blocks.test.ts › "today's journal holds an empty writing block and no ktr-entries block"
 
 ### Requirement: Writing that won't count
-WHEN the story panel shows a story whose draft has no writing block, or the project panel shows scenes without one, Inkwell SHALL say their writing isn't counted and offer "Put in a writing block", which wraps the note's body, below its frontmatter, in one untimed revision block.
+WHEN the story panel shows a story whose draft has no writing block, or the project panel shows scenes without one, Pilcrow SHALL say their writing isn't counted and offer "Put in a writing block", which wraps the note's body, below its frontmatter, in one untimed revision block.
 
 #### Scenario: An old draft without a block
 - **GIVEN** a story draft written as plain paragraphs
@@ -310,34 +310,34 @@ Test: tests/blocks.test.ts › "a draft without a block is found, and one with a
 Test: tests/blocks.test.ts › "putting a draft in a block keeps its paragraphs and frontmatter, and logs nothing"
 
 ### Requirement: Block types and options
-Inkwell SHALL read a block's type and options from the words of the callout's metadata, in any order and any case: `revision` makes it a revision block, and `timer` makes it timed. A block whose metadata names no type SHALL be a free-write block. Words Inkwell doesn't know SHALL be ignored.
+Pilcrow SHALL read a block's type and options from the words of the callout's metadata, in any order and any case: `revision` makes it a revision block, and `timer` makes it timed. A block whose metadata names no type SHALL be a free-write block. Words Pilcrow doesn't know SHALL be ignored.
 
 #### Scenario: Types and options in the header
 - **GIVEN** a note with `> [!writing]`, `> [!writing|Timer]`, `> [!writing|revision]` and `> [!writing|timer revision]` blocks
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** they are a free-write block, a timed free-write block, a revision block and a timed revision block
 
 Test: tests/writingblocks.test.ts › "the block's type and timer come from the callout's metadata"
 
-#### Scenario: A word Inkwell doesn't know
+#### Scenario: A word Pilcrow doesn't know
 - **GIVEN** a block with the header `> [!writing|sonnet]`
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** it's an untimed free-write block
 
 Test: tests/writingblocks.test.ts › "the block's type and timer come from the callout's metadata"
 
 ### Requirement: Reviewed blocks keep revising
-IF a block's header names no type and kept revisions, or an older first-draft comment, follow it, THEN Inkwell SHALL treat it as a revision block, so writing revised before block types existed keeps its revisions.
+IF a block's header names no type and kept revisions, or an older first-draft comment, follow it, THEN Pilcrow SHALL treat it as a revision block, so writing revised before block types existed keeps its revisions.
 
 #### Scenario: An older reviewed block
 - **GIVEN** a `> [!writing]` block with a `%% writing-block first-draft review` comment below it
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** it's a revision block with kept revision 1, showing the current revision with edits shown
 
 Test: tests/writingblocks.test.ts › "a plain block with a kept first draft is a revision block"
 
 ### Requirement: Free-write block
-WHILE a block is a free-write block, Inkwell SHALL show its text and let the writer edit it normally, with no revisions: no selector, no edits button, and nothing kept below it. Every editing behaviour of a block (typing, paragraphs, line breaks, leaving the block, its word count) SHALL apply to it unchanged.
+WHILE a block is a free-write block, Pilcrow SHALL show its text and let the writer edit it normally, with no revisions: no selector, no edits button, and nothing kept below it. Every editing behaviour of a block (typing, paragraphs, line breaks, leaving the block, its word count) SHALL apply to it unchanged.
 
 #### Scenario: Writing in a free-write block
 - **GIVEN** a free-write block in Live Preview
@@ -347,7 +347,7 @@ WHILE a block is a free-write block, Inkwell SHALL show its text and let the wri
 Test: tests/writingblocks.test.ts › "a free-write block keeps no revisions"
 
 ### Requirement: New revision block
-WHEN the writer runs "New revision block", from the command palette or the editor menu, Inkwell SHALL do what "New writing block" does, with the header `> [!writing|revision]`.
+WHEN the writer runs "New revision block", from the command palette or the editor menu, Pilcrow SHALL do what "New writing block" does, with the header `> [!writing|revision]`.
 
 #### Scenario: Empty revision block at the cursor
 - **WHEN** the writer runs "New revision block" with nothing selected
@@ -363,11 +363,11 @@ Test: tests/writingblocks.test.ts › "inserts an empty revision block" [the com
 Test: tests/writingblocks.test.ts › "wraps a selection as a revision block" [the command is checked by hand]
 
 ### Requirement: Kept revisions
-Inkwell SHALL keep a revision block's earlier revisions in the same note, below the block, each as an Obsidian comment of its own, oldest first, opening with `%% writing-block revision <N>[ <YYYY-MM-DD>][ <name>]` and closing with a bare `%%`, holding that revision's text. The block's own text SHALL always be the current revision, numbered one more than the highest kept revision. A revision block with nothing kept SHALL be revision 1, and the note SHALL hold only the callout.
+Pilcrow SHALL keep a revision block's earlier revisions in the same note, below the block, each as an Obsidian comment of its own, oldest first, opening with `%% writing-block revision <N>[ <YYYY-MM-DD>][ <name>]` and closing with a bare `%%`, holding that revision's text. The block's own text SHALL always be the current revision, numbered one more than the highest kept revision. A revision block with nothing kept SHALL be revision 1, and the note SHALL hold only the callout.
 
 #### Scenario: A block with two kept revisions
 - **GIVEN** a revision block whose text is "I have come back, and the door is open.", followed by a blank line, `%% writing-block shows current %%`, revision 1 dated 2026-11-12 holding "I have been here before.", and revision 2 dated 2026-11-20 named "Tighter ending" holding "I have come back before."
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** the block has kept revisions 1 and 2, revision 2 is named "Tighter ending", and it shows the current revision, revision 3, "I have come back, and the door is open."
 
 Test: tests/writingblocks.test.ts › "reads a block's kept revisions and what it shows"
@@ -379,17 +379,17 @@ Test: tests/writingblocks.test.ts › "reads a block's kept revisions and what i
 Test: tests/writingblocks.test.ts › "a revision block with nothing kept is revision 1"
 
 ### Requirement: The shows line
-WHILE a revision block has kept revisions, Inkwell SHALL say what it shows in a shows line one blank line below the block, above the kept revisions: `%% writing-block shows <which>[ changes] %%`, where `<which>` is `current` or a kept revision's number, and `changes` means edits are shown. It SHALL be kept in the note, so the block shows the same after a reload or on another device.
+WHILE a revision block has kept revisions, Pilcrow SHALL say what it shows in a shows line one blank line below the block, above the kept revisions: `%% writing-block shows <which>[ changes] %%`, where `<which>` is `current` or a kept revision's number, and `changes` means edits are shown. It SHALL be kept in the note, so the block shows the same after a reload or on another device.
 
 #### Scenario: Reading what's shown
 - **GIVEN** a block with kept revisions whose shows line is `%% writing-block shows 1 changes %%`
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** the block shows revision 1, with edits shown
 
 Test: tests/writingblocks.test.ts › "reads a block's kept revisions and what it shows"
 
 ### Requirement: New revision
-WHEN the writer picks "New revision" in a revision block's selector menu, or runs "New revision" with the cursor in a revision block, Inkwell SHALL keep the current text as the next kept revision, numbered one more than the highest kept, dated today, with no name, and show the current revision. The block's text SHALL be unchanged. The first New revision SHALL also write the shows line, with edits hidden. Undo SHALL reverse it.
+WHEN the writer picks "New revision" in a revision block's selector menu, or runs "New revision" with the cursor in a revision block, Pilcrow SHALL keep the current text as the next kept revision, numbered one more than the highest kept, dated today, with no name, and show the current revision. The block's text SHALL be unchanged. The first New revision SHALL also write the shows line, with edits hidden. Undo SHALL reverse it.
 
 #### Scenario: The first draft is kept
 - **GIVEN** a revision block with nothing kept, holding "I have been here before.", on 2026-11-12
@@ -414,7 +414,7 @@ Test: tests/writingblocks.test.ts › "a new revision is kept after the others, 
 Test: tests/writingblocks.test.ts › "a new revision keeps the current text, whatever is shown"
 
 ### Requirement: The revision selector
-Inkwell SHALL label a revision block's selector with the revision it shows ("Revision 3"). A tap on it SHALL open a menu listing every revision, newest first: the current one as "Revision <N> · current", and each kept one as "Revision <N>" followed by its date and its name when it has them, with the shown one marked. "New revision" SHALL follow the list.
+Pilcrow SHALL label a revision block's selector with the revision it shows ("Revision 3"). A tap on it SHALL open a menu listing every revision, newest first: the current one as "Revision <N> · current", and each kept one as "Revision <N>" followed by its date and its name when it has them, with the shown one marked. "New revision" SHALL follow the list.
 
 #### Scenario: The menu
 - **GIVEN** a block with kept revision 1 (2026-11-12) and revision 2 (2026-11-20, "Tighter ending"), showing the current revision
@@ -424,7 +424,7 @@ Inkwell SHALL label a revision block's selector with the revision it shows ("Rev
 Test: tests/writingblocks.test.ts › "the selector lists revisions newest first" [the menu itself is checked by hand]
 
 ### Requirement: Showing a revision
-WHEN the writer picks a revision in the selector's menu, or runs "Show previous revision" or "Show next revision" with the cursor in a revision block, Inkwell SHALL show that revision, changing only the shows line. The writing SHALL be unchanged, and undo SHALL reverse the switch. "Show next revision" SHALL NOT be offered while the current revision is shown, nor "Show previous revision" while revision 1 is.
+WHEN the writer picks a revision in the selector's menu, or runs "Show previous revision" or "Show next revision" with the cursor in a revision block, Pilcrow SHALL show that revision, changing only the shows line. The writing SHALL be unchanged, and undo SHALL reverse the switch. "Show next revision" SHALL NOT be offered while the current revision is shown, nor "Show previous revision" while revision 1 is.
 
 #### Scenario: Picking an older revision
 - **GIVEN** a block with kept revisions 1 and 2, showing the current revision
@@ -448,7 +448,7 @@ Test: tests/writingblocks.test.ts › "previous and next step through the revisi
 Test: tests/writingblocks.test.ts › "each block keeps what it shows"
 
 ### Requirement: A kept revision is read-only
-WHILE a block shows a kept revision, Inkwell SHALL show that revision's text in place of the current text, read-only, in Live Preview and in reading view. IF the writer tries to type in it, THEN Inkwell SHALL leave the note unchanged and show a notice to pick the current revision to revise.
+WHILE a block shows a kept revision, Pilcrow SHALL show that revision's text in place of the current text, read-only, in Live Preview and in reading view. IF the writer tries to type in it, THEN Pilcrow SHALL leave the note unchanged and show a notice to pick the current revision to revise.
 
 #### Scenario: Looking back
 - **GIVEN** a block with kept revisions, showing revision 1
@@ -465,7 +465,7 @@ Test: tests/writingblocks.test.ts › "typing into a block showing a kept revisi
 Test: tests/writingblocks.test.ts › "the end of a locked block is locked too"
 
 ### Requirement: Showing edits
-WHILE edits are shown, Inkwell SHALL mark, in the revision the block shows, words added since the revision before it highlighted and words removed struck through, with paragraph breaks unmarked. Before the current revision is the newest kept revision, and the marks SHALL update as the writer types. Before kept revision N is the highest kept revision below N. WHILE they are hidden, the text SHALL show clean. The current revision SHALL be editable either way.
+WHILE edits are shown, Pilcrow SHALL mark, in the revision the block shows, words added since the revision before it highlighted and words removed struck through, with paragraph breaks unmarked. Before the current revision is the newest kept revision, and the marks SHALL update as the writer types. Before kept revision N is the highest kept revision below N. WHILE they are hidden, the text SHALL show clean. The current revision SHALL be editable either way.
 
 #### Scenario: Edits while revising
 - **GIVEN** a block whose newest kept revision is "I have been here before.", showing the current revision with edits shown
@@ -495,7 +495,7 @@ Test: tests/writingblocks.test.ts › "paragraph breaks change the layout withou
 Test: tests/writingblocks.test.ts › "a kept revision's changes are against the one before it"
 
 ### Requirement: Show edits and Hide edits
-WHEN the writer taps the edits button, or runs "Show or hide edits" with the cursor in a revision block, Inkwell SHALL show or hide the edits, changing only the `changes` word on the shows line, and undo SHALL reverse it. The button SHALL name what a tap does: "Show edits" with an eye icon on clean text, "Hide edits" with a crossed-out eye, marked, while edits show. IF the shown revision has no revision before it, THEN Inkwell SHALL NOT offer it.
+WHEN the writer taps the edits button, or runs "Show or hide edits" with the cursor in a revision block, Pilcrow SHALL show or hide the edits, changing only the `changes` word on the shows line, and undo SHALL reverse it. The button SHALL name what a tap does: "Show edits" with an eye icon on clean text, "Hide edits" with a crossed-out eye, marked, while edits show. IF the shown revision has no revision before it, THEN Pilcrow SHALL NOT offer it.
 
 #### Scenario: Hiding edits
 - **GIVEN** a block showing the current revision with edits shown, and its button reading "Hide edits"
@@ -505,7 +505,7 @@ WHEN the writer taps the edits button, or runs "Show or hide edits" with the cur
 Test: tests/writingblocks.test.ts › "toggling changes changes only the shows line" [the drawing is checked by hand]
 
 ### Requirement: The block's toolbar
-Inkwell SHALL show a toolbar across the top of every writing block, in reading view and in Live Preview whether or not the cursor is inside the block. For a revision block it SHALL show the revision selector, then the edits button ("Show edits" or "Hide edits"), then the revision icons; for a free-write block, the label "Free-write", which does nothing when tapped. The host's tools SHALL come after them. Every control SHALL work by tap, on desktop and on a phone.
+Pilcrow SHALL show a toolbar across the top of every writing block, in reading view and in Live Preview whether or not the cursor is inside the block. For a revision block it SHALL show the revision selector, then the edits button ("Show edits" or "Hide edits"), then the revision icons; for a free-write block, the label "Free-write", which does nothing when tapped. The host's tools SHALL come after them. Every control SHALL work by tap, on desktop and on a phone.
 
 #### Scenario: The toolbar is always there
 - **GIVEN** a revision block in Live Preview
@@ -546,7 +546,7 @@ WHILE a revision block shows a kept revision, its toolbar SHALL show three icon 
 Test: tests/writingblocks.test.ts › "the toolbar's controls follow what the block shows" [the drawing is checked by hand]
 
 ### Requirement: Restore a revision
-WHEN the writer taps Restore while a block shows a kept revision, Inkwell SHALL keep the current text as the next kept revision, unless it's the same as the highest kept revision, then replace the block's text with the shown revision's text and show the current revision, in one change that undo reverses, and show a notice naming what was kept and what was restored. Restoring, and undoing it, SHALL NOT count as writing in the word log.
+WHEN the writer taps Restore while a block shows a kept revision, Pilcrow SHALL keep the current text as the next kept revision, unless it's the same as the highest kept revision, then replace the block's text with the shown revision's text and show the current revision, in one change that undo reverses, and show a notice naming what was kept and what was restored. Restoring, and undoing it, SHALL NOT count as writing in the word log.
 
 #### Scenario: Going back to the first draft
 - **GIVEN** a block with kept revisions 1 and 2 and current text "The door is open.", showing revision 1
@@ -571,7 +571,7 @@ Test: tests/writingblocks.test.ts › "restoring doesn't keep the same text twic
 Test: tests/writingblocks.test.ts › "restoring is not the writer's typing" [the editor's word report is checked by hand]
 
 ### Requirement: Rename a revision
-WHEN the writer taps Rename while a block shows a kept revision, Inkwell SHALL ask for a name, filled in with the revision's current name, and write it after the revision's number and date on its opening line, changing nothing else. An empty name SHALL clear it, and line breaks in a name SHALL become spaces. IF the name contains `%%`, THEN Inkwell SHALL refuse it with a notice.
+WHEN the writer taps Rename while a block shows a kept revision, Pilcrow SHALL ask for a name, filled in with the revision's current name, and write it after the revision's number and date on its opening line, changing nothing else. An empty name SHALL clear it, and line breaks in a name SHALL become spaces. IF the name contains `%%`, THEN Pilcrow SHALL refuse it with a notice.
 
 #### Scenario: Naming a revision
 - **GIVEN** kept revision 2, dated 2026-11-20, with no name
@@ -588,7 +588,7 @@ Test: tests/writingblocks.test.ts › "renaming changes only the revision's open
 Test: tests/writingblocks.test.ts › "renaming changes only the revision's opening line"
 
 ### Requirement: Delete a revision
-WHEN the writer taps Delete while a block shows a kept revision, Inkwell SHALL ask the writer to confirm, naming the revision, and IF they confirm, THEN remove that revision's comment and show the current revision. Other kept revisions SHALL keep their numbers. IF it was the only one kept, THEN Inkwell SHALL remove the shows line too. In the editor, undo SHALL reverse the delete.
+WHEN the writer taps Delete while a block shows a kept revision, Pilcrow SHALL ask the writer to confirm, naming the revision, and IF they confirm, THEN remove that revision's comment and show the current revision. Other kept revisions SHALL keep their numbers. IF it was the only one kept, THEN Pilcrow SHALL remove the shows line too. In the editor, undo SHALL reverse the delete.
 
 #### Scenario: Deleting the first of two
 - **GIVEN** a block with kept revisions 1 and 2, showing revision 1
@@ -612,7 +612,7 @@ Test: none yet [checked by hand in test-vault]
 Test: tests/writingblocks.test.ts › "deleting the only revision leaves nothing kept"
 
 ### Requirement: Kept revisions are protected
-IF an edit in Live Preview would change a block's shows line or kept revisions, or the blank line above them, while the cursor is not inside them, THEN Inkwell SHALL refuse the edit and show a notice. Deleting the whole block with its kept revisions SHALL be allowed, and so SHALL editing them by hand once opened.
+IF an edit in Live Preview would change a block's shows line or kept revisions, or the blank line above them, while the cursor is not inside them, THEN Pilcrow SHALL refuse the edit and show a notice. Deleting the whole block with its kept revisions SHALL be allowed, and so SHALL editing them by hand once opened.
 
 #### Scenario: Backspace below the kept revisions
 - **GIVEN** a block with kept revisions, and the cursor at the start of the line below them
@@ -629,7 +629,7 @@ Test: tests/writingblocks.test.ts › "kept revisions can't be edited by acciden
 Test: tests/writingblocks.test.ts › "typing at the edges of the kept revisions is refused"
 
 ### Requirement: Kept revisions are folded
-WHILE the cursor isn't inside them, Inkwell SHALL fold a block's shows line and kept revisions in Live Preview to one quiet line, "<N> revisions kept" ("1 revision kept"), which opens only when the writer clicks it. Moving the cursor SHALL pass over it and the blank line above it, never resting at its edges.
+WHILE the cursor isn't inside them, Pilcrow SHALL fold a block's shows line and kept revisions in Live Preview to one quiet line, "<N> revisions kept" ("1 revision kept"), which opens only when the writer clicks it. Moving the cursor SHALL pass over it and the blank line above it, never resting at its edges.
 
 #### Scenario: Moving past the kept revisions
 - **GIVEN** a block with kept revisions, and the cursor on its last line
@@ -639,7 +639,7 @@ WHILE the cursor isn't inside them, Inkwell SHALL fold a block's shows line and 
 Test: tests/writingblocks.test.ts › "the folded revisions are passed over, never opened by moving" [the fold is checked by hand]
 
 ### Requirement: Missing or damaged revisions
-IF a block's shows line is missing, can't be read, or names a revision that isn't kept, THEN Inkwell SHALL show the current revision with edits hidden. IF a kept revision's opening line can't be read, or the first line holding `%%` after it isn't a bare `%%`, THEN Inkwell SHALL keep only the revisions before it, SHALL NOT read past that line, and SHALL NOT change or remove it.
+IF a block's shows line is missing, can't be read, or names a revision that isn't kept, THEN Pilcrow SHALL show the current revision with edits hidden. IF a kept revision's opening line can't be read, or the first line holding `%%` after it isn't a bare `%%`, THEN Pilcrow SHALL keep only the revisions before it, SHALL NOT read past that line, and SHALL NOT change or remove it.
 
 #### Scenario: Comments deleted by hand
 - **GIVEN** a block whose shows line and kept revisions the writer deleted
@@ -650,24 +650,24 @@ Test: tests/writingblocks.test.ts › "missing comments mean nothing is kept"
 
 #### Scenario: Closing line damaged by hand
 - **GIVEN** two revision blocks with kept revisions, the first with "x" typed after its revision 2's closing `%%`
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** the first block keeps only revision 1, and the second keeps its own text and revisions
 
 Test: tests/writingblocks.test.ts › "a damaged closing %% keeps only the revisions before it"
 
 #### Scenario: Showing a revision that's gone
 - **GIVEN** a shows line reading `%% writing-block shows 4 %%` in a block with kept revisions 1 and 2
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** the block shows the current revision
 
 Test: tests/writingblocks.test.ts › "a shows line naming no kept revision shows the current one"
 
 ### Requirement: Older first drafts
-IF a block is followed, after one blank line, by a `%% writing-block first-draft <mode>` comment, THEN Inkwell SHALL read it as kept revision 1, with no date, shown as follows: `writing` shows revision 1, `review` the current revision with edits shown, and `edited` the current revision with edits hidden. Inkwell SHALL rewrite it as a shows line and revision 1, keeping its text, only in the writer's first change to that block's revisions or what it shows.
+IF a block is followed, after one blank line, by a `%% writing-block first-draft <mode>` comment, THEN Pilcrow SHALL read it as kept revision 1, with no date, shown as follows: `writing` shows revision 1, `review` the current revision with edits shown, and `edited` the current revision with edits hidden. Pilcrow SHALL rewrite it as a shows line and revision 1, keeping its text, only in the writer's first change to that block's revisions or what it shows.
 
 #### Scenario: An older reviewed block
 - **GIVEN** a revision block with a `%% writing-block first-draft edited` comment holding "I have been here before."
-- **WHEN** Inkwell reads the note
+- **WHEN** Pilcrow reads the note
 - **THEN** the block has kept revision 1, "I have been here before.", with no date, and shows the current revision with edits hidden
 
 Test: tests/writingblocks.test.ts › "an older first draft reads as revision 1"
@@ -680,11 +680,11 @@ Test: tests/writingblocks.test.ts › "an older first draft reads as revision 1"
 Test: tests/writingblocks.test.ts › "an older first draft is rewritten only by the writer's first change"
 
 ### Requirement: Counting a block's words
-Inkwell's word counts SHALL count a writing block's current text only: not the `[!writing]` header line, the shows line, or any kept revision.
+Pilcrow's word counts SHALL count a writing block's current text only: not the `[!writing]` header line, the shows line, or any kept revision.
 
 #### Scenario: Counting a block with kept revisions
 - **GIVEN** a block with a 5-word title, 10 words of current text, and kept revisions of 12 and 8 words
-- **WHEN** Inkwell counts the note's words
+- **WHEN** Pilcrow counts the note's words
 - **THEN** the block adds 10
 
 Test: tests/wordcount.test.ts › "counts only a block's current text"
@@ -714,7 +714,7 @@ Test: tests/writingblocks.test.ts › "a block shows its words and the change si
 Test: tests/writingblocks.test.ts › "a block shows its words and the change since the revision before"
 
 ### Requirement: No revisions in a free-write block
-IF the writer tries to keep a revision, show another revision or show edits in a free-write block, THEN Inkwell SHALL leave the note unchanged. The "New revision", "Show or hide edits", "Show previous revision" and "Show next revision" commands, and "New revision" in the editor menu, SHALL NOT be offered with the cursor in a free-write block.
+IF the writer tries to keep a revision, show another revision or show edits in a free-write block, THEN Pilcrow SHALL leave the note unchanged. The "New revision", "Show or hide edits", "Show previous revision" and "Show next revision" commands, and "New revision" in the editor menu, SHALL NOT be offered with the cursor in a free-write block.
 
 #### Scenario: Revisions aren't offered
 - **GIVEN** the cursor in a free-write block

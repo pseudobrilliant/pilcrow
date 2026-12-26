@@ -1,5 +1,5 @@
 import { App, MarkdownRenderChild, Modal, moment, normalizePath, Notice, Setting, TFile, TFolder } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { askForm } from "./modals";
 import { cleanName, createNote, ensureFolder, slugWords, uniquePath, fmDay, fmOf, type Frontmatter } from "./util";
 
@@ -9,7 +9,7 @@ export interface Prompt {
   lastUsed: string; // YYYY-MM-DD or ""
 }
 
-export function listPrompts(plugin: InkwellPlugin): Prompt[] {
+export function listPrompts(plugin: PilcrowPlugin): Prompt[] {
   const { app } = plugin;
   const folder = app.vault.getAbstractFileByPath(normalizePath(plugin.settings.folders.prompts));
   if (!(folder instanceof TFolder)) return [];
@@ -54,7 +54,7 @@ export async function markPromptUsed(app: App, file: TFile): Promise<void> {
  * Ask for a prompt and save it as a prompt note. With a resource, the form is titled after it and the note
  * links back to it (`resource:`); `text` fills in the form. Returns the new note, or null if cancelled.
  */
-export async function newPrompt(plugin: InkwellPlugin, opts: { text?: string; resource?: TFile } = {}): Promise<TFile | null> {
+export async function newPrompt(plugin: PilcrowPlugin, opts: { text?: string; resource?: TFile } = {}): Promise<TFile | null> {
   const { resource } = opts;
   const v = await askForm(plugin.app, resource ? `Prompt from ${resource.basename}` : "New prompt", [
     { key: "text", label: "Prompt", value: opts.text ?? "", required: true },
@@ -80,7 +80,7 @@ export class RandomPromptModal extends Modal {
   private ranked: Prompt[];
   private i = 0;
 
-  constructor(private plugin: InkwellPlugin, private onStart: (p: Prompt) => void) {
+  constructor(private plugin: PilcrowPlugin, private onStart: (p: Prompt) => void) {
     super(plugin.app);
     this.ranked = rankPrompts(listPrompts(plugin));
   }
@@ -94,12 +94,12 @@ export class RandomPromptModal extends Modal {
     const { contentEl } = this;
     contentEl.empty();
     if (!this.ranked.length) {
-      contentEl.createEl("p", { text: `No prompts yet in "${this.plugin.settings.folders.prompts}". Use "Inkwell: New prompt" to add some.` });
+      contentEl.createEl("p", { text: `No prompts yet in "${this.plugin.settings.folders.prompts}". Use "Pilcrow: New prompt" to add some.` });
       return;
     }
     const p = this.ranked[this.i % this.ranked.length];
     if (!p) return;
-    contentEl.createEl("p", { cls: "inkwell-prompt-text", text: await promptText(this.app, p.file) });
+    contentEl.createEl("p", { cls: "pilcrow-prompt-text", text: await promptText(this.app, p.file) });
     contentEl.createEl("p", {
       cls: "setting-item-description",
       text: `Used ${p.used}× · ${p.lastUsed ? "last " + moment(p.lastUsed).fromNow() : "never used"}`,
@@ -131,7 +131,7 @@ export class RandomPromptModal extends Modal {
 }
 
 /** Writes a Prompts.base table into the prompts folder (never overwrites). */
-export async function createPromptsBase(plugin: InkwellPlugin): Promise<void> {
+export async function createPromptsBase(plugin: PilcrowPlugin): Promise<void> {
   const folder = normalizePath(plugin.settings.folders.prompts);
   const path = `${folder}/Prompts.base`;
   const existing = plugin.app.vault.getAbstractFileByPath(path);
@@ -164,7 +164,7 @@ views:
 }
 
 /** Same prompt all day (stored in settings); does not count as "used" until exercised. */
-export async function promptOfTheDay(plugin: InkwellPlugin): Promise<Prompt | null> {
+export async function promptOfTheDay(plugin: PilcrowPlugin): Promise<Prompt | null> {
   const today = moment().format("YYYY-MM-DD");
   const all = listPrompts(plugin);
   const saved = plugin.settings.promptOfDay;
@@ -179,27 +179,27 @@ export async function promptOfTheDay(plugin: InkwellPlugin): Promise<Prompt | nu
   return top;
 }
 
-/** ```inkwell-prompt``` — prompt of the day with Start / Another buttons. */
-export function registerPromptBlock(plugin: InkwellPlugin, onStart: (p: Prompt) => void): void {
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-prompt", (_src, el, ctx) => {
+/** ```pilcrow-prompt``` — prompt of the day with Start / Another buttons. */
+export function registerPromptBlock(plugin: PilcrowPlugin, onStart: (p: Prompt) => void): void {
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-prompt", (_src, el, ctx) => {
     const child = new MarkdownRenderChild(el);
     ctx.addChild(child);
     let offset = 0;
     const draw = async () => {
       el.empty();
-      const box = el.createDiv({ cls: "inkwell-prompt-block" });
+      const box = el.createDiv({ cls: "pilcrow-prompt-block" });
       const today = await promptOfTheDay(plugin);
       if (!today) {
-        box.createEl("p", { text: "No prompts yet — add some with \"Inkwell: New prompt\"." });
+        box.createEl("p", { text: "No prompts yet — add some with \"Pilcrow: New prompt\"." });
         return;
       }
       const ranked = [today, ...rankPrompts(listPrompts(plugin)).filter((p) => p.file.path !== today.file.path)];
       const p = ranked[offset % ranked.length];
       if (!p) return;
-      box.createDiv({ cls: "inkwell-prompt-label", text: offset === 0 ? "Prompt of the day" : "Another prompt" });
-      const text = box.createEl("p", { cls: "inkwell-prompt-text", text: await promptText(plugin.app, p.file) });
+      box.createDiv({ cls: "pilcrow-prompt-label", text: offset === 0 ? "Prompt of the day" : "Another prompt" });
+      const text = box.createEl("p", { cls: "pilcrow-prompt-text", text: await promptText(plugin.app, p.file) });
       text.onclick = () => plugin.app.workspace.getLeaf(false).openFile(p.file);
-      const row = box.createDiv({ cls: "inkwell-prompt-actions" });
+      const row = box.createDiv({ cls: "pilcrow-prompt-actions" });
       row.createEl("button", { text: "Start exercise", cls: "mod-cta" }).onclick = () => onStart(p);
       row.createEl("button", { text: "Another" }).onclick = () => {
         offset++;

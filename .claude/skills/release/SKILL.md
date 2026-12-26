@@ -1,9 +1,9 @@
 ---
 name: release
-description: Cut a new Inkwell release (version bump, tag, draft GitHub release for BRAT). Use when the user says "release", "cut a release", "ship x.y.z", or "bump the version".
+description: Cut a new Pilcrow release (version bump, tag, draft GitHub release for BRAT). Use when the user says "release", "cut a release", "ship x.y.z", or "bump the version".
 ---
 
-# Release Inkwell
+# Release Pilcrow
 
 Pushing a tag is outward-facing: confirm the version number with the user before step 4.
 

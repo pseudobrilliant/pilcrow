@@ -1,5 +1,5 @@
 import { debounce, MarkdownRenderChild, moment, normalizePath, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { listInbox } from "./inbox";
 import { listLongProjects, projectWords } from "./projects";
 import { listStories, storyProgress } from "./stories";
@@ -15,8 +15,8 @@ export function opts(src: string): Record<string, string> {
   return o;
 }
 
-/** True if a path is inside one of Inkwell's folders: the only notes a live block can show. */
-export function inInkwellFolders(folders: Record<string, string>, path: string): boolean {
+/** True if a path is inside one of Pilcrow's folders: the only notes a live block can show. */
+export function inPilcrowFolders(folders: Record<string, string>, path: string): boolean {
   return Object.values(folders).some((f) => {
     const dir = normalizePath(f);
     return path === dir || path.startsWith(dir + "/");
@@ -24,19 +24,19 @@ export function inInkwellFolders(folders: Record<string, string>, path: string):
 }
 
 /**
- * A self-refreshing block. It redraws when a note in one of Inkwell's folders is created, deleted, renamed or
+ * A self-refreshing block. It redraws when a note in one of Pilcrow's folders is created, deleted, renamed or
  * changes, not on every edit in the vault. The new content is drawn off-screen and swapped in, so it doesn't
  * flicker, and a slow draw that is overtaken by a newer one is dropped.
  */
 export class LiveBlock extends MarkdownRenderChild {
   private generation = 0;
 
-  constructor(el: HTMLElement, private plugin: InkwellPlugin, private draw: (el: HTMLElement, child: LiveBlock) => Promise<void>) {
+  constructor(el: HTMLElement, private plugin: PilcrowPlugin, private draw: (el: HTMLElement, child: LiveBlock) => Promise<void>) {
     super(el);
   }
   onload() {
     const redraw = debounce(() => void this.redraw(), 800, true);
-    const mine = (path: string) => inInkwellFolders(this.plugin.settings.folders, path);
+    const mine = (path: string) => inPilcrowFolders(this.plugin.settings.folders, path);
     const { vault, metadataCache } = this.plugin.app;
     this.registerEvent(vault.on("create", (f) => mine(f.path) && redraw()));
     this.registerEvent(vault.on("delete", (f) => mine(f.path) && redraw()));
@@ -54,24 +54,24 @@ export class LiveBlock extends MarkdownRenderChild {
   }
 }
 
-const openFile = (plugin: InkwellPlugin, f: TFile) => plugin.app.workspace.getLeaf(false).openFile(f);
+const openFile = (plugin: PilcrowPlugin, f: TFile) => plugin.app.workspace.getLeaf(false).openFile(f);
 
-export function registerHomeBlocks(plugin: InkwellPlugin): void {
-  // ```inkwell-inbox```  (options: limit: 5, title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-inbox", (src, el, ctx) => {
+export function registerHomeBlocks(plugin: PilcrowPlugin): void {
+  // ```pilcrow-inbox```  (options: limit: 5, title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-inbox", (src, el, ctx) => {
     const o = opts(src);
     const limit = parseInt(o.limit ?? "", 10) || 5;
     ctx.addChild(
       new LiveBlock(el, plugin, async (box) => {
-        box.addClass("inkwell-block");
+        box.addClass("pilcrow-block");
         const files = listInbox(plugin);
-        const head = box.createDiv({ cls: "inkwell-block-head" });
+        const head = box.createDiv({ cls: "pilcrow-block-head" });
         if (o.title !== "none") head.createSpan({ text: o.title || "Inbox" });
-        head.createSpan({ cls: "inkwell-inbox-count", text: String(files.length) });
+        head.createSpan({ cls: "pilcrow-inbox-count", text: String(files.length) });
         const open = head.createEl("button", { text: "Open inbox" });
         open.onclick = () => void plugin.activateInbox();
         if (!files.length) {
-          box.createDiv({ cls: "inkwell-muted", text: "Inbox zero ✨" });
+          box.createDiv({ cls: "pilcrow-muted", text: "Inbox zero ✨" });
           return;
         }
         const ul = box.createEl("ul");
@@ -79,24 +79,24 @@ export function registerHomeBlocks(plugin: InkwellPlugin): void {
           const kind = fmStr(fmOf(plugin.app, f)?.kind);
           const body = stripFrontmatter(await plugin.app.vault.cachedRead(f)).trim().split("\n")[0] ?? "";
           const li = ul.createEl("li");
-          if (kind) li.createSpan({ cls: "inkwell-kind", text: kind + " " });
+          if (kind) li.createSpan({ cls: "pilcrow-kind", text: kind + " " });
           li.createEl("a", { text: body.length > 80 ? body.slice(0, 80) + "…" : body || f.basename }).onclick = () =>
             openFile(plugin, f);
         }
-        if (files.length > limit) box.createDiv({ cls: "inkwell-muted", text: `+ ${files.length - limit} more` });
+        if (files.length > limit) box.createDiv({ cls: "pilcrow-muted", text: `+ ${files.length - limit} more` });
       })
     );
   });
 
-  // ```inkwell-in-progress```  (options: include: short|long|all, show-done: true, title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-in-progress", (src, el, ctx) => {
+  // ```pilcrow-in-progress```  (options: include: short|long|all, show-done: true, title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-in-progress", (src, el, ctx) => {
     const o = opts(src);
     const include = (o.include ?? "all").toLowerCase();
     const showDone = o["show-done"] === "true";
     ctx.addChild(
       new LiveBlock(el, plugin, async (box) => {
-        box.addClass("inkwell-block");
-        if (o.title !== "none") box.createDiv({ cls: "inkwell-block-head", text: o.title || "In progress" });
+        box.addClass("pilcrow-block");
+        if (o.title !== "none") box.createDiv({ cls: "pilcrow-block-head", text: o.title || "In progress" });
         const s = plugin.settings;
         const notActive = new Set([s.shortStatuses[0], s.shortStatuses[s.shortStatuses.length - 1], "idea", "done", "final", "abandoned"]);
         const rows: { name: string; hub: TFile | null; status: string; words: number; target: number; week: number | null; last: number }[] = [];
@@ -135,11 +135,11 @@ export function registerHomeBlocks(plugin: InkwellPlugin): void {
           }
         }
         if (!rows.length) {
-          box.createDiv({ cls: "inkwell-muted", text: "Nothing in progress." });
+          box.createDiv({ cls: "pilcrow-muted", text: "Nothing in progress." });
           return;
         }
         rows.sort((a, b) => b.last - a.last);
-        const table = box.createEl("table", { cls: "inkwell-progress-table" });
+        const table = box.createEl("table", { cls: "pilcrow-progress-table" });
         const hr = table.createEl("thead").createEl("tr");
         ["Title", "Status", "Words", "This week", "Last worked"].forEach((h) => hr.createEl("th", { text: h }));
         const tb = table.createEl("tbody");
@@ -151,7 +151,7 @@ export function registerHomeBlocks(plugin: InkwellPlugin): void {
           const w = tr.createEl("td");
           w.createDiv({ text: r.target ? `${r.words.toLocaleString()} / ${r.target.toLocaleString()}` : r.words.toLocaleString() });
           if (r.target) {
-            const bar = w.createEl("progress", { cls: "inkwell-progress" });
+            const bar = w.createEl("progress", { cls: "pilcrow-progress" });
             bar.max = r.target;
             bar.value = Math.min(r.words, r.target);
           }

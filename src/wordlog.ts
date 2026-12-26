@@ -1,5 +1,5 @@
 /**
- * Inkwell's word log, the pure part (spec word-log; ADRs 0007 and 0008).
+ * Pilcrow's word log, the pure part (spec word-log; ADRs 0007 and 0008).
  *
  * Each device keeps one note per month, `<folders.wordLog>/<device>/<YYYY-MM>.md`:
  *
@@ -48,7 +48,7 @@ export function rowLine(r: LogRow): string {
   return `| ${r.date} | ${escapeCell(r.path)} | ${r.words} |`;
 }
 
-/** A row from a table line, or null if the line isn't one Inkwell can read. */
+/** A row from a table line, or null if the line isn't one Pilcrow can read. */
 export function parseRow(line: string): LogRow | null {
   const m = line.replace(/\r$/, "").match(ROW);
   if (!m?.[1] || m[2] === undefined || !m[3]) return null;
@@ -74,7 +74,7 @@ export function newLogFile(device: string, month: string): string {
 
 /**
  * Add words to a log file: each one goes onto the row for its day and note, or a new row at the end of the table.
- * Every other line, including rows Inkwell can't read, is kept as it was.
+ * Every other line, including rows Pilcrow can't read, is kept as it was.
  */
 export function addToLog(text: string, add: readonly LogRow[]): string {
   const lines = text.split("\n");
@@ -322,7 +322,7 @@ export interface WordsSummary {
   streak: Streak;
 }
 
-/** What `inkwell-words` shows, from all-writing words per day. */
+/** What `pilcrow-words` shows, from all-writing words per day. */
 export function wordsSummary(days: ReadonlyMap<string, number>, today: moment.Moment, weekStart: Weekday): WordsSummary {
   const t = today.format(DAY);
   const between = (from: string) => {

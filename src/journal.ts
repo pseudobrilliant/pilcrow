@@ -1,11 +1,11 @@
 import { moment, normalizePath, TFile } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { promptOfTheDay, promptText } from "./prompts";
 import { loadTemplate, render } from "./templates";
 import { createNote } from "./util";
 
 /** Today's journal note, created from the template if it doesn't exist yet. */
-export async function ensureTodaysJournal(plugin: InkwellPlugin): Promise<TFile> {
+export async function ensureTodaysJournal(plugin: PilcrowPlugin): Promise<TFile> {
   const { app, settings } = plugin;
   const date = moment().format(settings.journalDateFormat);
   const path = normalizePath(`${settings.folders.journal}/${date}.md`);
@@ -27,7 +27,7 @@ export async function ensureTodaysJournal(plugin: InkwellPlugin): Promise<TFile>
   });
 }
 
-export async function openTodaysJournal(plugin: InkwellPlugin): Promise<void> {
+export async function openTodaysJournal(plugin: PilcrowPlugin): Promise<void> {
   const file = await ensureTodaysJournal(plugin);
   await plugin.app.workspace.getLeaf(false).openFile(file);
   // The journal has no time goal: its timer counts the time spent writing (spec writing-timer).
@@ -35,7 +35,7 @@ export async function openTodaysJournal(plugin: InkwellPlugin): Promise<void> {
 }
 
 /** Append a line to a "## heading" section of today's journal (section created if missing). */
-export async function appendToJournal(plugin: InkwellPlugin, heading: string, line: string): Promise<void> {
+export async function appendToJournal(plugin: PilcrowPlugin, heading: string, line: string): Promise<void> {
   const file = await ensureTodaysJournal(plugin);
   await plugin.app.vault.process(file, (text) => {
     const lines = text.split("\n");
@@ -56,12 +56,12 @@ export async function appendToJournal(plugin: InkwellPlugin, heading: string, li
 }
 
 /** Log a new capture or resource under "## Captures" in today's journal, if that setting is on. Never throws. */
-export async function logCaptureInJournal(plugin: InkwellPlugin, file: TFile, label: string): Promise<void> {
+export async function logCaptureInJournal(plugin: PilcrowPlugin, file: TFile, label: string): Promise<void> {
   if (!plugin.settings.captureToJournal) return;
   try {
     const link = plugin.app.fileManager.generateMarkdownLink(file, plugin.settings.folders.journal);
     await appendToJournal(plugin, "Captures", `- ${moment().format("HH:mm")} ${link} (${label})`);
   } catch (e) {
-    console.error("Inkwell: could not log capture in journal", e);
+    console.error("Pilcrow: could not log capture in journal", e);
   }
 }

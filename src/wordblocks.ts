@@ -1,14 +1,14 @@
 /**
- * Word blocks drawn by Inkwell from its word log (spec word-log, "Heatmap" and "The words block"):
+ * Word blocks drawn by Pilcrow from its word log (spec word-log, "Heatmap" and "The words block"):
  *
- * ```inkwell-heatmap```  One square per day for the last N weeks, shaded by words typed in writing blocks.
- * ```inkwell-words```    Words today, this week and this month, the streak, and the daily and weekly goals.
- * ```inkwell-entries```  What was written on one day, note by note, and the day's total against the daily goal.
+ * ```pilcrow-heatmap```  One square per day for the last N weeks, shaded by words typed in writing blocks.
+ * ```pilcrow-words```    Words today, this week and this month, the streak, and the daily and weekly goals.
+ * ```pilcrow-entries```  What was written on one day, note by note, and the day's total against the daily goal.
  *
  * The heatmap's layout and shades are pure (`heatmapGrid` in src/wordlog.ts); this file only draws them.
  */
 import { Keymap, moment, Notice, Platform } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import { modeMatchers } from "./contribution";
 import { LiveBlock, opts } from "./homeblocks";
 import { fmOf, fmStr } from "./util";
@@ -20,7 +20,7 @@ export type HeatmapOf = "pieces" | "practice" | "stories" | "projects" | "all";
 const HEATMAP_OF: HeatmapOf[] = ["pieces", "practice", "stories", "projects", "all"];
 
 /** The notes a heatmap counts, by its `of` option. Pieces are story drafts and scenes. */
-export function heatmapMatch(plugin: InkwellPlugin, of: HeatmapOf): (path: string) => boolean {
+export function heatmapMatch(plugin: PilcrowPlugin, of: HeatmapOf): (path: string) => boolean {
   const m = modeMatchers(plugin);
   return of === "pieces" ? (p) => m.stories(p) || m.projects(p) : m[of];
 }
@@ -31,7 +31,7 @@ export interface HeatmapOptions {
 }
 
 /** Draw a heatmap of the words in matching notes into `el`: month names above, day names beside, a legend below. */
-export async function renderHeatmap(el: HTMLElement, plugin: InkwellPlugin, match: (path: string) => boolean, o: HeatmapOptions = {}): Promise<void> {
+export async function renderHeatmap(el: HTMLElement, plugin: PilcrowPlugin, match: (path: string) => boolean, o: HeatmapOptions = {}): Promise<void> {
   const weeks = Math.max(1, Math.min(104, o.weeks ?? 24));
   const today = moment();
   const todayStr = today.format("YYYY-MM-DD");
@@ -39,18 +39,18 @@ export async function renderHeatmap(el: HTMLElement, plugin: InkwellPlugin, matc
   const stops = o.stops ?? [...DEFAULT_STOPS];
   const days = await plugin.words.dailyWords(match, heatmapStart(today, weeks, weekStart));
   const grid = heatmapGrid(days, today, weeks, weekStart, stops);
-  const box = el.createDiv({ cls: "inkwell-heatmap" });
+  const box = el.createDiv({ cls: "pilcrow-heatmap" });
   // One grid, filled column by column: the first column is a corner and the day names, then each week is its
   // month name and its seven days.
-  const cells = box.createDiv({ cls: "inkwell-heatmap-grid" });
-  cells.setCssProps({ "--inkwell-heatmap-weeks": String(weeks) });
-  cells.createDiv({ cls: "inkwell-heatmap-month" });
-  for (const name of heatmapDayNames(weekStart)) cells.createDiv({ cls: "inkwell-heatmap-day", text: name });
+  const cells = box.createDiv({ cls: "pilcrow-heatmap-grid" });
+  cells.setCssProps({ "--pilcrow-heatmap-weeks": String(weeks) });
+  cells.createDiv({ cls: "pilcrow-heatmap-month" });
+  for (const name of heatmapDayNames(weekStart)) cells.createDiv({ cls: "pilcrow-heatmap-day", text: name });
   const months = heatmapMonths(grid);
   grid.forEach((week, w) => {
-    cells.createDiv({ cls: "inkwell-heatmap-month", text: months[w] ?? "" });
+    cells.createDiv({ cls: "pilcrow-heatmap-month", text: months[w] ?? "" });
     for (const d of week) {
-      const cell = cells.createDiv({ cls: `inkwell-heat inkwell-heat-${d.level}` });
+      const cell = cells.createDiv({ cls: `pilcrow-heat pilcrow-heat-${d.level}` });
       if (d.future) {
         cell.addClass("is-future");
         continue;
@@ -63,14 +63,14 @@ export async function renderHeatmap(el: HTMLElement, plugin: InkwellPlugin, matc
     }
   });
 
-  const foot = box.createDiv({ cls: "inkwell-heatmap-foot" });
+  const foot = box.createDiv({ cls: "pilcrow-heatmap-foot" });
   const t = heatmapTotals(grid);
-  const sum = foot.createDiv({ cls: "inkwell-heatmap-sum" });
-  sum.createSpan({ cls: "inkwell-heatmap-sum-num", text: n(t.words) });
+  const sum = foot.createDiv({ cls: "pilcrow-heatmap-sum" });
+  sum.createSpan({ cls: "pilcrow-heatmap-sum-num", text: n(t.words) });
   sum.appendText(` words on ${t.days === 1 ? "1 day" : `${n(t.days)} days`} in the last ${weeks === 1 ? "week" : `${weeks} weeks`}`);
-  const legend = foot.createDiv({ cls: "inkwell-heatmap-legend" });
+  const legend = foot.createDiv({ cls: "pilcrow-heatmap-legend" });
   legend.createSpan({ text: "Less" });
-  heatLegend(stops).forEach((label, level) => legend.createDiv({ cls: `inkwell-heat inkwell-heat-${level}`, attr: { "aria-label": label } }));
+  heatLegend(stops).forEach((label, level) => legend.createDiv({ cls: `pilcrow-heat pilcrow-heat-${level}`, attr: { "aria-label": label } }));
   legend.createSpan({ text: "More" });
 }
 
@@ -97,7 +97,7 @@ const goalOf = (b: GoalBar | null, which: string) =>
 const ofGoal = (b: GoalBar | null) => b && `of ${n(b.goal)}${b.met ? " ✓" : ""}`;
 
 /**
- * What `inkwell-words` shows (spec word-log, "The words block"; spec word-goals, "Goals in the words block").
+ * What `pilcrow-words` shows (spec word-log, "The words block"; spec word-goals, "Goals in the words block").
  * A goal that's off adds nothing, and a goal not yet met shows only the words so far: no warning.
  */
 export function wordStats(s: WordsSummary, g: GoalProgress): WordStat[] {
@@ -122,10 +122,10 @@ export function wordStats(s: WordsSummary, g: GoalProgress): WordStat[] {
 }
 
 function drawGoal(el: HTMLElement, goal: NonNullable<WordStat["goal"]>) {
-  const bar = el.createEl("progress", { cls: "inkwell-progress inkwell-goal-bar" });
+  const bar = el.createEl("progress", { cls: "pilcrow-progress pilcrow-goal-bar" });
   bar.max = 1;
   bar.value = goal.share;
-  const text = el.createDiv({ cls: "inkwell-goal", text: goal.met ? `${goal.text} ✓` : goal.text });
+  const text = el.createDiv({ cls: "pilcrow-goal", text: goal.met ? `${goal.text} ✓` : goal.text });
   for (const e of [bar, text]) e.setAttr("aria-label", goal.label);
   if (goal.met) {
     bar.addClass("is-met");
@@ -134,18 +134,18 @@ function drawGoal(el: HTMLElement, goal: NonNullable<WordStat["goal"]>) {
 }
 
 function renderWords(box: HTMLElement, stats: WordStat[], title: string | undefined) {
-  box.addClass("inkwell-block", "inkwell-words");
-  if (title && title !== "none") box.createDiv({ cls: "inkwell-block-head", text: title });
-  const row = box.createDiv({ cls: "inkwell-words-row" });
+  box.addClass("pilcrow-block", "pilcrow-words");
+  if (title && title !== "none") box.createDiv({ cls: "pilcrow-block-head", text: title });
+  const row = box.createDiv({ cls: "pilcrow-words-row" });
   for (const st of stats) {
-    const el = row.createDiv({ cls: "inkwell-words-stat" });
-    el.createDiv({ cls: "inkwell-label", text: st.label });
-    const num = el.createDiv({ cls: "inkwell-words-num", text: st.value });
-    if (st.unit) num.createSpan({ cls: "inkwell-words-unit", text: st.unit });
+    const el = row.createDiv({ cls: "pilcrow-words-stat" });
+    el.createDiv({ cls: "pilcrow-label", text: st.label });
+    const num = el.createDiv({ cls: "pilcrow-words-num", text: st.value });
+    if (st.unit) num.createSpan({ cls: "pilcrow-words-unit", text: st.unit });
     // Every stat keeps its caption line, empty or not, so the rows line up across the block.
-    const caption = el.createDiv({ cls: "inkwell-words-caption", text: st.caption ?? "" });
+    const caption = el.createDiv({ cls: "pilcrow-words-caption", text: st.caption ?? "" });
     if (st.goal) {
-      const bar = el.createEl("progress", { cls: "inkwell-progress inkwell-goal-bar" });
+      const bar = el.createEl("progress", { cls: "pilcrow-progress pilcrow-goal-bar" });
       bar.max = 1;
       bar.value = st.goal.share;
       for (const e of [bar, caption]) e.setAttr("aria-label", st.goal.label);
@@ -161,14 +161,14 @@ function renderWords(box: HTMLElement, stats: WordStat[], title: string | undefi
 
 const DAY = "YYYY-MM-DD";
 
-/** The note an `inkwell-entries` block sits in: its frontmatter and file name. */
+/** The note an `pilcrow-entries` block sits in: its frontmatter and file name. */
 export interface EntriesNote {
   fm: Record<string, unknown> | undefined;
   basename: string;
 }
 
 /**
- * The day an `inkwell-entries` block shows (spec word-log, "The entries block's day"): a valid `date` option, else
+ * The day an `pilcrow-entries` block shows (spec word-log, "The entries block's day"): a valid `date` option, else
  * a journal's `created` date, else a journal's file name in the journal date format, else today.
  */
 export function entriesDay(option: string | undefined, note: EntriesNote | null, today: moment.Moment, journalFormat: string): string {
@@ -185,7 +185,7 @@ export function entriesDay(option: string | undefined, note: EntriesNote | null,
   return today.format(DAY);
 }
 
-/** What `inkwell-entries` shows: each note's name and words, whether it can be linked, and the total with its goal. */
+/** What `pilcrow-entries` shows: each note's name and words, whether it can be linked, and the total with its goal. */
 export interface EntriesView {
   entries: { path: string; name: string; words: string; link: boolean }[];
   total: string;
@@ -212,14 +212,14 @@ export function entriesView(day: { entries: DayEntry[]; total: number }, exists:
   return view;
 }
 
-function renderEntries(box: HTMLElement, plugin: InkwellPlugin, view: EntriesView, sourcePath: string, hoverParent: LiveBlock, title: string | undefined) {
-  box.addClass("inkwell-block", "inkwell-entries");
-  if (title && title !== "none") box.createDiv({ cls: "inkwell-block-head", text: title });
+function renderEntries(box: HTMLElement, plugin: PilcrowPlugin, view: EntriesView, sourcePath: string, hoverParent: LiveBlock, title: string | undefined) {
+  box.addClass("pilcrow-block", "pilcrow-entries");
+  if (title && title !== "none") box.createDiv({ cls: "pilcrow-block-head", text: title });
   if (view.empty) {
-    box.createDiv({ cls: "inkwell-muted", text: "Nothing written in writing blocks on this day." });
+    box.createDiv({ cls: "pilcrow-muted", text: "Nothing written in writing blocks on this day." });
     return;
   }
-  const ul = box.createEl("ul", { cls: "inkwell-entries-list" });
+  const ul = box.createEl("ul", { cls: "pilcrow-entries-list" });
   for (const e of view.entries) {
     const li = ul.createEl("li");
     if (e.link) {
@@ -232,19 +232,19 @@ function renderEntries(box: HTMLElement, plugin: InkwellPlugin, view: EntriesVie
       a.onmouseover = (event) =>
         plugin.app.workspace.trigger("hover-link", { event, source: "preview", hoverParent, targetEl: a, linktext: e.path, sourcePath });
     } else {
-      li.createSpan({ cls: "inkwell-muted", text: e.name });
+      li.createSpan({ cls: "pilcrow-muted", text: e.name });
     }
-    li.createSpan({ cls: "inkwell-entries-words", text: e.words });
+    li.createSpan({ cls: "pilcrow-entries-words", text: e.words });
   }
-  const total = box.createDiv({ cls: "inkwell-entries-total" });
-  total.createSpan({ cls: "inkwell-label", text: "Total" });
-  total.createSpan({ cls: "inkwell-entries-words", text: view.total });
-  if (view.goal) drawGoal(box.createDiv({ cls: "inkwell-entries-goal" }), view.goal);
+  const total = box.createDiv({ cls: "pilcrow-entries-total" });
+  total.createSpan({ cls: "pilcrow-label", text: "Total" });
+  total.createSpan({ cls: "pilcrow-entries-words", text: view.total });
+  if (view.goal) drawGoal(box.createDiv({ cls: "pilcrow-entries-goal" }), view.goal);
 }
 
-export function registerWordBlocks(plugin: InkwellPlugin): void {
-  // ```inkwell-heatmap```  (options: weeks: 24, of: pieces|practice|stories|projects|all, stops: 1, 100, 500, 1000)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-heatmap", (src, el, ctx) => {
+export function registerWordBlocks(plugin: PilcrowPlugin): void {
+  // ```pilcrow-heatmap```  (options: weeks: 24, of: pieces|practice|stories|projects|all, stops: 1, 100, 500, 1000)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-heatmap", (src, el, ctx) => {
     const o = opts(src);
     const of = HEATMAP_OF.includes(o.of as HeatmapOf) ? (o.of as HeatmapOf) : "pieces";
     const weeks = parseInt(o.weeks ?? "", 10) || 24;
@@ -252,8 +252,8 @@ export function registerWordBlocks(plugin: InkwellPlugin): void {
     ctx.addChild(new LiveBlock(el, plugin, (box) => renderHeatmap(box, plugin, heatmapMatch(plugin, of), { weeks, stops })));
   });
 
-  // ```inkwell-words```  (option: title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-words", (src, el, ctx) => {
+  // ```pilcrow-words```  (option: title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-words", (src, el, ctx) => {
     const o = opts(src);
     ctx.addChild(
       new LiveBlock(el, plugin, async (box) => {
@@ -263,8 +263,8 @@ export function registerWordBlocks(plugin: InkwellPlugin): void {
     );
   });
 
-  // ```inkwell-entries```  (options: date: YYYY-MM-DD, title: <text>|none)
-  plugin.registerMarkdownCodeBlockProcessor("inkwell-entries", (src, el, ctx) => {
+  // ```pilcrow-entries```  (options: date: YYYY-MM-DD, title: <text>|none)
+  plugin.registerMarkdownCodeBlockProcessor("pilcrow-entries", (src, el, ctx) => {
     const o = opts(src);
     ctx.addChild(
       new LiveBlock(el, plugin, async (box, child) => {

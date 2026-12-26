@@ -1,6 +1,6 @@
 /**
  * Counting the words in writing blocks, and telling the writer's own edits from everything else (spec word-log).
- * Pure, and part of the block code: it imports only the block model, so the block can count without Inkwell.
+ * Pure, and part of the block code: it imports only the block model, so the block can count without Pilcrow.
  */
 import { findBlocks, isHeader, previousRevision, shownNumber, shownText, showsKept, type WritingBlock } from "./writingblocks";
 
@@ -46,14 +46,14 @@ export function wordCountLabel(block: WritingBlock): { text: string; label: stri
   };
 }
 
-/** The user event on edits Inkwell's block keys make for the writer (Enter, Shift+Enter, Backspace, Delete in a block). */
-export const INKWELL_EDIT = "inkwell.block-key";
+/** The user event on edits Pilcrow's block keys make for the writer (Enter, Shift+Enter, Backspace, Delete in a block). */
+export const BLOCK_KEY_EDIT = "pilcrow.block-key";
 
-/** The user event on Inkwell's revision changes (keeping, showing, restoring): never the writer's typing. */
-export const REVISION_EDIT = "inkwell.block-revision";
+/** The user event on Pilcrow's revision changes (keeping, showing, restoring): never the writer's typing. */
+export const REVISION_EDIT = "pilcrow.block-revision";
 
 /**
- * Inkwell's last revision change in an editor, so undoing or redoing it isn't counted as writing: a Restore puts
+ * Pilcrow's last revision change in an editor, so undoing or redoing it isn't counted as writing: a Restore puts
  * back words the writer didn't type, and undo takes them away again (spec writing-blocks, "Restore a revision").
  * Changes are compared as their JSON (CodeMirror's `ChangeSet.toJSON`).
  */
@@ -72,13 +72,13 @@ export class RevisionHistory {
 }
 
 /**
- * Whether an edit is the writer's own writing: typing, deleting, moving text, undo and redo, and Inkwell's block keys.
- * An edit with no user event (a note reloaded after sync or another app, Inkwell's own rewrites) isn't, and neither
+ * Whether an edit is the writer's own writing: typing, deleting, moving text, undo and redo, and Pilcrow's block keys.
+ * An edit with no user event (a note reloaded after sync or another app, Pilcrow's own rewrites) isn't, and neither
  * is a revision change (`REVISION_EDIT`).
  */
 export function countsAsWriting(userEvent: string | undefined): boolean {
   if (!userEvent) return false;
-  if (userEvent === "undo" || userEvent === "redo" || userEvent === INKWELL_EDIT) return true;
+  if (userEvent === "undo" || userEvent === "redo" || userEvent === BLOCK_KEY_EDIT) return true;
   return ["input", "delete", "move"].some((e) => userEvent === e || userEvent.startsWith(e + "."));
 }
 

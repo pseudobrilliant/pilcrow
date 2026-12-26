@@ -41,7 +41,7 @@ import {
 } from "./writingblocks";
 import { renderToolbar, reviseInView, updateTools, type WritingBlockHost } from "./writingblocktoolbar";
 import { drawBlockBody } from "./writingblockview";
-import { BlockWordTally, countsAsWriting, INKWELL_EDIT, REVISION_EDIT, RevisionHistory, type BlockWordsReport } from "./writingblockwords";
+import { BlockWordTally, countsAsWriting, BLOCK_KEY_EDIT, REVISION_EDIT, RevisionHistory, type BlockWordsReport } from "./writingblockwords";
 
 interface BlockDecorations {
   decorations: DecorationSet;
@@ -80,7 +80,7 @@ class ToolbarWidget extends WidgetType {
   }
 
   toDOM(view: EditorView): HTMLElement {
-    const line = view.dom.createDiv({ cls: "inkwell-wb-toolbar-line" });
+    const line = view.dom.createDiv({ cls: "pilcrow-wb-toolbar-line" });
     line.remove();
     line.dataset.place = this.place;
     const sourcePath = sourcePathOf(view.state);
@@ -119,7 +119,7 @@ class RevisionsWidget extends WidgetType {
 
   toDOM(view: EditorView): HTMLElement {
     const text = `${this.count} ${this.count === 1 ? "revision" : "revisions"} kept`;
-    const el = view.dom.createDiv({ cls: "inkwell-wb-kept", text });
+    const el = view.dom.createDiv({ cls: "pilcrow-wb-kept", text });
     el.remove();
     el.setAttr("aria-label", "Click to open the kept revisions and edit them by hand");
     el.addEventListener("mousedown", (e) => {
@@ -157,7 +157,7 @@ class IndentAnchor extends WidgetType {
   }
 
   toDOM(view: EditorView): HTMLElement {
-    const el = view.dom.createSpan({ cls: "inkwell-wb-anchor", text: "\u200b" });
+    const el = view.dom.createSpan({ cls: "pilcrow-wb-anchor", text: "\u200b" });
     el.remove();
     return el;
   }
@@ -176,13 +176,13 @@ class RemovedWidget extends WidgetType {
 
   toDOM(view: EditorView): HTMLElement {
     const shown = this.text.replace(/\\?\n/g, " ");
-    const el = view.dom.createSpan({ cls: "inkwell-wb-removed", text: shown });
+    const el = view.dom.createSpan({ cls: "pilcrow-wb-removed", text: shown });
     el.remove();
     return el;
   }
 }
 
-const addedMark = Decoration.mark({ class: "inkwell-wb-added" });
+const addedMark = Decoration.mark({ class: "pilcrow-wb-added" });
 
 /** Edit marks for a block (Show edits), as decorations: its text offsets mapped to the note through each line's hidden `> `. */
 function reviewDecorations(state: EditorState, b: WritingBlock, previous: string): Range<Decoration>[] {
@@ -255,11 +255,11 @@ function build(state: EditorState, host: WritingBlockHost): BlockDecorations {
     hidden.push(hide.range(header.from, first.from + prefixLength(first.text)));
     for (let n = b.start + 1; n <= b.end; n++) {
       const line = doc.line(n + 1);
-      const cls = ["inkwell-wb-line"];
-      if (n === b.start + 1) cls.push("inkwell-wb-first");
-      if (n === b.end) cls.push("inkwell-wb-last");
+      const cls = ["pilcrow-wb-line"];
+      if (n === b.start + 1) cls.push("pilcrow-wb-first");
+      if (n === b.end) cls.push("pilcrow-wb-last");
       // A Shift+Enter line: same paragraph, no first-line indent.
-      if (n > b.start + 1 && endsWithBreak(b.lines[n - b.start - 2] ?? "")) cls.push("inkwell-wb-cont");
+      if (n > b.start + 1 && endsWithBreak(b.lines[n - b.start - 2] ?? "")) cls.push("pilcrow-wb-cont");
       decos.push(Decoration.line({ class: cls.join(" ") }).range(line.from));
       const p = prefixLength(line.text);
       if (p > 0) {
@@ -321,14 +321,14 @@ function renderedToolbars(host: WritingBlockHost) {
           const line = this.view.state.doc.lineAt(pos).number - 1;
           const block = blocks.find((b) => b.start === line) ?? blockAtLine(blocks, line);
           if (!block) continue;
-          const current = callout.querySelector<HTMLElement>(":scope > .inkwell-wb-toolbar");
+          const current = callout.querySelector<HTMLElement>(":scope > .pilcrow-wb-toolbar");
           const key = toolbarPlace(block);
           const shown = blockSignature(block);
           if (current?.dataset.block === key && drawn.get(callout) === shown) continue;
           drawn.set(callout, shown);
           drawBlockBody(callout, block);
           current?.remove();
-          callout.addClass("inkwell-wb-has-toolbar");
+          callout.addClass("pilcrow-wb-has-toolbar");
           const sourcePath = sourcePathOf(this.view.state);
           const bar = renderToolbar(callout, block, (action) => reviseInView(this.view, sourcePath, block.start, action, host), {
             sourcePath,
@@ -356,7 +356,7 @@ function blockField(host: WritingBlockHost) {
   });
 }
 
-// Edits Inkwell's block keys make (INKWELL_EDIT): the guard below leaves them alone, since they already keep the block whole.
+// Edits Pilcrow's block keys make (BLOCK_KEY_EDIT): the guard below leaves them alone, since they already keep the block whole.
 
 /** Run a pure key function at the cursor; false lets the editor handle the key. */
 function runKey(key: (text: string, pos: number) => KeyEdit | null) {
@@ -367,7 +367,7 @@ function runKey(key: (text: string, pos: number) => KeyEdit | null) {
     const edit = key(view.state.doc.toString(), sel.main.head);
     if (!edit) return false;
     if (edit.changes.length) {
-      view.dispatch({ changes: edit.changes, selection: EditorSelection.cursor(edit.cursor), scrollIntoView: true, userEvent: INKWELL_EDIT });
+      view.dispatch({ changes: edit.changes, selection: EditorSelection.cursor(edit.cursor), scrollIntoView: true, userEvent: BLOCK_KEY_EDIT });
     }
     return true;
   };
@@ -397,7 +397,7 @@ function leaveDown(view: EditorView): boolean {
   const here = view.coordsAtPos(head);
   const end = view.coordsAtPos(view.state.doc.lineAt(head).to);
   if (here && end && Math.abs(here.top - end.top) > 1) return false;
-  view.dispatch({ changes: edit.changes, selection: EditorSelection.cursor(edit.cursor), scrollIntoView: true, userEvent: INKWELL_EDIT });
+  view.dispatch({ changes: edit.changes, selection: EditorSelection.cursor(edit.cursor), scrollIntoView: true, userEvent: BLOCK_KEY_EDIT });
   return true;
 }
 

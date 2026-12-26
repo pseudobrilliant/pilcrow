@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VAULT="${1:-test-vault}"
-DEST="$VAULT/.obsidian/plugins/inkwell"
+DEST="$VAULT/.obsidian/plugins/pilcrow"
 [ -d "$VAULT/.obsidian" ] || { echo "Not a vault: $VAULT" >&2; exit 1; }
 mkdir -p "$DEST"
 cp main.js manifest.json styles.css "$DEST/"

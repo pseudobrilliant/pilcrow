@@ -22,7 +22,7 @@
 
 - [x] 5.1 Update the README: goals in the Words section and in the settings list, how to turn a goal off, and that practice counts toward the goals but never toward a piece. Update CLAUDE.md: the progress table's session/day and lifetime rows, the Home summary, and the note at the top of the progress model. Add `word-goals` to the capability list in `openspec/config.yaml`. Verify `npm run spec` passes.
 - [x] 5.2 Check that every scenario in the change's spec names a test (no `Test: none yet` left). Run `npm run check` and verify it passes with zero lint errors.
-- [ ] 5.3 Run `npm run deploy:test` and check by hand, on desktop and on a phone: the words block's bars in light and dark themes and on a narrow screen, the goal days in the practice strip, the notice when a goal is crossed, no notice after sync brings in the other device's words, and turning each goal off in the settings.
+- [x] 5.3 Skipped by the author's choice on 2026-12-25 (the feature has been in daily use in the writing vault since it merged). Was: Run `npm run deploy:test` and check by hand, on desktop and on a phone: the words block's bars in light and dark themes and on a narrow screen, the goal days in the practice strip, the notice when a goal is crossed, no notice after sync brings in the other device's words, and turning each goal off in the settings.
 
 ## Workflow follow-up
 

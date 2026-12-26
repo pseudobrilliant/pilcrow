@@ -19,7 +19,7 @@ import {
 } from "./writingblocks";
 import { renderToolbar, reviseInFile, type WritingBlockHost } from "./writingblocktoolbar";
 
-/** Obsidian's rendering of each block's content, split into paragraphs, set aside while Inkwell draws its own. */
+/** Obsidian's rendering of each block's content, split into paragraphs, set aside while Pilcrow draws its own. */
 const obsidianContent = new WeakMap<HTMLElement, Node[]>();
 
 /**
@@ -36,7 +36,7 @@ function splitParagraphs(content: HTMLElement, kinds: boolean[][] | null): void 
     const lineBreaks = k && k.length === brs.length ? k : brs.map(() => false);
     const parent = p.parentElement;
     if (!parent) return;
-    let line = parent.createEl("p", { cls: "inkwell-wb-para" });
+    let line = parent.createEl("p", { cls: "pilcrow-wb-para" });
     p.before(line);
     let b = 0;
     for (const node of Array.from(p.childNodes)) {
@@ -51,7 +51,7 @@ function splitParagraphs(content: HTMLElement, kinds: boolean[][] | null): void 
       // Obsidian adds a newline text node after each <br>; the next paragraph doesn't need it.
       const next = node.nextSibling;
       if (next?.nodeType === Node.TEXT_NODE) next.textContent = (next.textContent ?? "").replace(/^\n/, "");
-      line = parent.createEl("p", { cls: "inkwell-wb-para" });
+      line = parent.createEl("p", { cls: "pilcrow-wb-para" });
       p.before(line);
     }
     p.remove();
@@ -78,21 +78,21 @@ export function drawBlockBody(callout: HTMLElement, block: WritingBlock | null):
   let paras: ReviewSpan[][] | null = null;
   if (block && previous !== null) paras = reviewParagraphs(diffSegments(previous, shownText(block)));
   else if (block && kept) paras = plainParagraphs(shownText(block));
-  callout.toggleClass("inkwell-wb-locked", kept);
-  callout.toggleClass("inkwell-wb-reviewing", previous !== null);
+  callout.toggleClass("pilcrow-wb-locked", kept);
+  callout.toggleClass("pilcrow-wb-reviewing", previous !== null);
   content.empty();
   if (!paras) {
     content.append(...own);
     return;
   }
   for (const lines of withLineBreaks(paras)) {
-    const p = content.createEl("p", { cls: "inkwell-wb-para" });
-    if (lines.every((l) => !l.length)) p.addClass("inkwell-wb-blank");
+    const p = content.createEl("p", { cls: "pilcrow-wb-para" });
+    if (lines.every((l) => !l.length)) p.addClass("pilcrow-wb-blank");
     lines.forEach((spans, i) => {
       if (i > 0) p.createEl("br");
       for (const sp of spans) {
         if (sp.kind === "same") p.appendText(sp.text);
-        else p.createSpan({ cls: `inkwell-wb-${sp.kind}`, text: sp.text });
+        else p.createSpan({ cls: `pilcrow-wb-${sp.kind}`, text: sp.text });
       }
     });
   }
@@ -102,7 +102,7 @@ export function registerWritingBlockView(plugin: Plugin, host: WritingBlockHost)
   plugin.registerMarkdownPostProcessor((el, ctx) => {
     const callouts = el.matches('.callout[data-callout="writing"]') ? [el] : el.findAll('.callout[data-callout="writing"]');
     for (const callout of callouts) {
-      callout.addClass("inkwell-wb");
+      callout.addClass("pilcrow-wb");
 
       // Reading view: the toolbar goes inside the callout. (In Live Preview the editor draws it, and Obsidian gives
       // no section info here, so nothing is added.)
@@ -117,10 +117,10 @@ export function registerWritingBlockView(plugin: Plugin, host: WritingBlockHost)
         }, 0);
         continue;
       }
-      callout.addClass("inkwell-wb-has-toolbar");
+      callout.addClass("pilcrow-wb-has-toolbar");
       // Obsidian may not redraw the callout when only the comments below it change, so it's redrawn from the note.
       const draw = (shown: WritingBlock) => {
-        callout.find(":scope > .inkwell-wb-toolbar")?.remove();
+        callout.find(":scope > .pilcrow-wb-toolbar")?.remove();
         drawBlockBody(callout, shown);
         const bar = renderToolbar(
           callout,

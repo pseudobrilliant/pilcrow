@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inInkwellFolders, opts } from "../src/homeblocks";
+import { inPilcrowFolders, opts } from "../src/homeblocks";
 import { ensureTodaysJournal } from "../src/journal";
 import { createScene, projectFromFolder, sceneFileName } from "../src/projects";
 import { createShortStory } from "../src/stories";
@@ -17,15 +17,15 @@ describe("block options", () => {
   });
 });
 
-describe("inInkwellFolders", () => {
+describe("inPilcrowFolders", () => {
   const f = DEFAULT_SETTINGS.folders;
-  it("matches notes inside Inkwell's folders", () => {
-    expect(inInkwellFolders(f, "00 - Inbox/idea.md")).toBe(true);
-    expect(inInkwellFolders(f, "03 - Projects/Tide/Scenes/00-10 A.md")).toBe(true);
+  it("matches notes inside Pilcrow's folders", () => {
+    expect(inPilcrowFolders(f, "00 - Inbox/idea.md")).toBe(true);
+    expect(inPilcrowFolders(f, "03 - Projects/Tide/Scenes/00-10 A.md")).toBe(true);
   });
   it("ignores notes elsewhere and folders that only share a prefix", () => {
-    expect(inInkwellFolders(f, "Daily/2026-11-25.md")).toBe(false);
-    expect(inInkwellFolders(f, "00 - Inbox Old/idea.md")).toBe(false);
+    expect(inPilcrowFolders(f, "Daily/2026-11-25.md")).toBe(false);
+    expect(inPilcrowFolders(f, "00 - Inbox Old/idea.md")).toBe(false);
   });
 });
 
@@ -69,7 +69,7 @@ describe("new notes start with a writing block", () => {
     const text = plugin.app.textOf(file.path);
     expect(empty(text)).toEqual([["", 0, "freewrite"]]);
     expect(findBlocks(text ?? "").map((b) => b.timer)).toEqual([true]);
-    expect(text).toMatch(/\n## Daily Goals\n- \n\n## Ideas, Observations, Reflections\n\n\n## Journal Notes\n\n> \[!writing\|timer\]\n> \n\n## Writing\n\n## Words Written today\n```inkwell-entries\n```\n$/);
+    expect(text).toMatch(/\n## Daily Goals\n- \n\n## Ideas, Observations, Reflections\n\n\n## Journal Notes\n\n> \[!writing\|timer\]\n> \n\n## Writing\n\n## Words Written today\n```pilcrow-entries\n```\n$/);
     expect(text).not.toMatch(/ktr-/);
   });
 });

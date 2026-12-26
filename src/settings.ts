@@ -1,9 +1,9 @@
 import { App, PluginSettingTab, type SettingDefinition, type SettingDefinitionItem } from "obsidian";
-import type InkwellPlugin from "./main";
+import type PilcrowPlugin from "./main";
 import type { AnyCaptureKind } from "./capture";
 import { isWeekday, WEEKDAYS, type Weekday } from "./wordlog";
 
-export interface InkwellSettings {
+export interface PilcrowSettings {
   folders: {
     inbox: string;
     writing: string;
@@ -14,7 +14,7 @@ export interface InkwellSettings {
     prompts: string;
     drills: string;
     resources: string;
-    /** Inkwell's word log: one subfolder per device, one note per month (ADR 0008). */
+    /** Pilcrow's word log: one subfolder per device, one note per month (ADR 0008). */
     wordLog: string;
   };
   templates: {
@@ -58,7 +58,7 @@ export interface LegacyLocalState {
   lastCaptureKind?: AnyCaptureKind;
 }
 
-export const DEFAULT_SETTINGS: InkwellSettings = {
+export const DEFAULT_SETTINGS: PilcrowSettings = {
   folders: {
     inbox: "00 - Inbox",
     journal: "01 - Practice/Journal",
@@ -68,19 +68,19 @@ export const DEFAULT_SETTINGS: InkwellSettings = {
     writing: "02 - Stories",
     longProjects: "03 - Projects",
     resources: "05 - Resources",
-    wordLog: "99 - System/Inkwell/Word log",
+    wordLog: "99 - System/Pilcrow/Word log",
   },
   templates: {
-    home: "99 - System/Templates/Inkwell/Home.md",
-    journal: "99 - System/Templates/Inkwell/Journal.md",
-    exercise: "99 - System/Templates/Inkwell/Exercise.md",
-    drill: "99 - System/Templates/Inkwell/Drill.md",
-    storyHub: "99 - System/Templates/Inkwell/Story.md",
-    storyDraft: "99 - System/Templates/Inkwell/Story Draft.md",
-    projectHub: "99 - System/Templates/Inkwell/Project.md",
-    character: "99 - System/Templates/Inkwell/Character.md",
-    location: "99 - System/Templates/Inkwell/Location.md",
-    resource: "99 - System/Templates/Inkwell/Resource.md",
+    home: "99 - System/Templates/Pilcrow/Home.md",
+    journal: "99 - System/Templates/Pilcrow/Journal.md",
+    exercise: "99 - System/Templates/Pilcrow/Exercise.md",
+    drill: "99 - System/Templates/Pilcrow/Drill.md",
+    storyHub: "99 - System/Templates/Pilcrow/Story.md",
+    storyDraft: "99 - System/Templates/Pilcrow/Story Draft.md",
+    projectHub: "99 - System/Templates/Pilcrow/Project.md",
+    character: "99 - System/Templates/Pilcrow/Character.md",
+    location: "99 - System/Templates/Pilcrow/Location.md",
+    resource: "99 - System/Templates/Pilcrow/Resource.md",
   },
   homeNote: "00 - Home/00 - Home.md",
   journalDateFormat: "YYYY-MM-DD",
@@ -109,16 +109,16 @@ export function goalValue(v: unknown, fallback: number): number {
  * Settings from what `loadData()` returned, with defaults filled in. Pulls out device-local state that older
  * versions kept here (`legacy`), so the caller can move it to local storage and save the settings without it.
  */
-export function mergeSettings(raw: unknown): { settings: InkwellSettings; legacy: LegacyLocalState | null } {
-  const data = (raw && typeof raw === "object" ? raw : {}) as Partial<InkwellSettings> & LegacyLocalState & { journalMinutes?: unknown };
+export function mergeSettings(raw: unknown): { settings: PilcrowSettings; legacy: LegacyLocalState | null } {
+  const data = (raw && typeof raw === "object" ? raw : {}) as Partial<PilcrowSettings> & LegacyLocalState & { journalMinutes?: unknown };
   // The journal's time goal was removed (spec writing-timer): an older settings file's value is dropped.
   const { timer, lastCaptureKind, journalMinutes, ...rest } = data;
   void journalMinutes;
   // Older versions kept exercise notes under `folders.exercises`. Keep that folder as the exercise writing folder so
   // existing vaults keep working; nothing is moved.
-  const { exercises, ...folders } = (rest.folders ?? {}) as Partial<InkwellSettings["folders"]> & { exercises?: string };
+  const { exercises, ...folders } = (rest.folders ?? {}) as Partial<PilcrowSettings["folders"]> & { exercises?: string };
   if (exercises && !folders.writings) folders.writings = exercises;
-  const settings: InkwellSettings = {
+  const settings: PilcrowSettings = {
     ...DEFAULT_SETTINGS,
     ...rest,
     folders: { ...DEFAULT_SETTINGS.folders, ...folders },
@@ -133,8 +133,8 @@ export function mergeSettings(raw: unknown): { settings: InkwellSettings; legacy
   return { settings, legacy };
 }
 
-type FolderKey = keyof InkwellSettings["folders"];
-type TemplateKey = keyof InkwellSettings["templates"];
+type FolderKey = keyof PilcrowSettings["folders"];
+type TemplateKey = keyof PilcrowSettings["templates"];
 
 const FOLDER_LABELS: Record<FolderKey, string> = {
   inbox: "Inbox",
@@ -187,12 +187,12 @@ const asText = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const asCount = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0);
 
 /**
- * Declarative settings tab (Obsidian 1.13+), so every Inkwell setting shows up in Obsidian's settings search.
+ * Declarative settings tab (Obsidian 1.13+), so every Pilcrow setting shows up in Obsidian's settings search.
  * Values are read and written through getControlValue/setControlValue, which keep the normalization rules:
  * text is trimmed, empty paths fall back to defaults, and status lists are edited as comma-separated text.
  */
-export class InkwellSettingTab extends PluginSettingTab {
-  constructor(app: App, private plugin: InkwellPlugin) {
+export class PilcrowSettingTab extends PluginSettingTab {
+  constructor(app: App, private plugin: PilcrowPlugin) {
     super(app, plugin);
   }
 
@@ -228,7 +228,7 @@ export class InkwellSettingTab extends PluginSettingTab {
         items: [
           {
             name: "Missing templates",
-            desc: "If a template file is missing, Inkwell uses its built-in version. The write default templates command creates editable copies.",
+            desc: "If a template file is missing, Pilcrow uses its built-in version. The write default templates command creates editable copies.",
           },
           ...(Object.keys(TEMPLATE_LABELS) as TemplateKey[]).map(
             (key): SettingDefinition<ControlKey> => ({
@@ -331,12 +331,12 @@ export class InkwellSettingTab extends PluginSettingTab {
 }
 
 /** The value a settings control shows. Status lists are edited as comma-separated text. */
-export function controlValue(s: InkwellSettings, key: string): unknown {
+export function controlValue(s: PilcrowSettings, key: string): unknown {
   const [group, sub] = key.split(".");
   if (group === "folders" && sub && sub in s.folders) return s.folders[sub as FolderKey];
   if (group === "templates" && sub && sub in s.templates) return s.templates[sub as TemplateKey];
   if (key === "shortStatuses" || key === "longStatuses") return s[key].join(", ");
-  if (key in s) return s[key as keyof InkwellSettings];
+  if (key in s) return s[key as keyof PilcrowSettings];
   return undefined;
 }
 
@@ -344,7 +344,7 @@ export function controlValue(s: InkwellSettings, key: string): unknown {
  * Store a value from a settings control, normalized: text is trimmed, empty paths and lists fall back to defaults,
  * counts are whole and never negative. Returns false for an unknown key (nothing changed).
  */
-export function applyControlValue(s: InkwellSettings, key: string, value: unknown): boolean {
+export function applyControlValue(s: PilcrowSettings, key: string, value: unknown): boolean {
   const [group, sub] = key.split(".");
   if (group === "folders" && sub && sub in s.folders) {
     const k = sub as FolderKey;
