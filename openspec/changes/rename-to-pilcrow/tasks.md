@@ -15,15 +15,15 @@
 ## 3. Code blocks, styles and storage
 
 - [x] 3.1 Register all nine code blocks under their `pilcrow-…` names (`src/homeblocks.ts`, `src/contribution.ts`, `src/wordblocks.ts`, `src/prompts.ts`), and update every place that names them (the built-in Home and journal templates in `src/templates.ts`, `src/home.ts`, the "New…" picker, comments). Give `fakePlugin` a recorder for `registerMarkdownCodeBlockProcessor`, and add "registers every block under its pilcrow- name" to `tests/identity.test.ts`. Rename the Home test to "a new Home uses Pilcrow's word blocks and no Keep the Rhythm blocks", and update the journal test's expected `pilcrow-entries`. Verify `npm test` passes.
-- [ ] 3.2 Rename every CSS class and variable from `inkwell-…` to `pilcrow-…` in `styles.css` and in `src/` (classes set with `createEl`, `addClass`, `cls`, and CSS variables like `--pilcrow-wb-bg`). Verify `npm run build` passes, and check by hand in the test vault that Home, a writing block's toolbar and the timer look the same as before.
+- [x] 3.2 Rename every CSS class and variable from `inkwell-…` to `pilcrow-…` in `styles.css` and in `src/` (classes set with `createEl`, `addClass`, `cls`, and CSS variables like `--pilcrow-wb-bg`). Verify `npm run build` passes, and check by hand in the test vault that Home, a writing block's toolbar and the timer look the same as before.
 - [x] 3.3 Rename the view types (`pilcrow-inbox`, `pilcrow-story`), the device-local storage keys (`pilcrow-last-capture-kind`, `pilcrow-timer`, `pilcrow-word-log-device`, `pilcrow-goal-notices`) and the editor user events (`pilcrow.block-key`, `pilcrow.block-revision`) (design decision 3). Verify `npm test` passes.
 - [x] 3.4 Change the default folders in `src/settings.ts` to `99 - System/Pilcrow/Word log` and `99 - System/Templates/Pilcrow/…`, and update the tests that use the old defaults (`tests/settings.test.ts`, `tests/contribution.test.ts`, `tests/wordlogstore.test.ts`, `tests/wordlog.test.ts`). Add "default folders carry Pilcrow's name" and "saved folders are kept" to `tests/settings.test.ts`. Verify `npm test` passes.
-- [ ] 3.5 Rename the code blocks in the test vault's notes (`test-vault/00 - Home/00 - Home.md`, and any template or journal holding `inkwell-…`). Run `npm run deploy:test` and check by hand that Home renders.
+- [x] 3.5 Rename the code blocks in the test vault's notes (`test-vault/00 - Home/00 - Home.md`, and any template or journal holding `inkwell-…`). Run `npm run deploy:test` and check by hand that Home renders.
 
 ## 4. The crow icon
 
 - [x] 4.1 Add `src/icon.ts` with the crow-¶ from the branding pack's `Obsidian/ribbon-icon.svg` (its inner content, `currentColor`, the eye cut out). Register it in `onload` with `addIcon("pilcrow", …)`, and use it for the Home ribbon button (design decision 4). Give `fakePlugin` recorders for `addIcon` and `addRibbonIcon`, and add "the Home ribbon button shows the crow" to `tests/identity.test.ts`. Verify `npm test` passes.
-- [ ] 4.2 Check the icon by hand in the test vault, in a light and a dark theme, on desktop and on a phone: it reads at ribbon size, it takes the theme's icon colour, and the eye is cut out.
+- [x] 4.2 Check the icon by hand in the test vault, in a light and a dark theme, on desktop and on a phone: it reads at ribbon size, it takes the theme's icon colour, and the eye is cut out.
 
 ## 5. Nothing says Inkwell
 
