@@ -41,9 +41,10 @@ describe("move a vault to Pilcrow", () => {
     );
   });
 
-  it("switches the plugin list and keeps the others in order", () => {
+  it("switches the plugin list, keeps the others in order, and adds pilcrow when inkwell is gone", () => {
     expect(JSON.parse(switchPluginList('["homepage","inkwell","typewriter-mode"]'))).toEqual(["homepage", "pilcrow", "typewriter-mode"]);
     expect(JSON.parse(switchPluginList('["inkwell","pilcrow"]'))).toEqual(["pilcrow"]);
+    expect(JSON.parse(switchPluginList('["homepage","typewriter-mode"]'))).toEqual(["homepage", "typewriter-mode", "pilcrow"]);
   });
 
   it("rewrites command ids, ribbon titles and view types in Obsidian's JSON", () => {

@@ -33,10 +33,14 @@ export function rewriteFences(text: string): { text: string; count: number } {
   return { text: out, count };
 }
 
-/** Switch the enabled plugin list from inkwell to pilcrow, keeping the order and every other plugin. */
+/**
+ * Switch the enabled plugin list from inkwell to pilcrow, keeping the order and every other plugin. If inkwell isn't
+ * there (it was turned off or uninstalled), pilcrow is added at the end.
+ */
 export function switchPluginList(json: string): string {
   const ids = JSON.parse(json) as string[];
   const out = ids.map((id) => (id === "inkwell" ? "pilcrow" : id)).filter((id, i, all) => all.indexOf(id) === i);
+  if (!out.includes("pilcrow")) out.push("pilcrow");
   return JSON.stringify(out, null, 2);
 }
 
@@ -110,7 +114,7 @@ function main(argv: string[]): number {
   // 3. The enabled plugin list.
   const list = join(config, "community-plugins.json");
   if (existsSync(list)) {
-    say("switch community-plugins.json from inkwell to pilcrow");
+    say("enable pilcrow in community-plugins.json, in place of inkwell");
     if (!dry) writeFileSync(list, switchPluginList(readFileSync(list, "utf8")));
   }
 
