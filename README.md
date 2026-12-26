@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><b>Gather what catches your eye. Write a little every day. Build something from it.</b></p>
+<p align="center"><b>Gather what shines. Play with it each day. Build with what you find.</b></p>
 
 # Pilcrow
 

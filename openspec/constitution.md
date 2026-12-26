@@ -10,7 +10,7 @@ Pilcrow was called Inkwell until it was renamed in December 2026 ([ADR 0010](dec
 
 ## Why Pilcrow
 
-**Gather what catches your eye. Write a little every day. Build something from it.**
+**Gather what shines. Play with it each day. Build with what you find.**
 
 Pilcrow is named for a mark and a bird.
 
